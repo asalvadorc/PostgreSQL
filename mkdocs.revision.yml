@@ -1,0 +1,8 @@
+INHERIT: mkdocs.yml
+
+site_name: BD - PostgreSQL · Revisión
+site_url: https://asalvadorc.github.io/PostgreSQL/revision/
+site_dir: .codex-check/revision
+
+hooks:
+  - scripts/revision_nav.py

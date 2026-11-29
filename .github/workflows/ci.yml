@@ -26,4 +26,13 @@ jobs:
           restore-keys: |
             mkdocs-material-
       - run: pip install mkdocs-material 
-      - run: mkdocs gh-deploy --force
+      - name: Generar la web habitual
+        run: mkdocs build --strict
+      - name: Generar la versión de revisión
+        run: mkdocs build --strict --config-file mkdocs.revision.yml --site-dir "${{ runner.temp }}/postgresql-revision"
+      - name: Incorporar la revisión a la publicación
+        env:
+          REVISION_DIR: ${{ runner.temp }}/postgresql-revision
+        run: python -c "import os, shutil; shutil.copytree(os.environ['REVISION_DIR'], 'site/revision')"
+      - name: Publicar ambas versiones en GitHub Pages
+        run: python -m ghp_import -n -p -f site

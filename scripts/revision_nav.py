@@ -1,0 +1,67 @@
+"""Añade DML y DQL únicamente al menú de la configuración de revisión."""
+
+from copy import deepcopy
+
+
+def on_config(config):
+    navigation = deepcopy(config["nav"])
+    title = "DML - Manipulación de Datos"
+    if not any(title in entry for entry in navigation):
+        dml = {
+            title: [
+                {"1. Introducción y carga de datos": "BD_PostgreSQL_DML/1_introducci.md"},
+                {"2. Consultas de actualización (DML)": "BD_PostgreSQL_DML/2_consultes_dactualitzaci.md"},
+                {"Ejercicios de todo el tema": "BD_PostgreSQL_DML/exercicis_de_tot_el_tema.md"},
+            ]
+        }
+        # Mantiene el resto del menú sincronizado con la web habitual.
+        position = next(
+            (i + 1 for i, entry in enumerate(navigation) if any(k.startswith("DDL") for k in entry)),
+            len(navigation),
+        )
+        navigation.insert(position, dml)
+    dql_basic = {
+        "DQL - Consultas (parte I)": [
+            {"Introducción y preparación de Moviles": "BD_PostgreSQL_DQL/0_introducci.md"},
+            {"1. La consulta SELECT": "BD_PostgreSQL_DQL/1_la_consulta_select.md"},
+            {"2. Consulta básica": "BD_PostgreSQL_DQL/2_consulta_bsica.md"},
+            {"Operadores y funciones de PostgreSQL": [
+                {"Operadores": "BD_PostgreSQL_DQL/6_operadors.md"},
+                {"Funciones": "BD_PostgreSQL_DQL/7_funcions.md"},
+            ]},
+            {"3. Alias en las columnas": "BD_PostgreSQL_DQL/3_lies_en_les_columnes.md"},
+            {"4. La cláusula WHERE": "BD_PostgreSQL_DQL/4_la_clusula_where.md"},
+            {"5. Funciones de agregado": "BD_PostgreSQL_DQL/5_funcions_dagregat.md"},
+            {"6. La cláusula GROUP BY": "BD_PostgreSQL_DQL/6_la_clusula_group_by.md"},
+            {"7. La cláusula HAVING": "BD_PostgreSQL_DQL/7_la_clusula_having.md"},
+            {"8. La cláusula ORDER BY": "BD_PostgreSQL_DQL/8_la_clusula_order_by.md"},
+            {"9. El predicado DISTINCT": "BD_PostgreSQL_DQL/9_el_predicat_distinct.md"},
+            {"10. La cláusula LIMIT .. OFFSET": "BD_PostgreSQL_DQL/10_la_clusula_limit__offset.md"},
+            {"11. Consulta de creación de tablas": "BD_PostgreSQL_DQL/11_consulta_de_creaci_de_taules.md"},
+            {"12. Orden en el que se ejecuta una sentencia SQL": "BD_PostgreSQL_DQL/12_ordre_amb_qu_sexecuta_una_sentncia_sql.md"},
+            {"13. Vistas, índices y secuencias": [
+                {"Índices": "BD_PostgreSQL_DQL/indices.md"},
+                {"Vistas": "BD_PostgreSQL_DQL/vistas.md"},
+                {"Secuencias": "BD_PostgreSQL_DQL/secuencias.md"},
+            ]},
+        ]
+    }
+    dql_advanced = {
+        "DQL - Consultas avanzadas (parte II)": [
+            {"1. Introducción": "BD_PostgreSQL_DQL_Avancat/21_introducci.md"},
+            {"2. Combinaciones de tablas": "BD_PostgreSQL_DQL_Avancat/22_combinacions_de_taules.md"},
+            {"3. Subconsultas": "BD_PostgreSQL_DQL_Avancat/23_subconsultes.md"},
+            {"4. Consultas de operaciones de conjuntos": "BD_PostgreSQL_DQL_Avancat/24_consultes_doperacions_de_conjunts.md"},
+        ]
+    }
+    position = next(i + 1 for i, entry in enumerate(navigation) if title in entry)
+    for section in (dql_basic, dql_advanced):
+        section_title = next(iter(section))
+        existing = next((i for i, entry in enumerate(navigation) if section_title in entry), None)
+        if existing is None:
+            navigation.insert(position, section)
+            position += 1
+        else:
+            position = existing + 1
+    config["nav"] = navigation
+    return config
