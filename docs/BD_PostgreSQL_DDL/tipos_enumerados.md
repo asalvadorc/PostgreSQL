@@ -56,7 +56,7 @@ Actualiza la conexión **Empresa** y despliega las tablas. Esta imagen orientati
 
 ## Ejercicios: Combinar dominios, tipos y restricciones
 
-Realiza este ejercicio de ampliación después de estudiar CREATE TABLE, restricciones, dominios y tipos enumerados. Trabaja en **empresa** y añade las sentencias a `03_objetos_empresa.sql`.
+Realiza estos ejercicios de ampliación después de estudiar CREATE TABLE, restricciones, dominios y tipos enumerados. El **ejercicio 14** se realiza en **Empresa**; los **ejercicios 15–20**, en **Juegos**, con tablas auxiliares.
 
 ### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 14: Combinar dominio, tipo y restricciones</span></span> {#ejercicio-14-combinar-dominio-tipo-y-restricciones}
 
@@ -88,7 +88,7 @@ Realiza este ejercicio de ampliación después de estudiar CREATE TABLE, restric
 
     El dominio solo comprueba el formato de 13 dígitos: no verifica el dígito de control del código de barras ni indica el país de fabricación.
 
-Los ejercicios **15–20** continúan la práctica de dominios y tipos en **Juegos**, utilizando únicamente tablas auxiliares. Conserva las ocho tablas definitivas de la tienda.
+Los ejercicios **15–20** continúan la práctica de dominios y tipos en **Juegos**, utilizando únicamente tablas auxiliares. Guarda sus sentencias en `juegos.sql` y conserva las ocho tablas definitivas de la tienda.
 
 ### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 15: Dominios y tipos para jugadores</span></span> {#ejercicio-15-dominios-y-tipos-para-jugadores}
 
