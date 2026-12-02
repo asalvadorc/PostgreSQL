@@ -2,9 +2,89 @@
 
 Las restricciones definen las reglas que deben cumplir los datos de una tabla. En `CREATE TABLE` podemos declararlas sobre una columna o sobre varias columnas. Las claves ajenas permiten además mantener la coherencia entre tablas y representar la participación obligatoria en una relación.
 
+## Tipos de restricciones
+
+Las restricciones que utilizaremos en este tema son:
+
+| Restricción | Función |
+| --- | --- |
+| <code class="ddl-constraint">PRIMARY KEY</code> | Identifica cada fila mediante una columna o una combinación de columnas. No admite duplicados ni nulos. |
+| <code class="ddl-constraint">UNIQUE</code> | Impide repetir un valor o una combinación de valores. En su comportamiento habitual permite varios nulos. |
+| <code class="ddl-constraint">NOT NULL</code> | Obliga a informar un valor en la columna. |
+| <code class="ddl-constraint">CHECK</code> | Exige que se cumpla una condición sobre los datos. |
+| <code class="ddl-constraint">FOREIGN KEY</code> | Define una clave ajena: los valores no nulos deben existir en la clave referenciada de otra tabla o de la misma tabla. Se utiliza con <code class="ddl-constraint">REFERENCES</code>. |
+
+Un `CHECK` rechaza una fila cuando la condición es falsa. Si el resultado es desconocido por un `NULL`, puede aceptarla; añade `NOT NULL` si el dato debe ser obligatorio.
+
+## La restricción CHECK
+
+`CHECK` permite expresar una **condición que deben cumplir los datos de una fila**. La condición se escribe entre paréntesis y puede incluir comparaciones, operadores lógicos y funciones. Se comprueba al insertar o modificar los datos.
+
+!!! quote sintaxis "Sintaxis de CHECK"
+
+    <div class="syntax-table-wrap">
+    <table class="syntax-table syntax-completa">
+    <tbody>
+    <tr><td><code><span class="ddl-constraint">CHECK</span> (<span class="ddl-constraint">condicion</span>)</code></td></tr>
+    </tbody></table>
+    </div>
+
+    - <code class="ddl-constraint">condicion</code>: expresión lógica sobre una o varias columnas de la misma fila.
+    - Los paréntesis de <code class="ddl-constraint">CHECK (condicion)</code> son obligatorios.
+
+**Formas habituales de construir la condición**
+
+Los siguientes fragmentos muestran distintas reglas posibles. Son ejemplos de referencia: no hay que añadir todas estas restricciones a las tablas de Empresa.
+
+| Recurso | Sintaxis de la condición | Ejemplo de restricción |
+| --- | --- | --- |
+| Comparación | `=`, `<>`, `<`, `<=`, `>`, `>=` | `CHECK (salario >= 0)` |
+| Intervalo | `campo BETWEEN minimo AND maximo` | `CHECK (salario BETWEEN 0 AND 10000)` |
+| Lista de valores | `campo IN (valor1, valor2, ...)` | `CHECK (parentesco IN ('hijo', 'hija', 'conyuge', 'otro'))` |
+| Varias condiciones obligatorias | `condicion1 AND condicion2` | `CHECK (salario >= 0 AND salario <= 10000)` |
+| Condiciones alternativas | `condicion1 OR condicion2` | `CHECK (codigo_departamento <> 1 OR salario >= 1500)` |
+| Negación | `NOT (condicion)` | `CHECK (NOT (parentesco = 'otro'))` |
+| Patrón de texto | `campo LIKE 'patron'` | `CHECK (nombre LIKE 'A%')` |
+| Expresión regular | `campo ~ 'patron'` | `CHECK (telefono ~ '^[0-9]{9}$')` |
+| Función sobre un valor | `funcion(campo)` dentro de una condición | `CHECK (char_length(nombre) >= 3)` |
+
+`BETWEEN` incluye los dos extremos. También pueden utilizarse `NOT BETWEEN`, `NOT IN` y `NOT LIKE`. En los patrones de `LIKE`, `%` representa cualquier secuencia de caracteres y `_` un único carácter. El operador `~` comprueba una expresión regular y distingue mayúsculas de minúsculas.
+
+**Combinar condiciones con AND y OR**
+
+`AND` exige que se cumplan ambas condiciones; `OR` admite que se cumpla una de ellas. Utiliza paréntesis para dejar clara la agrupación, especialmente cuando se mezclan ambos operadores.
+
+Por ejemplo, esta restricción exige que los empleados del departamento 1 tengan un salario de al menos 1500:
+
+```sql
+CHECK (codigo_departamento <> 1 OR salario >= 1500)
+```
+
+Si el departamento es distinto de 1, la primera condición permite la fila. Si es 1, debe cumplirse la condición del salario. Esta forma permite expresar una regla del tipo **«si ocurre A, entonces debe cumplirse B»**.
+
+**CHECK y los valores nulos**
+
+`CHECK` rechaza la fila cuando la condición resulta **falsa**. Si resulta verdadera o desconocida por un `NULL`, la acepta. Por eso `CHECK (salario >= 0)` no impide un salario nulo.
+
+La condición puede utilizar una o varias columnas de **la misma fila**, pero no consultar otras filas o tablas mediante subconsultas.
+
+Consulta la [documentación de CHECK en PostgreSQL 17](https://www.postgresql.org/docs/17/ddl-constraints.html#DDL-CONSTRAINTS-CHECK-CONSTRAINTS).
+
+!!! note "Cómo declarar las restricciones"
+
+    Estas reglas pueden declararse **en la definición de una columna** o **al final de la tabla**, según el tipo de restricción y las columnas a las que afecten. A continuación veremos cuáles se pueden utilizar en cada caso.
+
 ## Restricciones de una columna
 
-Las restricciones de columna establecen las reglas que debe cumplir un campo: exigir un valor, evitar duplicados, identificar una fila o referenciar otra tabla. Se escriben después del tipo de dato y pueden recibir un nombre mediante `CONSTRAINT`.
+Las restricciones de columna se escriben después del tipo de dato y afectan a esa columna. Pueden recibir un nombre mediante `CONSTRAINT`.
+
+**A nivel de columna se utilizan:**
+
+- <code class="ddl-constraint">PRIMARY KEY</code>.
+- <code class="ddl-constraint">UNIQUE</code>.
+- <code class="ddl-constraint">NOT NULL</code>.
+- <code class="ddl-constraint">CHECK</code>.
+- <code class="ddl-constraint">REFERENCES</code>, para definir una clave ajena de una sola columna. En esta forma no se escriben las palabras `FOREIGN KEY`.
 
 !!! quote sintaxis "Sintaxis básica"
 
@@ -18,11 +98,6 @@ Las restricciones de columna establecen las reglas que debe cumplir un campo: ex
     **Opciones**
 
     - <code><span class="ddl-constraint">CONSTRAINT</span></code>: asigna un nombre a la restricción.
-    - <code><span class="ddl-constraint">PRIMARY KEY</span></code>: identifica la fila, sin duplicados ni nulos.
-    - <code><span class="ddl-constraint">UNIQUE</span></code>: impide duplicados; en su comportamiento normal permite varios nulos.
-    - <code><span class="ddl-constraint">NOT NULL</span></code>: exige un valor.
-    - <code><span class="ddl-constraint">CHECK</span></code>: exige que una expresión no sea falsa. Si el resultado es desconocido por un NULL, la fila puede aceptarse; añade <code><span class="ddl-constraint">NOT NULL</span></code> si el dato es obligatorio.
-    - <code><span class="ddl-constraint">REFERENCES</span></code>: indica la clave referenciada y exige que el valor no nulo exista en ella.
 
     **Acciones de la clave ajena**
 
@@ -64,7 +139,7 @@ Actualiza la conexión **Empresa** y despliega las tablas. Esta imagen orientati
 ![Empresa después de añadir restricciones de columna: dos tablas, dos PK y una FK](../img/empresa/02-restricciones-columna.png){ width="800" }
 
 
-### Incorporar los proyectos de Empresa
+#### Incorporar los proyectos de Empresa
 
 Un departamento controla varios proyectos y cada proyecto pertenece a un único departamento. Después de recrear las dos primeras tablas, añadimos la tercera tabla de Empresa.
 
@@ -90,6 +165,15 @@ Actualiza la conexión **Empresa** y despliega las tablas. Esta imagen orientati
 ## Restricciones de varias columnas
 
 Las restricciones de tabla permiten definir claves que abarcan varias columnas y condiciones que relacionan distintos campos. Se incluyen dentro de `CREATE TABLE`, separadas de las definiciones de columna mediante comas.
+
+**A nivel de tabla se utilizan:**
+
+- <code class="ddl-constraint">PRIMARY KEY (columnas)</code>.
+- <code class="ddl-constraint">UNIQUE (columnas)</code>.
+- <code class="ddl-constraint">FOREIGN KEY (columnas) REFERENCES tabla (columnas)</code>.
+- <code class="ddl-constraint">CHECK (condicion)</code>.
+
+En PostgreSQL 17, **`NOT NULL` se declara únicamente en la columna**.
 
 !!! note "¿Cuándo es obligatorio utilizar una restricción de tabla?"
 
@@ -195,7 +279,7 @@ Actualiza la conexión **Empresa** y despliega las tablas. Esta imagen orientati
 ![Empresa después de crear familiares con su PK compuesta: cuatro tablas y tres FK](../img/empresa/04-familiares.png){ width="800" }
 
 
-### Participación de empleados en proyectos
+#### Participación de empleados en proyectos
 
 En el modelo relacional, la relación N:M se transforma en **`trabaja`**. Cada fila indica cuántas horas semanales dedica un empleado a un proyecto. La pareja empleado–proyecto no puede repetirse.
 
@@ -225,6 +309,36 @@ Actualiza la conexión **Empresa** y despliega las tablas. Esta imagen orientati
 
 ![Empresa con la tabla trabaja y sus dos FK: cinco tablas y cinco FK](../img/empresa/05-trabaja.png){ width="800" }
 
+
+## Resumen de la sintaxis de las restricciones
+
+La siguiente tabla compara las formas de declaración en una columna y a nivel de tabla:
+
+<div class="ddl-summary-wrap">
+<table class="ddl-summary">
+<thead><tr><th>Nivel</th><th>Sintaxis</th></tr></thead>
+<tbody>
+<tr class="ddl-summary-group"><th colspan="2">PRIMARY KEY</th></tr>
+<tr><td>Columna</td><td><code><span class="ddl-field">columna</span> <span class="ddl-type">tipo</span> <span class="ddl-constraint">PRIMARY KEY</span></code></td></tr>
+<tr><td>Tabla</td><td><code><span class="ddl-constraint">PRIMARY KEY</span> (<span class="ddl-field">c1</span> [, <span class="ddl-field">c2</span>, ...])</code></td></tr>
+<tr class="ddl-summary-group"><th colspan="2">UNIQUE</th></tr>
+<tr><td>Columna</td><td><code><span class="ddl-field">columna</span> <span class="ddl-type">tipo</span> <span class="ddl-constraint">UNIQUE</span></code></td></tr>
+<tr><td>Tabla</td><td><code><span class="ddl-constraint">UNIQUE</span> (<span class="ddl-field">c1</span> [, <span class="ddl-field">c2</span>, ...])</code></td></tr>
+<tr class="ddl-summary-group"><th colspan="2">NOT NULL</th></tr>
+<tr><td>Columna</td><td><code><span class="ddl-field">columna</span> <span class="ddl-type">tipo</span> <span class="ddl-constraint">NOT NULL</span></code></td></tr>
+<tr><td>Tabla</td><td>No se permite a nivel de tabla en PostgreSQL 17.</td></tr>
+<tr class="ddl-summary-group"><th colspan="2">CHECK</th></tr>
+<tr><td>Columna</td><td><code><span class="ddl-field">columna</span> <span class="ddl-type">tipo</span> <span class="ddl-constraint">CHECK</span> (<span class="ddl-constraint">condicion</span>)</code></td></tr>
+<tr><td>Tabla</td><td><code><span class="ddl-constraint">CHECK</span> (<span class="ddl-constraint">condicion</span>)</code></td></tr>
+<tr class="ddl-summary-group"><th colspan="2">FOREIGN KEY / REFERENCES</th></tr>
+<tr><td>Columna</td><td><code><span class="ddl-field">columna</span> <span class="ddl-type">tipo</span> <span class="ddl-constraint">REFERENCES</span> <span class="ddl-table">tabla2</span> (<span class="ddl-field">clave</span>)</code></td></tr>
+<tr><td>Tabla</td><td><code><span class="ddl-constraint">FOREIGN KEY</span> (<span class="ddl-field">c1</span> [, <span class="ddl-field">c2</span>, ...])</code> <code><span class="ddl-constraint">REFERENCES</span> <span class="ddl-table">tabla2</span> (<span class="ddl-field">k1</span> [, <span class="ddl-field">k2</span>, ...])</code></td></tr>
+</tbody></table>
+</div>
+
+En el resumen, `c1` y `c2` representan columnas de la tabla; `k1` y `k2`, las columnas de la clave referenciada.
+
+Puedes asignar un nombre mediante `CONSTRAINT nombre` justo antes de la restricción. Las opciones de `REFERENCES` para borrados y actualizaciones se explican en los apartados anteriores.
 
 <a id="ejercicios-juegos"></a>
 

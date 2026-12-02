@@ -1552,3 +1552,19 @@ body.table-zoom-open { overflow: hidden; }
 .md-typeset .ddl-compare pre,
 .md-typeset .ddl-compare code { background: transparent; box-shadow: none; white-space: pre-wrap; overflow-wrap: normal; word-break: normal; }
 .md-typeset .ddl-compare code { padding: 0; font-size: 0.68rem; line-height: 1.65; }
+
+/* Resumen de restricciones: un grupo por regla y espacio para la sintaxis. */
+.md-typeset .ddl-summary-wrap { width: 100%; max-width: 100%; margin: 1rem 0; }
+.md-typeset .ddl-summary { display: table; width: 100%; min-width: 0; max-width: 100%; table-layout: fixed; border-collapse: collapse; }
+.md-typeset .ddl-summary th,
+.md-typeset .ddl-summary td { padding: 0.5rem; border: 1px solid var(--md-default-fg-color--lighter); text-align: left; vertical-align: top; white-space: normal; overflow-wrap: normal; word-break: normal; }
+.md-typeset .ddl-summary thead th:first-child { width: 13%; }
+.md-typeset .ddl-summary thead th:nth-child(2) { width: 87%; }
+.md-typeset .ddl-summary .ddl-summary-group th { font-weight: 700; }
+.md-typeset .ddl-summary code { padding: 0; background: transparent; box-shadow: none; white-space: normal; overflow-wrap: normal; word-break: normal; font-size: 0.85em; }
+@media (max-width: 600px) {
+    .md-typeset .ddl-summary thead th:first-child { width: 22%; }
+    .md-typeset .ddl-summary thead th:nth-child(2) { width: 78%; }
+    .md-typeset .ddl-summary th,
+    .md-typeset .ddl-summary td { padding: 0.35rem; }
+}
