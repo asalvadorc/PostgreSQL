@@ -189,100 +189,128 @@ DROP TYPE categoria_vendedor_demo;
 DROP DOMAIN telefono_vendedor_demo;
 
 -- ============================================================
--- Ejercicio 19: Categorías de productos
+-- Ejercicio 19: Tipos compuestos para categorías de productos
 -- ============================================================
 CREATE DOMAIN codigo_categoria_demo AS VARCHAR(5)
     CONSTRAINT ck_codigo_categoria_demo_formato CHECK (VALUE ~ '^[A-Z]{3}[0-9]{2}$');
 CREATE TYPE estado_categoria_demo AS ENUM ('Activa', 'Inactiva', 'Promocion');
+CREATE TYPE datos_categoria_demo AS (
+    descripcion VARCHAR(100),
+    codigo_categoria codigo_categoria_demo,
+    estado estado_categoria_demo
+);
 CREATE TABLE categorias_demo (
     id_categoria SERIAL PRIMARY KEY,
-    descripcion VARCHAR(100) NOT NULL CHECK (char_length(descripcion) >= 3),
-    codigo_categoria codigo_categoria_demo,
-    estado estado_categoria_demo,
-    CONSTRAINT ck_categorias_demo_promocion
-        CHECK (estado <> 'Promocion' OR char_length(descripcion) >= 10)
+    datos datos_categoria_demo,
+    CONSTRAINT ck_categoria_descripcion_obligatoria
+        CHECK ((datos).descripcion IS NOT NULL),
+    CONSTRAINT ck_categoria_descripcion_longitud
+        CHECK (char_length((datos).descripcion) >= 3),
+    CONSTRAINT ck_categoria_promocion
+        CHECK ((datos).estado <> 'Promocion'
+            OR char_length((datos).descripcion) >= 10)
 );
 
-INSERT INTO categorias_demo (descripcion, codigo_categoria, estado)
-VALUES ('Accesorios gaming', 'ACC15', 'Promocion');
-SELECT * FROM categorias_demo;
+INSERT INTO categorias_demo (datos)
+VALUES (ROW('Accesorios gaming', 'ACC15', 'Promocion'));
+SELECT id_categoria, (datos).descripcion, (datos).codigo_categoria, (datos).estado
+FROM categorias_demo;
 
--- Resultado esperado: Una fila: id_categoria = 1, descripcion = Accesorios gaming, codigo_categoria = ACC15 y estado = Promocion.
+-- Resultado esperado: Una fila: id_categoria = 1, descripcion = Accesorios gaming, codigo_categoria = ACC15 y estado = Promocion. La consulta accede por separado a los componentes de datos.
 
 /* Código incorrecto. Error esperado: 23514. El código no tiene tres letras mayúsculas seguidas de dos dígitos.
-INSERT INTO categorias_demo (descripcion, codigo_categoria) VALUES ('Accesorios', 'AC115');
+INSERT INTO categorias_demo (datos)
+VALUES (ROW('Accesorios', 'AC115', 'Activa'));
 */
 
 /* Estado inexistente. Error esperado: 22P02. Oferta no pertenece al tipo enumerado.
-INSERT INTO categorias_demo (descripcion, estado) VALUES ('Accesorios', 'Oferta');
+INSERT INTO categorias_demo (datos)
+VALUES (ROW('Accesorios', 'ACC15', 'Oferta'));
 */
 
 /* Descripción corta. Error esperado: 23514. La descripción tiene menos de tres caracteres.
-INSERT INTO categorias_demo (descripcion) VALUES ('PC');
+INSERT INTO categorias_demo (datos)
+VALUES (ROW('PC', 'ACC15', 'Activa'));
 */
 
 /* Descripción de promoción insuficiente. Error esperado: 23514. Una categoría en promoción necesita una descripción de al menos diez caracteres.
-INSERT INTO categorias_demo (descripcion, estado) VALUES ('Juegos', 'Promocion');
+INSERT INTO categorias_demo (datos)
+VALUES (ROW('Juegos', 'ACC15', 'Promocion'));
 */
 
-/* Descripción nula. Error esperado: 23502. descripcion es obligatoria.
-INSERT INTO categorias_demo (descripcion) VALUES (NULL);
+/* Descripción nula. Error esperado: 23514. El CHECK exige que el componente descripcion esté informado.
+INSERT INTO categorias_demo (datos)
+VALUES (ROW(NULL, 'ACC15', 'Activa'));
 */
 
 -- Limpiar los objetos de este ejercicio.
 DROP TABLE categorias_demo;
+DROP TYPE datos_categoria_demo;
 DROP TYPE estado_categoria_demo;
 DROP DOMAIN codigo_categoria_demo;
 
 -- ============================================================
--- Ejercicio 20: Productos
+-- Ejercicio 20: Tipos compuestos para productos
 -- ============================================================
 CREATE DOMAIN nivel_edad_demo AS SMALLINT
     CONSTRAINT ck_nivel_edad_demo_valores CHECK (VALUE IN (3, 7, 12, 16, 18));
 CREATE TYPE clasificacion_producto_demo AS ENUM
     ('Videojuego', 'Juego de mesa', 'Accesorio', 'Merchandising');
+CREATE TYPE ficha_producto_demo AS (
+    precio NUMERIC(10,2),
+    stock INTEGER,
+    nivel_edad nivel_edad_demo,
+    clasificacion clasificacion_producto_demo
+);
 CREATE TABLE productos_demo2 (
     id_producto SERIAL PRIMARY KEY,
     nombre VARCHAR(200) NOT NULL,
-    precio NUMERIC(10,2) CHECK (precio > 0),
-    stock INTEGER CHECK (stock >= 0),
-    nivel_edad nivel_edad_demo,
-    clasificacion clasificacion_producto_demo,
-    CONSTRAINT ck_productos_demo2_merchandising
-        CHECK (clasificacion <> 'Merchandising' OR precio >= 5)
+    ficha ficha_producto_demo,
+    CONSTRAINT ck_ficha_precio CHECK ((ficha).precio > 0),
+    CONSTRAINT ck_ficha_stock CHECK ((ficha).stock >= 0),
+    CONSTRAINT ck_ficha_merchandising
+        CHECK ((ficha).clasificacion <> 'Merchandising' OR (ficha).precio >= 5)
 );
 
-INSERT INTO productos_demo2 (nombre, precio, stock, nivel_edad, clasificacion)
-VALUES ('Figura coleccionable', 14.95, 10, 12, 'Merchandising');
-SELECT * FROM productos_demo2;
+INSERT INTO productos_demo2 (nombre, ficha)
+VALUES ('Figura coleccionable', ROW(14.95, 10, 12, 'Merchandising'));
+SELECT id_producto, nombre, (ficha).precio, (ficha).stock,
+       (ficha).nivel_edad, (ficha).clasificacion FROM productos_demo2;
 
--- Resultado esperado: Una fila: id_producto = 1, nombre = Figura coleccionable, precio = 14.95, stock = 10, nivel_edad = 12 y clasificacion = Merchandising.
+-- Resultado esperado: Una fila: id_producto = 1, nombre = Figura coleccionable, precio = 14.95, stock = 10, nivel_edad = 12 y clasificacion = Merchandising. La consulta muestra los componentes de ficha por separado.
 
 /* Edad no permitida. Error esperado: 23514. El nivel de edad no está entre los valores del dominio.
-INSERT INTO productos_demo2 (nombre, nivel_edad) VALUES ('Juego', 10);
+INSERT INTO productos_demo2 (nombre, ficha)
+VALUES ('Juego', ROW(10, 1, 10, 'Videojuego'));
 */
 
 /* Clasificación inexistente. Error esperado: 22P02. Hardware no pertenece al tipo enumerado.
-INSERT INTO productos_demo2 (nombre, clasificacion) VALUES ('Juego', 'Hardware');
+INSERT INTO productos_demo2 (nombre, ficha)
+VALUES ('Juego', ROW(10, 1, 12, 'Hardware'));
 */
 
 /* Precio negativo. Error esperado: 23514. El precio debe ser mayor que cero.
-INSERT INTO productos_demo2 (nombre, precio) VALUES ('Juego', -1);
+INSERT INTO productos_demo2 (nombre, ficha)
+VALUES ('Juego', ROW(-1, 1, 12, 'Videojuego'));
 */
 
 /* Precio de merchandising insuficiente. Error esperado: 23514. Un producto de Merchandising debe costar al menos cinco euros.
-INSERT INTO productos_demo2 (nombre, precio, clasificacion) VALUES ('Llavero', 4.99, 'Merchandising');
+INSERT INTO productos_demo2 (nombre, ficha)
+VALUES ('Llavero', ROW(4.99, 1, 3, 'Merchandising'));
 */
 
 /* Stock negativo. Error esperado: 23514. El stock debe ser no negativo.
-INSERT INTO productos_demo2 (nombre, stock) VALUES ('Juego', -1);
+INSERT INTO productos_demo2 (nombre, ficha)
+VALUES ('Juego', ROW(10, -1, 12, 'Videojuego'));
 */
 
 /* Nombre nulo. Error esperado: 23502. nombre es obligatorio.
-INSERT INTO productos_demo2 (nombre) VALUES (NULL);
+INSERT INTO productos_demo2 (nombre, ficha)
+VALUES (NULL, ROW(10, 1, 12, 'Videojuego'));
 */
 
 -- Limpiar los objetos de este ejercicio.
 DROP TABLE productos_demo2;
+DROP TYPE ficha_producto_demo;
 DROP TYPE clasificacion_producto_demo;
 DROP DOMAIN nivel_edad_demo;

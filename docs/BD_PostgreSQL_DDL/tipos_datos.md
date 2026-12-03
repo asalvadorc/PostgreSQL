@@ -24,4 +24,4 @@ La siguiente tabla resume los tipos de PostgreSQL que utilizaremos en las práct
 
 Consulta los [tipos de PostgreSQL 17](https://www.postgresql.org/docs/17/datatype.html).
 
-Además de los tipos básicos, PostgreSQL permite definir [dominios](dominios.md), que reutilizan un tipo y sus restricciones, y [tipos enumerados](tipos_enumerados.md), que establecen una lista de valores permitidos. Los estudiaremos en el último bloque de DDL, después de la gestión de tablas.
+Además de los tipos básicos, PostgreSQL permite definir [dominios](dominios.md), que reutilizan un tipo y sus restricciones, [tipos enumerados](tipos_enumerados.md), que establecen una lista de valores permitidos, y [tipos compuestos](tipos_compuestos.md), que agrupan varios campos con sus tipos en una misma estructura. Los estudiaremos en el último bloque de DDL, después de la gestión de tablas.

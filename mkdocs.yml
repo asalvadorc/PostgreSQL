@@ -18,8 +18,6 @@ theme:
     - toc.follow
     - navigation.tabs
     - navigation.tabs.sticky
-    - navigation.sections
-    - navigation.expand
     - navigation.top
     - navigation.footer
     - navigation.instant
@@ -90,16 +88,23 @@ nav:
       - 1. Introducción: BD_PostgreSQL_DDL/1_introducci.md
       - 2. Bases de datos y esquemas:
           - Bases de Datos: BD_PostgreSQL_DDL/crear_bases_datos.md
+          - 📝 Ejercicios 0: BD_PostgreSQL_DDL/ejercicios_bases_datos.md
           - Esquemas: BD_PostgreSQL_DDL/esquemas.md
       - 3. Gestión de tablas:
           - Tipos de datos: BD_PostgreSQL_DDL/tipos_datos.md
           - CREATE TABLE: BD_PostgreSQL_DDL/tablas.md
+          - 📝 Ejercicios 1..2: BD_PostgreSQL_DDL/ejercicios_create_table.md
           - Restricciones: BD_PostgreSQL_DDL/restricciones.md
+          - 📝 Ejercicios 3..8: BD_PostgreSQL_DDL/ejercicios_restricciones.md
           - DROP TABLE: BD_PostgreSQL_DDL/drop_table.md
           - ALTER TABLE: BD_PostgreSQL_DDL/alter_table.md
-      - 4. Dominios y tipos enumerados:
+          - 📝 Ejercicios 9..13: BD_PostgreSQL_DDL/ejercicios_alter_table.md
+      - 4. Dominios y tipos de datos:
           - Dominios: BD_PostgreSQL_DDL/dominios.md
-          - Tipos enumerados: BD_PostgreSQL_DDL/tipos_enumerados.md
+          - Tipos de datos:
+              - Tipos enumerados: BD_PostgreSQL_DDL/tipos_enumerados.md
+              - Tipos compuestos: BD_PostgreSQL_DDL/tipos_compuestos.md
+          - 📝 Ejercicios 14..20: BD_PostgreSQL_DDL/ejercicios_dominios_tipos.md
       # - Seguridad y control de acceso:
       #     - Usuarios y privilegios: BD_PostgreSQL_DDL/3_usuarios_roles_privilegios.md
       - 5. Enunciados de todos los ejercicios: BD_PostgreSQL_DDL/enunciados_ejercicios.md

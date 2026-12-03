@@ -2,7 +2,7 @@
 
 Estas soluciones se ejecutan desde la conexión **Juegos**. Cada ejercicio crea sus objetos auxiliares, comprueba una fila válida y elimina esos objetos al terminar. Las ocho tablas definitivas de Juegos se conservan.
 
-**Comprobado con PostgreSQL 17:** las seis filas válidas se insertan correctamente; las 29 pruebas incorrectas producen el error esperado y la limpieza de los seis ejercicios finaliza sin errores.
+Los ejercicios 15–18 se comprobaron en PostgreSQL 17. Las nuevas soluciones 19 y 20 de tipos compuestos no se han ejecutado porque Docker está detenido.
 
 [Descargar las soluciones en Word](soluciones-ddl-juegos-15-20.docx).
 
@@ -10,7 +10,7 @@ Estas soluciones se ejecutan desde la conexión **Juegos**. Cada ejercicio crea 
 
 Ejecuta cada inserción incorrecta **por separado**. Se espera un error; si utilizas una transacción y queda abortada, ejecuta `ROLLBACK` antes de continuar. Los identificadores indicados suponen que la tabla acaba de crearse y que la fila válida se inserta antes de las pruebas rechazadas.
 
-Los `CHECK` validan valores informados: no impiden `NULL` por sí solos. Solo se declara `NOT NULL` donde lo pide el enunciado, además de las columnas de PK. Los códigos postales y teléfonos se validan por formato, no por su existencia real.
+Los `CHECK` validan valores informados: no impiden `NULL` por sí solos. En el ejercicio 19, un `CHECK` con `IS NOT NULL` exige la descripción del valor compuesto. Las columnas de PK y las declaradas `NOT NULL` también impiden nulos. Los códigos postales y teléfonos se validan por formato, no por su existencia real.
 
 ## Ejercicio 15: Jugadores
 
@@ -340,7 +340,7 @@ DROP DOMAIN telefono_vendedor_demo;
 
 La limpieza debe terminar sin errores y conservar las tablas definitivas de Juegos.
 
-## Ejercicio 19: Categorías de productos
+## Ejercicio 19: Tipos compuestos para categorías de productos
 
 ### Crear los objetos
 
@@ -348,32 +348,42 @@ La limpieza debe terminar sin errores y conservar las tablas definitivas de Jueg
 CREATE DOMAIN codigo_categoria_demo AS VARCHAR(5)
     CONSTRAINT ck_codigo_categoria_demo_formato CHECK (VALUE ~ '^[A-Z]{3}[0-9]{2}$');
 CREATE TYPE estado_categoria_demo AS ENUM ('Activa', 'Inactiva', 'Promocion');
+CREATE TYPE datos_categoria_demo AS (
+    descripcion VARCHAR(100),
+    codigo_categoria codigo_categoria_demo,
+    estado estado_categoria_demo
+);
 CREATE TABLE categorias_demo (
     id_categoria SERIAL PRIMARY KEY,
-    descripcion VARCHAR(100) NOT NULL CHECK (char_length(descripcion) >= 3),
-    codigo_categoria codigo_categoria_demo,
-    estado estado_categoria_demo,
-    CONSTRAINT ck_categorias_demo_promocion
-        CHECK (estado <> 'Promocion' OR char_length(descripcion) >= 10)
+    datos datos_categoria_demo,
+    CONSTRAINT ck_categoria_descripcion_obligatoria
+        CHECK ((datos).descripcion IS NOT NULL),
+    CONSTRAINT ck_categoria_descripcion_longitud
+        CHECK (char_length((datos).descripcion) >= 3),
+    CONSTRAINT ck_categoria_promocion
+        CHECK ((datos).estado <> 'Promocion'
+            OR char_length((datos).descripcion) >= 10)
 );
 ```
 
 ### Fila válida y resultado esperado
 
 ```sql
-INSERT INTO categorias_demo (descripcion, codigo_categoria, estado)
-VALUES ('Accesorios gaming', 'ACC15', 'Promocion');
-SELECT * FROM categorias_demo;
+INSERT INTO categorias_demo (datos)
+VALUES (ROW('Accesorios gaming', 'ACC15', 'Promocion'));
+SELECT id_categoria, (datos).descripcion, (datos).codigo_categoria, (datos).estado
+FROM categorias_demo;
 ```
 
-Una fila: id_categoria = 1, descripcion = Accesorios gaming, codigo_categoria = ACC15 y estado = Promocion.
+Una fila: id_categoria = 1, descripcion = Accesorios gaming, codigo_categoria = ACC15 y estado = Promocion. La consulta accede por separado a los componentes de datos.
 
 ### Pruebas que deben fallar
 
 **Código incorrecto**
 
 ```sql
-INSERT INTO categorias_demo (descripcion, codigo_categoria) VALUES ('Accesorios', 'AC115');
+INSERT INTO categorias_demo (datos)
+VALUES (ROW('Accesorios', 'AC115', 'Activa'));
 ```
 
 Resultado esperado: error `23514`. El código no tiene tres letras mayúsculas seguidas de dos dígitos.
@@ -381,7 +391,8 @@ Resultado esperado: error `23514`. El código no tiene tres letras mayúsculas s
 **Estado inexistente**
 
 ```sql
-INSERT INTO categorias_demo (descripcion, estado) VALUES ('Accesorios', 'Oferta');
+INSERT INTO categorias_demo (datos)
+VALUES (ROW('Accesorios', 'ACC15', 'Oferta'));
 ```
 
 Resultado esperado: error `22P02`. Oferta no pertenece al tipo enumerado.
@@ -389,7 +400,8 @@ Resultado esperado: error `22P02`. Oferta no pertenece al tipo enumerado.
 **Descripción corta**
 
 ```sql
-INSERT INTO categorias_demo (descripcion) VALUES ('PC');
+INSERT INTO categorias_demo (datos)
+VALUES (ROW('PC', 'ACC15', 'Activa'));
 ```
 
 Resultado esperado: error `23514`. La descripción tiene menos de tres caracteres.
@@ -397,7 +409,8 @@ Resultado esperado: error `23514`. La descripción tiene menos de tres caractere
 **Descripción de promoción insuficiente**
 
 ```sql
-INSERT INTO categorias_demo (descripcion, estado) VALUES ('Juegos', 'Promocion');
+INSERT INTO categorias_demo (datos)
+VALUES (ROW('Juegos', 'ACC15', 'Promocion'));
 ```
 
 Resultado esperado: error `23514`. Una categoría en promoción necesita una descripción de al menos diez caracteres.
@@ -405,26 +418,28 @@ Resultado esperado: error `23514`. Una categoría en promoción necesita una des
 **Descripción nula**
 
 ```sql
-INSERT INTO categorias_demo (descripcion) VALUES (NULL);
+INSERT INTO categorias_demo (datos)
+VALUES (ROW(NULL, 'ACC15', 'Activa'));
 ```
 
-Resultado esperado: error `23502`. descripcion es obligatoria.
+Resultado esperado: error `23514`. El CHECK exige que el componente descripcion esté informado.
 
 ### Reflexión
 
-El dominio reutiliza el formato del código en todas las tablas que lo necesiten y evita que cada tabla aplique una validación diferente.
+El dominio valida un valor reutilizable y el enumerado limita las etiquetas. El compuesto agrupa campos con sus tipos; no almacena filas ni permite declarar NOT NULL o CHECK dentro de CREATE TYPE. Por eso las condiciones sobre descripcion se definen en la tabla que utiliza datos.
 
 ### Eliminar los objetos auxiliares
 
 ```sql
 DROP TABLE categorias_demo;
+DROP TYPE datos_categoria_demo;
 DROP TYPE estado_categoria_demo;
 DROP DOMAIN codigo_categoria_demo;
 ```
 
 La limpieza debe terminar sin errores y conservar las tablas definitivas de Juegos.
 
-## Ejercicio 20: Productos
+## Ejercicio 20: Tipos compuestos para productos
 
 ### Crear los objetos
 
@@ -433,34 +448,41 @@ CREATE DOMAIN nivel_edad_demo AS SMALLINT
     CONSTRAINT ck_nivel_edad_demo_valores CHECK (VALUE IN (3, 7, 12, 16, 18));
 CREATE TYPE clasificacion_producto_demo AS ENUM
     ('Videojuego', 'Juego de mesa', 'Accesorio', 'Merchandising');
+CREATE TYPE ficha_producto_demo AS (
+    precio NUMERIC(10,2),
+    stock INTEGER,
+    nivel_edad nivel_edad_demo,
+    clasificacion clasificacion_producto_demo
+);
 CREATE TABLE productos_demo2 (
     id_producto SERIAL PRIMARY KEY,
     nombre VARCHAR(200) NOT NULL,
-    precio NUMERIC(10,2) CHECK (precio > 0),
-    stock INTEGER CHECK (stock >= 0),
-    nivel_edad nivel_edad_demo,
-    clasificacion clasificacion_producto_demo,
-    CONSTRAINT ck_productos_demo2_merchandising
-        CHECK (clasificacion <> 'Merchandising' OR precio >= 5)
+    ficha ficha_producto_demo,
+    CONSTRAINT ck_ficha_precio CHECK ((ficha).precio > 0),
+    CONSTRAINT ck_ficha_stock CHECK ((ficha).stock >= 0),
+    CONSTRAINT ck_ficha_merchandising
+        CHECK ((ficha).clasificacion <> 'Merchandising' OR (ficha).precio >= 5)
 );
 ```
 
 ### Fila válida y resultado esperado
 
 ```sql
-INSERT INTO productos_demo2 (nombre, precio, stock, nivel_edad, clasificacion)
-VALUES ('Figura coleccionable', 14.95, 10, 12, 'Merchandising');
-SELECT * FROM productos_demo2;
+INSERT INTO productos_demo2 (nombre, ficha)
+VALUES ('Figura coleccionable', ROW(14.95, 10, 12, 'Merchandising'));
+SELECT id_producto, nombre, (ficha).precio, (ficha).stock,
+       (ficha).nivel_edad, (ficha).clasificacion FROM productos_demo2;
 ```
 
-Una fila: id_producto = 1, nombre = Figura coleccionable, precio = 14.95, stock = 10, nivel_edad = 12 y clasificacion = Merchandising.
+Una fila: id_producto = 1, nombre = Figura coleccionable, precio = 14.95, stock = 10, nivel_edad = 12 y clasificacion = Merchandising. La consulta muestra los componentes de ficha por separado.
 
 ### Pruebas que deben fallar
 
 **Edad no permitida**
 
 ```sql
-INSERT INTO productos_demo2 (nombre, nivel_edad) VALUES ('Juego', 10);
+INSERT INTO productos_demo2 (nombre, ficha)
+VALUES ('Juego', ROW(10, 1, 10, 'Videojuego'));
 ```
 
 Resultado esperado: error `23514`. El nivel de edad no está entre los valores del dominio.
@@ -468,7 +490,8 @@ Resultado esperado: error `23514`. El nivel de edad no está entre los valores d
 **Clasificación inexistente**
 
 ```sql
-INSERT INTO productos_demo2 (nombre, clasificacion) VALUES ('Juego', 'Hardware');
+INSERT INTO productos_demo2 (nombre, ficha)
+VALUES ('Juego', ROW(10, 1, 12, 'Hardware'));
 ```
 
 Resultado esperado: error `22P02`. Hardware no pertenece al tipo enumerado.
@@ -476,7 +499,8 @@ Resultado esperado: error `22P02`. Hardware no pertenece al tipo enumerado.
 **Precio negativo**
 
 ```sql
-INSERT INTO productos_demo2 (nombre, precio) VALUES ('Juego', -1);
+INSERT INTO productos_demo2 (nombre, ficha)
+VALUES ('Juego', ROW(-1, 1, 12, 'Videojuego'));
 ```
 
 Resultado esperado: error `23514`. El precio debe ser mayor que cero.
@@ -484,7 +508,8 @@ Resultado esperado: error `23514`. El precio debe ser mayor que cero.
 **Precio de merchandising insuficiente**
 
 ```sql
-INSERT INTO productos_demo2 (nombre, precio, clasificacion) VALUES ('Llavero', 4.99, 'Merchandising');
+INSERT INTO productos_demo2 (nombre, ficha)
+VALUES ('Llavero', ROW(4.99, 1, 3, 'Merchandising'));
 ```
 
 Resultado esperado: error `23514`. Un producto de Merchandising debe costar al menos cinco euros.
@@ -492,7 +517,8 @@ Resultado esperado: error `23514`. Un producto de Merchandising debe costar al m
 **Stock negativo**
 
 ```sql
-INSERT INTO productos_demo2 (nombre, stock) VALUES ('Juego', -1);
+INSERT INTO productos_demo2 (nombre, ficha)
+VALUES ('Juego', ROW(10, -1, 12, 'Videojuego'));
 ```
 
 Resultado esperado: error `23514`. El stock debe ser no negativo.
@@ -500,19 +526,21 @@ Resultado esperado: error `23514`. El stock debe ser no negativo.
 **Nombre nulo**
 
 ```sql
-INSERT INTO productos_demo2 (nombre) VALUES (NULL);
+INSERT INTO productos_demo2 (nombre, ficha)
+VALUES (NULL, ROW(10, 1, 12, 'Videojuego'));
 ```
 
 Resultado esperado: error `23502`. nombre es obligatorio.
 
 ### Reflexión
 
-El dominio define un tipo reutilizable con la lista de edades permitidas. Un CHECK de columna aplica la misma regla solo a esa columna; repetirla en otras tablas implica mantener cada copia.
+Un tipo compuesto permite reutilizar la misma estructura de ficha como tipo de una columna. CREATE TYPE define campos y tipos, mientras que CREATE TABLE crea el objeto que almacena las filas. Los dominios y enumerados utilizados dentro de la ficha siguen comprobando sus valores.
 
 ### Eliminar los objetos auxiliares
 
 ```sql
 DROP TABLE productos_demo2;
+DROP TYPE ficha_producto_demo;
 DROP TYPE clasificacion_producto_demo;
 DROP DOMAIN nivel_edad_demo;
 ```

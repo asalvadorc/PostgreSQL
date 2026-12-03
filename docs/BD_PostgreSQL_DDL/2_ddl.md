@@ -37,10 +37,12 @@ Los recuadros **Pruébalo** contienen las sentencias concretas que sí debes eje
 - [ALTER TABLE](alter_table.md)
 - [DROP TABLE](drop_table.md)
 
-## 4. Dominios y tipos enumerados
+## 4. Dominios y tipos de datos
 
 - [Dominios](dominios.md)
 - [Tipos enumerados](tipos_enumerados.md)
+- [Tipos compuestos](tipos_compuestos.md)
+- [Ejercicios de dominios y tipos](ejercicios_dominios_tipos.md)
 
 ## Otros contenidos del tema
 

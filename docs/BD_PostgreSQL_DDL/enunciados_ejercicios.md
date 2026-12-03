@@ -25,7 +25,7 @@ Realiza los ejercicios **0–13 y 15–20 en `juegos`** y el **14 en `empresa`**
 
         El resultado debe ser **juegos**.
 
-[Ver en el tema](crear_bases_datos.md#ejercicio-0-preparar-juegos-y-su-conexion)
+[Ver en el tema](ejercicios_bases_datos.md#ejercicio-0-preparar-juegos-y-su-conexion)
 
 
 ??? info "Referencia general de campos y tipos de Juegos"
@@ -73,7 +73,7 @@ Realiza los ejercicios **0–13 y 15–20 en `juegos`** y el **14 en `empresa`**
     | `descripcion` | `VARCHAR(100)` |
 
 
-[Ver en el tema](tablas.md#ejercicio-1-crear-categorias)
+[Ver en el tema](ejercicios_create_table.md#ejercicio-1-crear-categorias)
 
 
 ## <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 2: Crear productos</span></span> {#ejercicio-2-crear-productos}
@@ -102,7 +102,7 @@ Realiza los ejercicios **0–13 y 15–20 en `juegos`** y el **14 en `empresa`**
     | `stock_minimo` | `INTEGER` |
     | `id_categoria` | `INTEGER` |
 
-[Ver en el tema](tablas.md#ejercicio-2-crear-productos)
+[Ver en el tema](ejercicios_create_table.md#ejercicio-2-crear-productos)
 
 
 ## <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 3: Crear provincias</span></span> {#ejercicio-3-crear-provincias}
@@ -124,7 +124,7 @@ Realiza los ejercicios **0–13 y 15–20 en `juegos`** y el **14 en `empresa`**
     | `id_provincia` | `SERIAL` |
     | `nombre` | `VARCHAR(100)` |
 
-[Ver en el tema](restricciones.md#ejercicio-3-crear-provincias)
+[Ver en el tema](ejercicios_restricciones.md#ejercicio-3-crear-provincias)
 
 
 ## <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 4: Crear ciudades</span></span> {#ejercicio-4-crear-ciudades}
@@ -148,7 +148,7 @@ Realiza los ejercicios **0–13 y 15–20 en `juegos`** y el **14 en `empresa`**
     | `nombre` | `VARCHAR(100)` |
     | `id_provincia` | `INTEGER` |
 
-[Ver en el tema](restricciones.md#ejercicio-4-crear-ciudades)
+[Ver en el tema](ejercicios_restricciones.md#ejercicio-4-crear-ciudades)
 
 
 ## <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 5: Crear vendedores</span></span> {#ejercicio-5-crear-vendedores}
@@ -178,7 +178,7 @@ Realiza los ejercicios **0–13 y 15–20 en `juegos`** y el **14 en `empresa`**
     | `id_ciudad` | `INTEGER` |
     | `id_jefe` | `INTEGER` |
 
-[Ver en el tema](restricciones.md#ejercicio-5-crear-vendedores)
+[Ver en el tema](ejercicios_restricciones.md#ejercicio-5-crear-vendedores)
 
 
 ## <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 6: Crear jugadores</span></span> {#ejercicio-6-crear-jugadores}
@@ -204,7 +204,7 @@ Realiza los ejercicios **0–13 y 15–20 en `juegos`** y el **14 en `empresa`**
     | `codigo_postal` | `VARCHAR(10)` |
     | `id_ciudad` | `INTEGER` |
 
-[Ver en el tema](restricciones.md#ejercicio-6-crear-jugadores)
+[Ver en el tema](ejercicios_restricciones.md#ejercicio-6-crear-jugadores)
 
 
 ## <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 7: Crear compras</span></span> {#ejercicio-7-crear-compras}
@@ -234,7 +234,7 @@ Realiza los ejercicios **0–13 y 15–20 en `juegos`** y el **14 en `empresa`**
     | `iva` | `DECIMAL(5,2)` |
     | `descuento` | `DECIMAL(5,2)` |
 
-[Ver en el tema](restricciones.md#ejercicio-7-crear-compras)
+[Ver en el tema](ejercicios_restricciones.md#ejercicio-7-crear-compras)
 
 
 ## <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 8: Crear lineas_compra</span></span> {#ejercicio-8-crear-lineas_compra}
@@ -264,7 +264,7 @@ Realiza los ejercicios **0–13 y 15–20 en `juegos`** y el **14 en `empresa`**
     | `precio_unitario` | `DECIMAL(10,2)` |
     | `descuento_linea` | `DECIMAL(5,2)` |
 
-[Ver en el tema](restricciones.md#ejercicio-8-crear-lineas_compra)
+[Ver en el tema](ejercicios_restricciones.md#ejercicio-8-crear-lineas_compra)
 
 
 ## <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 9: Añadir alias</span></span> {#ejercicio-9-anadir-alias}
@@ -273,7 +273,7 @@ Realiza los ejercicios **0–13 y 15–20 en `juegos`** y el **14 en `empresa`**
 
     Añade a `vendedores` una columna `alias VARCHAR(40) NOT NULL UNIQUE`. La tabla todavía está vacía; explica qué habría que preparar si ya tuviera filas.
 
-[Ver en el tema](alter_table.md#ejercicio-9-anadir-alias)
+[Ver en el tema](ejercicios_alter_table.md#ejercicio-9-anadir-alias)
 
 
 ## <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 10: Eliminar alias</span></span> {#ejercicio-10-eliminar-alias}
@@ -282,7 +282,7 @@ Realiza los ejercicios **0–13 y 15–20 en `juegos`** y el **14 en `empresa`**
 
     Elimina la columna `alias`.
 
-[Ver en el tema](alter_table.md#ejercicio-10-eliminar-alias)
+[Ver en el tema](ejercicios_alter_table.md#ejercicio-10-eliminar-alias)
 
 
 ## <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 11: Añadir la PK de categorias</span></span> {#ejercicio-11-anadir-la-pk-de-categorias}
@@ -297,7 +297,7 @@ Realiza los ejercicios **0–13 y 15–20 en `juegos`** y el **14 en `empresa`**
 
     - PK: (id_categoria)
 
-[Ver en el tema](alter_table.md#ejercicio-11-anadir-la-pk-de-categorias)
+[Ver en el tema](ejercicios_alter_table.md#ejercicio-11-anadir-la-pk-de-categorias)
 
 
 ## <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 12: Completar productos y la relación reflexiva</span></span> {#ejercicio-12-completar-productos-y-la-relacion-reflexiva}
@@ -321,7 +321,7 @@ Realiza los ejercicios **0–13 y 15–20 en `juegos`** y el **14 en `empresa`**
 
     Añade la PK de `productos` y su FK hacia `categorias`. En `vendedores`, añade únicamente la FK de `id_jefe` hacia `id_vendedor`; la PK y la FK de `id_ciudad` ya existen. `id_jefe` debe admitir nulos para los vendedores sin jefe.
 
-[Ver en el tema](alter_table.md#ejercicio-12-completar-productos-y-la-relacion-reflexiva)
+[Ver en el tema](ejercicios_alter_table.md#ejercicio-12-completar-productos-y-la-relacion-reflexiva)
 
 
 ## <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 13: Añadir las FK de lineas_compra</span></span> {#ejercicio-13-anadir-las-fk-de-lineas_compra}
@@ -340,7 +340,7 @@ Realiza los ejercicios **0–13 y 15–20 en `juegos`** y el **14 en `empresa`**
 
     Define la FK hacia `compras` con **ON DELETE CASCADE**, para que al borrar una compra se borren sus líneas. La FK hacia `productos` debe usar **ON DELETE NO ACTION**. Al terminar, comprueba que Juegos tiene ocho PK y nueve FK.
 
-[Ver en el tema](alter_table.md#ejercicio-13-anadir-las-fk-de-lineas_compra)
+[Ver en el tema](ejercicios_alter_table.md#ejercicio-13-anadir-las-fk-de-lineas_compra)
 
 
 ## <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 14: Combinar dominio, tipo y restricciones</span></span> {#ejercicio-14-combinar-dominio-tipo-y-restricciones}
@@ -373,7 +373,7 @@ Realiza los ejercicios **0–13 y 15–20 en `juegos`** y el **14 en `empresa`**
 
     El dominio solo comprueba el formato de 13 dígitos: no verifica el dígito de control del código de barras ni indica el país de fabricación.
 
-[Ver en el tema](tipos_enumerados.md#ejercicio-14-combinar-dominio-tipo-y-restricciones)
+[Ver en el tema](ejercicios_dominios_tipos.md#ejercicio-14-combinar-dominio-tipo-y-restricciones)
 
 
 ## <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 15: Dominios y tipos para jugadores</span></span> {#ejercicio-15-dominios-y-tipos-para-jugadores}
@@ -409,7 +409,7 @@ Realiza los ejercicios **0–13 y 15–20 en `juegos`** y el **14 en `empresa`**
 
     8. **Elimina los objetos de demostración:** primero la tabla y después el tipo enumerado y el dominio.
 
-[Ver en el tema](tipos_enumerados.md#ejercicio-15-dominios-y-tipos-para-jugadores)
+[Ver en el tema](ejercicios_dominios_tipos.md#ejercicio-15-dominios-y-tipos-para-jugadores)
 
 
 ## <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 16: Dominios y tipos para compras</span></span> {#ejercicio-16-dominios-y-tipos-para-compras}
@@ -445,7 +445,7 @@ Realiza los ejercicios **0–13 y 15–20 en `juegos`** y el **14 en `empresa`**
 
     8. **Elimina los objetos de demostración:** primero la tabla y después el tipo enumerado y el dominio.
 
-[Ver en el tema](tipos_enumerados.md#ejercicio-16-dominios-y-tipos-para-compras)
+[Ver en el tema](ejercicios_dominios_tipos.md#ejercicio-16-dominios-y-tipos-para-compras)
 
 
 ## <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 17: Dominios y tipos para líneas de compra</span></span> {#ejercicio-17-dominios-y-tipos-para-lineas-de-compra}
@@ -483,7 +483,7 @@ Realiza los ejercicios **0–13 y 15–20 en `juegos`** y el **14 en `empresa`**
 
     8. **Elimina los objetos de demostración:** primero la tabla y después el tipo enumerado y el dominio.
 
-[Ver en el tema](tipos_enumerados.md#ejercicio-17-dominios-y-tipos-para-lineas-de-compra)
+[Ver en el tema](ejercicios_dominios_tipos.md#ejercicio-17-dominios-y-tipos-para-lineas-de-compra)
 
 
 ## <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 18: Dominios y tipos para vendedores</span></span> {#ejercicio-18-dominios-y-tipos-para-vendedores}
@@ -520,80 +520,79 @@ Realiza los ejercicios **0–13 y 15–20 en `juegos`** y el **14 en `empresa`**
 
     8. **Elimina los objetos de demostración:** primero la tabla y después el tipo enumerado y el dominio.
 
-[Ver en el tema](tipos_enumerados.md#ejercicio-18-dominios-y-tipos-para-vendedores)
+[Ver en el tema](ejercicios_dominios_tipos.md#ejercicio-18-dominios-y-tipos-para-vendedores)
 
 
-## <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 19: Dominios y tipos para categorías de productos</span></span> {#ejercicio-19-dominios-y-tipos-para-categorias-de-productos}
+## <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 19: Tipos compuestos para categorías de productos</span></span> {#ejercicio-19-dominios-y-tipos-para-categorias-de-productos}
 
 !!! ejercicio "Juegos"
 
-    En la conexión **Juegos**, crea los objetos auxiliares necesarios para definir esta tabla y comprobar sus restricciones. Al terminar, elimina solo esos objetos de demostración.
+    En la conexión **Juegos**, combina un dominio, un enumerado y un tipo compuesto en una tabla auxiliar.
 
     **Modelo relacional**
 
-    **CATEGORIAS_DEMO** (<u>id_categoria</u>, descripcion, codigo_categoria, estado)
+    **CATEGORIAS_DEMO** (<u>id_categoria</u>, datos)
 
     - PK: (id_categoria)
 
+    **Tipo compuesto**
+
+    **DATOS_CATEGORIA_DEMO** (descripcion VARCHAR(100), codigo_categoria codigo_categoria_demo, estado estado_categoria_demo)
+
     Realiza estos pasos:
 
-    1. **Crea el dominio `codigo_categoria_demo`**, basado en `VARCHAR(5)`, para admitir únicamente códigos formados por tres letras mayúsculas seguidas de dos dígitos. Ejemplos válidos: `RPG01`, `ACC15` y `TAB99`.
+    1. **Crea el dominio `codigo_categoria_demo`**, basado en `VARCHAR(5)`, para admitir tres letras mayúsculas seguidas de dos dígitos, como `RPG01` o `ACC15`.
 
     2. **Crea el tipo enumerado `estado_categoria_demo`**, con los valores `Activa`, `Inactiva` y `Promocion`.
 
-    3. **Crea la tabla `categorias_demo`** con los campos del modelo. Utiliza `SERIAL` en `id_categoria` y decláralo como clave primaria. Aplica el dominio a `codigo_categoria` y el tipo enumerado a `estado`.
+    3. **Crea el tipo compuesto `datos_categoria_demo`** con los tres campos indicados. Después crea `categorias_demo` con `id_categoria SERIAL PRIMARY KEY` y una columna `datos` de ese tipo compuesto.
 
-    4. **Añade las validaciones:**
+    4. **Define las validaciones en la tabla**, mediante `CHECK` sobre los componentes de `datos`: la descripción debe estar informada y tener al menos 3 caracteres; si el estado es `Promocion`, debe tener al menos 10. Asigna un nombre a la restricción de promoción. No declares restricciones dentro de `CREATE TYPE`.
 
-        - `descripcion` no puede ser nula.
-        - `descripcion` debe tener al menos 3 caracteres.
-        - Define una **restricción de tabla con nombre** que garantice que una categoría en estado `Promocion` tenga una descripción de al menos 10 caracteres.
+    5. **Inserta una categoría válida con `ROW(...)`** y prueba por separado un código incorrecto, un estado inexistente, una descripción de dos caracteres, una descripción nula y una categoría en promoción con una descripción de menos de diez caracteres.
 
-    5. **Comprueba las restricciones** insertando una fila válida y categorías que deban rechazarse por un código incorrecto, un estado inexistente, una descripción demasiado corta y una descripción de categoría en promoción que incumpla la restricción de tabla.
+    6. **Consulta los componentes por separado**, utilizando `(datos).descripcion`, `(datos).codigo_categoria` y `(datos).estado`. Ejecuta cada inserción incorrecta por separado.
 
-    6. **Ejecuta las inserciones por separado.**
+    7. **Reflexiona:** explica la diferencia entre el dominio, el enumerado y el compuesto. ¿Por qué las validaciones de la descripción se definen en la tabla y no dentro de `CREATE TYPE`?
 
-    7. **Reflexiona:** explica qué ventajas tiene utilizar un dominio para los códigos de categoría cuando pueden existir varias tablas que almacenen este tipo de información.
+    8. **Elimina los objetos auxiliares en orden:** tabla, tipo compuesto, tipo enumerado y dominio. Conserva las tablas definitivas de Juegos.
 
-    8. **Elimina los objetos de demostración:** primero la tabla y después el tipo enumerado y el dominio.
-
-[Ver en el tema](tipos_enumerados.md#ejercicio-19-dominios-y-tipos-para-categorias-de-productos)
+[Ver en el tema](ejercicios_dominios_tipos.md#ejercicio-19-dominios-y-tipos-para-categorias-de-productos)
 
 
-## <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 20: Dominios y tipos para productos</span></span> {#ejercicio-20-dominios-y-tipos-para-productos}
+## <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 20: Tipos compuestos para productos</span></span> {#ejercicio-20-dominios-y-tipos-para-productos}
 
 !!! ejercicio "Juegos"
 
-    En la conexión **Juegos**, crea los objetos auxiliares necesarios para definir esta tabla y comprobar sus restricciones. Al terminar, elimina solo esos objetos de demostración.
+    En la conexión **Juegos**, combina un dominio, un enumerado y un tipo compuesto en una tabla auxiliar.
 
     **Modelo relacional**
 
-    **PRODUCTOS_DEMO2** (<u>id_producto</u>, nombre, precio, stock, nivel_edad, clasificacion)
+    **PRODUCTOS_DEMO2** (<u>id_producto</u>, nombre, ficha)
 
     - PK: (id_producto)
 
+    **Tipo compuesto**
+
+    **FICHA_PRODUCTO_DEMO** (precio NUMERIC(10,2), stock INTEGER, nivel_edad nivel_edad_demo, clasificacion clasificacion_producto_demo)
+
     Realiza estos pasos:
 
-    1. **Crea el dominio `nivel_edad_demo`**, basado en `SMALLINT`, para admitir únicamente los valores `3`, `7`, `12`, `16` y `18`.
+    1. **Crea el dominio `nivel_edad_demo`**, basado en `SMALLINT`, para admitir únicamente `3`, `7`, `12`, `16` y `18`.
 
-    2. **Crea el tipo enumerado `clasificacion_producto_demo`**, con los valores `Videojuego`, `Juego de mesa`, `Accesorio` y `Merchandising`.
+    2. **Crea el enumerado `clasificacion_producto_demo`**, con los valores `Videojuego`, `Juego de mesa`, `Accesorio` y `Merchandising`.
 
-    3. **Crea la tabla `productos_demo2`** con los campos del modelo. Utiliza `SERIAL` en `id_producto` y decláralo como clave primaria. Aplica el dominio a `nivel_edad` y el tipo enumerado a `clasificacion`.
+    3. **Crea el tipo compuesto `ficha_producto_demo`** con los cuatro campos indicados. Después crea `productos_demo2` con `id_producto SERIAL PRIMARY KEY`, `nombre VARCHAR(200) NOT NULL` y una columna `ficha` de ese tipo compuesto.
 
-    4. **Añade las validaciones:**
+    4. **Define las validaciones en la tabla**, mediante `CHECK` sobre los componentes de `ficha`: precio mayor que cero, stock no negativo y precio mínimo de 5 euros cuando la clasificación sea `Merchandising`. Asigna un nombre a esta última restricción.
 
-        - `nombre` no puede ser nulo.
-        - `precio` debe ser mayor que 0.
-        - `stock` debe ser no negativo.
-        - Define una **restricción de tabla con nombre** que garantice que los productos clasificados como `Merchandising` tengan un precio mínimo de 5 euros.
+    5. **Inserta un producto válido con `ROW(...)`** y prueba por separado una edad no permitida, una clasificación inexistente, un precio negativo, un stock negativo, un nombre nulo y un producto de `Merchandising` con precio inferior a 5.
 
-    5. **Comprueba las restricciones** insertando un producto válido y productos que deban rechazarse por un nivel de edad no permitido, una clasificación inexistente, un precio negativo y un precio de `Merchandising` inferior al mínimo exigido.
+    6. **Consulta los componentes de `ficha` por separado** mediante `(ficha).precio`, `(ficha).stock`, `(ficha).nivel_edad` y `(ficha).clasificacion`. Ejecuta cada inserción incorrecta por separado.
 
-    6. **Ejecuta cada inserción por separado.**
+    7. **Reflexiona:** explica cuándo puede resultar útil reutilizar una ficha compuesta en varias tablas y qué diferencia hay entre el tipo compuesto y una tabla que almacena filas.
 
-    7. **Reflexiona:** explica cuál es la diferencia entre utilizar un dominio y una restricción `CHECK` sobre una columna para controlar el nivel de edad recomendado.
+    8. **Elimina los objetos auxiliares en orden:** tabla, tipo compuesto, tipo enumerado y dominio. Conserva las tablas definitivas de Juegos.
 
-    8. **Elimina los objetos de demostración:** primero la tabla y después el tipo enumerado y el dominio.
-
-[Ver en el tema](tipos_enumerados.md#ejercicio-20-dominios-y-tipos-para-productos)
+[Ver en el tema](ejercicios_dominios_tipos.md#ejercicio-20-dominios-y-tipos-para-productos)
 

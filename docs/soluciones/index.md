@@ -7,7 +7,7 @@ Este apartado reúne los scripts de referencia. La guía general ofrece únicame
 - [Documento con las soluciones de los ejercicios 0–22 de Juegos](soluciones-ejercicios-ddl-juegos.docx): sentencias en orden, explicaciones, comprobaciones y limpieza de los objetos de prueba.
 
 - [Descargar las soluciones de los ejercicios 15–20 en Word](soluciones-ddl-juegos-15-20.docx).
-- [Soluciones y resultados de los ejercicios 15–20](ejercicios-ddl-15-20.md): dominios, tipos enumerados, pruebas válidas e incorrectas y limpieza.
+- [Soluciones y resultados de los ejercicios 15–20](ejercicios-ddl-15-20.md): dominios, tipos enumerados y compuestos, pruebas válidas e incorrectas y limpieza.
 - [Descargar el script SQL de los ejercicios 15–20](sql/juegos-ddl-ejercicios-15-20.sql).
 
 ## Creación de tablas
