@@ -6,12 +6,6 @@ Realiza estos ejercicios de ampliación después de estudiar CREATE TABLE, restr
 
 Consulta el [anexo de expresiones regulares y patrones](../anexo_patrones.md) para escribir los `CHECK` que validan formatos de texto.
 
-🦫 **DBeaver — Comprobaciones gráficas (14–20).** Abre la pestaña **Datos**, añade una fila y deja sin rellenar el identificador `SERIAL`. Guarda cada prueba por separado y descarta los cambios si se rechaza la fila.
-
-Si el desplegable del enumerado solo ofrece las etiquetas válidas, comprueba ahí que la etiqueta incorrecta no está disponible. Si el editor permite escribirla, intenta guardar la fila y comprueba el rechazo.
-
-En los ejercicios 19 y 20, abre el editor de valores de la celda compuesta. Si DBeaver muestra el valor como texto, escribe los atributos entre paréntesis, separados por comas y en el orden del tipo. Para probar un atributo nulo, deja vacía su posición, como en `(,RPG01,Activa)`. Para probar un valor nulo en una columna simple, usa la opción del editor para establecer `NULL`.
-
 ## <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 14: Combinar dominio, tipo y restricciones</span></span> {#ejercicio-14-combinar-dominio-tipo-y-restricciones}
 
 !!! ejercicio "Juegos"
@@ -40,9 +34,7 @@ En los ejercicios 19 y 20, abre el editor de valores de la celda compuesta. Si D
 
     7. **Reflexiona**: explica por qué en un inventario real puede ser útil permitir que el stock esté por debajo del mínimo.
 
-    8. **Elimina los objetos de demostración.** Elimina la tabla, el enumerado y el dominio del código de barras. Conserva `dom_importe_positivo` y `dom_entero_positivo` hasta el final del ejercicio 20.
-
-    El dominio solo comprueba el formato de 13 dígitos: no verifica el dígito de control del código de barras ni indica el país de fabricación.
+    8. **Opcional.** Elimina la tabla, el enumerado y el dominio del código de barras. Conserva `dom_importe_positivo` y `dom_entero_positivo` hasta el final del ejercicio 20.
 
 Guarda las sentencias de los ejercicios **14–20** en `juegos.sql` y conserva las ocho tablas definitivas de la tienda.
 
@@ -50,7 +42,7 @@ Guarda las sentencias de los ejercicios **14–20** en `juegos.sql` y conserva l
 
 !!! ejercicio "Juegos"
 
-    En la conexión **Juegos**, crea los objetos auxiliares necesarios para definir esta tabla y comprobar sus restricciones. Al terminar, elimina solo esos objetos de demostración.
+    En la conexión **Juegos**, crea los objetos auxiliares necesarios para definir esta tabla y comprobar sus restricciones.
 
     **Modelo relacional**
 
@@ -79,14 +71,14 @@ Guarda las sentencias de los ejercicios **14–20** en `juegos.sql` y conserva l
 
     7. **Reflexiona:** explica por qué el uso de un tipo enumerado puede ser más adecuado que almacenar el nivel como texto libre.
 
-    8. **Elimina los objetos de demostración:** primero la tabla y después el tipo enumerado y el dominio.
+    8. **Opcional.** Elimina primero la tabla y después el tipo enumerado y el dominio.
 
 
 ## <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 16: Dominios y tipos para compras</span></span> {#ejercicio-16-dominios-y-tipos-para-compras}
 
 !!! ejercicio "Juegos"
 
-    En la conexión **Juegos**, crea los objetos auxiliares necesarios para definir esta tabla y comprobar sus restricciones. Al terminar, elimina solo esos objetos de demostración.
+    En la conexión **Juegos**, crea los objetos auxiliares necesarios para definir esta tabla y comprobar sus restricciones.
 
     **Modelo relacional**
 
@@ -115,14 +107,14 @@ Guarda las sentencias de los ejercicios **14–20** en `juegos.sql` y conserva l
 
     7. **Reflexiona:** explica qué ventajas aporta un dominio frente a repetir la misma restricción `CHECK` en varias tablas.
 
-    8. **Elimina los objetos de demostración:** primero la tabla y después el tipo enumerado y el dominio.
+    8. **Opcional.** Elimina primero la tabla y después el tipo enumerado y el dominio.
 
 
 ## <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 17: Dominios y tipos para líneas de compra</span></span> {#ejercicio-17-dominios-y-tipos-para-lineas-de-compra}
 
 !!! ejercicio "Juegos"
 
-    En la conexión **Juegos**, crea los objetos auxiliares necesarios para definir esta tabla y comprobar sus restricciones. Al terminar, elimina solo esos objetos de demostración.
+    En la conexión **Juegos**, crea los objetos auxiliares necesarios para definir esta tabla y comprobar sus restricciones.
 
     **Modelo relacional**
 
@@ -153,14 +145,14 @@ Guarda las sentencias de los ejercicios **14–20** en `juegos.sql` y conserva l
 
     7. **Reflexiona:** explica por qué puede resultar útil controlar el estado de una línea de compra mediante un tipo enumerado en lugar de un campo de texto libre.
 
-    8. **Elimina los objetos de demostración:** primero la tabla y después el tipo enumerado y el dominio.
+    8. **Opcional.** Elimina primero la tabla y después el tipo enumerado y el dominio.
 
 
 ## <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 18: Dominios y tipos para vendedores</span></span> {#ejercicio-18-dominios-y-tipos-para-vendedores}
 
 !!! ejercicio "Juegos"
 
-    En la conexión **Juegos**, crea los objetos auxiliares necesarios para definir esta tabla y comprobar sus restricciones. Al terminar, elimina solo esos objetos de demostración.
+    En la conexión **Juegos**, crea los objetos auxiliares necesarios para definir esta tabla y comprobar sus restricciones.
 
     **Modelo relacional**
 
@@ -188,7 +180,7 @@ Guarda las sentencias de los ejercicios **14–20** en `juegos.sql` y conserva l
 
     7. **Reflexiona:** explica qué ventajas tiene definir un dominio para teléfonos cuando existen varias tablas que almacenan números telefónicos.
 
-    8. **Elimina los objetos de demostración:** primero la tabla y después el tipo enumerado y el dominio.
+    8. **Opcional.** Elimina primero la tabla y después el tipo enumerado y el dominio.
 
 
 ## <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 19: Tipos compuestos para categorías de productos</span></span> {#ejercicio-19-dominios-y-tipos-para-categorias-de-productos}
@@ -223,7 +215,7 @@ Guarda las sentencias de los ejercicios **14–20** en `juegos.sql` y conserva l
 
     7. **Reflexiona:** explica la diferencia entre el dominio, el enumerado y el compuesto. ¿Por qué las validaciones de la descripción se definen en la tabla y no dentro de `CREATE TYPE`?
 
-    8. **Elimina los objetos auxiliares en orden:** tabla, tipo compuesto, tipo enumerado y dominio. Conserva las tablas definitivas de Juegos.
+    8. **Opcional.** Elimina los objetos auxiliares en este orden: tabla, tipo compuesto, tipo enumerado y dominio. Conserva las tablas definitivas de Juegos.
 
 ## <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 20: Tipos compuestos para productos</span></span> {#ejercicio-20-dominios-y-tipos-para-productos}
 
@@ -257,7 +249,6 @@ Guarda las sentencias de los ejercicios **14–20** en `juegos.sql` y conserva l
 
     7. **Reflexiona:** explica cuándo puede resultar útil reutilizar una ficha compuesta en varias tablas y qué diferencia hay entre el tipo compuesto y una tabla que almacena filas.
 
-    8. **Elimina los objetos auxiliares en orden:** tabla, tipo compuesto, tipo enumerado y dominio de este ejercicio. Elimina al final `dom_importe_positivo` y `dom_entero_positivo`, una vez eliminados todos los objetos auxiliares que dependen de ellos. Conserva las tablas definitivas de Juegos.
+    8. **Opcional.** Elimina los objetos auxiliares en este orden: tabla, tipo compuesto, tipo enumerado y dominio de este ejercicio. Si también quieres eliminar `dom_importe_positivo` y `dom_entero_positivo`, hazlo después de eliminar todos los objetos auxiliares que dependen de ellos. Conserva las tablas definitivas de Juegos.
 
-**Antes de continuar:** Elimina únicamente las tablas, los tipos y los dominios de demostración. Conserva las tablas definitivas de Juegos.
-
+Si decides eliminar los objetos de demostración, conserva las tablas definitivas de Juegos.
