@@ -1125,4 +1125,4 @@ Usar la tabla anterior para calcular el máximo, mínimo y media de **stock**. C
 
     *1 filas.*
 
-Descarga las [consultas de solución](../soluciones/sql/juegos-dql-basico.sql).
+

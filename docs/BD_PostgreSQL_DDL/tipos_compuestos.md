@@ -16,6 +16,7 @@ A diferencia de un **tipo enumerado**, que limita un valor a una lista de etique
     <table class="syntax-table syntax-completa">
     <tbody>
     <tr><td><code>CREATE TYPE [<span class="ddl-table">esquema</span>.]<span class="ddl-type">nombre_tipo</span> AS (</code><br><code>    <span class="ddl-field">campo1</span> <span class="ddl-type">tipo1</span></code><br><code>    [, <span class="ddl-field">campo2</span> <span class="ddl-type">tipo2</span>, ...]</code><br><code>);</code></td></tr>
+    <tr><td><code>ALTER TYPE [<span class="ddl-table">esquema</span>.]<span class="ddl-type">nombre_tipo</span></code><br><code> { <span class="ddl-option">ADD ATTRIBUTE</span> <span class="ddl-field">campo</span> <span class="ddl-type">tipo</span></code><br><code> | <span class="ddl-option">DROP ATTRIBUTE</span> <span class="ddl-field">campo</span></code><br><code> | <span class="ddl-option">ALTER ATTRIBUTE</span> <span class="ddl-field">campo</span> <span class="ddl-option">TYPE</span> <span class="ddl-type">nuevo_tipo</span> };</code><br><br><code>ALTER TYPE <span class="ddl-type">nombre_tipo</span></code><br><code>    <span class="ddl-option">RENAME ATTRIBUTE</span> <span class="ddl-field">campo</span> <span class="ddl-option">TO</span> <span class="ddl-field">nuevo_nombre</span>;</code></td></tr>
     <tr><td><code>DROP TYPE [ <span class="ddl-option">IF EXISTS</span> ] [<span class="ddl-table">esquema</span>.]<span class="ddl-type">nombre_tipo</span></code><br><code>    [ <span class="ddl-option">CASCADE</span> | <span class="ddl-option">RESTRICT</span> ];</code></td></tr>
     </tbody></table>
     </div>
@@ -23,6 +24,10 @@ A diferencia de un **tipo enumerado**, que limita un valor a una lista de etique
     - <code class="ddl-type">nombre_tipo</code>: nombre que utilizaremos como tipo de una columna.
     - <code class="ddl-field">campo1</code>, <code class="ddl-field">campo2</code>: componentes del valor compuesto, separados por comas.
     - <code class="ddl-type">tipo1</code>, <code class="ddl-type">tipo2</code>: tipo de dato de cada componente; no tienen que ser iguales.
+    - `ALTER TYPE`: modifica la estructura de un tipo compuesto existente. Sus campos se denominan **atributos**; por eso se utiliza `ATTRIBUTE`, en lugar de `COLUMN`.
+    - `ADD ATTRIBUTE` y `DROP ATTRIBUTE`: añaden o eliminan un campo del tipo.
+    - `ALTER ATTRIBUTE ... TYPE`: cambia el tipo de dato de un campo.
+    - `RENAME ATTRIBUTE ... TO`: cambia el nombre de un campo.
     - <code class="ddl-option">IF EXISTS</code>: evita el error si el tipo no existe.
     - <code class="ddl-option">RESTRICT</code>: impide eliminar el tipo si existen objetos que dependen de él; es el comportamiento predeterminado.
     - <code class="ddl-option">CASCADE</code>: elimina también los objetos dependientes. En el ejemplo eliminaremos primero la tabla y después el tipo, sin utilizar esta opción.
@@ -53,31 +58,58 @@ Vamos a definir un tipo para direcciones y utilizarlo en una **tabla auxiliar**.
     );
     ```
 
-    Actualiza DBeaver: el tipo define la estructura de `direccion`, mientras que `contactos_demo` es la tabla que almacenará las filas.
+    🔄 Refresca la conexión **Empresa** y despliega **Esquemas → public → Data types** para ver `direccion_demo`. La tabla `contactos_demo` aparece en **Tablas**.
 
-    Para probarlo, inserta una dirección mediante `ROW(...)`, respetando el orden de los componentes:
+    ![Data types con direccion_demo y la tabla contactos_demo](../img/empresa/10-compuesto.svg){ width="700" }
 
-    ```sql
-    INSERT INTO contactos_demo (nombre, direccion)
-    VALUES ('Ana', ROW('Calle Mayor', 12, 'Valencia', '46001'));
+    🦫 **DBeaver — Comprobación gráfica:** añade una fila desde el **editor de datos**:
 
-    SELECT nombre,
-           (direccion).calle AS calle,
-           (direccion).numero AS numero,
-           (direccion).ciudad AS ciudad,
-           (direccion).codigo_postal AS codigo_postal
-    FROM contactos_demo;
-    ```
+    1. Abre `contactos_demo` y selecciona la pestaña **Datos**.
+    2. Añade una fila nueva y deja `codigo` sin rellenar para que se genere automáticamente.
+    3. Escribe `Ana` en `nombre` y completa `direccion` con los valores `Calle Mayor`, `12`, `Valencia` y `46001`, respetando el orden de los campos del tipo. Si el editor muestra el valor compuesto como texto, utiliza `("Calle Mayor",12,Valencia,46001)`.
+    4. Guarda los cambios del editor de datos.
 
-    `ROW(...)` construye el valor compuesto. Para consultar un componente se utiliza `(columna).campo`: los paréntesis permiten identificar la columna compuesta antes de acceder al campo.
-
-    El resultado esperado es una fila:
+    🦫 Comprueba en la pestaña **Datos** que la fila guardada contiene estos valores en los campos de la dirección:
 
     | nombre | calle | numero | ciudad | codigo_postal |
     | --- | --- | --- | --- | --- |
     | Ana | Calle Mayor | 12 | Valencia | 46001 |
 
 
+
+
+
+`ALTER TYPE` modifica el tipo y, por tanto, la estructura de las columnas que lo utilizan. No añade una columna independiente a `contactos_demo`.
+
+!!! example practica "Pruébalo: Modificar el tipo compuesto"
+
+    Desde **Empresa**, después del ejemplo anterior y antes de eliminar los objetos, ejecuta las sentencias en este orden:
+
+    ```sql
+    -- Añade un campo a la dirección.
+    ALTER TYPE direccion_demo ADD ATTRIBUTE pais VARCHAR(100);
+
+    -- Cambia el nombre del campo añadido.
+    ALTER TYPE direccion_demo RENAME ATTRIBUTE pais TO pais_residencia;
+
+    ```
+
+    ```sql
+    -- Amplía el tamaño del campo nuevo.
+    ALTER TYPE direccion_demo
+        ALTER ATTRIBUTE pais_residencia TYPE VARCHAR(150);
+
+    -- Elimina ese campo y recupera la estructura inicial del tipo.
+    ALTER TYPE direccion_demo DROP ATTRIBUTE pais_residencia;
+    ```
+
+    Al terminar, `direccion_demo` vuelve a tener sus cuatro campos originales. Eliminar un atributo elimina también los valores almacenados en ese atributo.
+
+    🔄 **Refresca DBeaver:** actualiza la conexión **Empresa** y despliega **Esquemas → public → Data types** y **Tablas**.
+
+    ![Tipo compuesto con sus cuatro campos originales](../img/empresa/10-compuesto.svg){ width="700" }
+
+    🦫 **DBeaver — Comprobación gráfica:** abre **Data types → direccion_demo** y revisa sus atributos. Deben aparecer únicamente `calle`, `numero`, `ciudad` y `codigo_postal`.
 
 !!! example practica "Pruébalo: Eliminar la tabla y el tipo compuesto"
 
@@ -88,8 +120,14 @@ Vamos a definir un tipo para direcciones y utilizarlo en una **tabla auxiliar**.
     DROP TYPE direccion_demo;
     ```
 
-    Comprueba en DBeaver que han desaparecido estos dos objetos. Se conservan las cinco tablas de Empresa.
+    🔄 **Refresca DBeaver:** actualiza la conexión **Empresa** y despliega **Esquemas → public → Data types** y **Tablas**.
 
-![Empresa conserva sus cinco tablas después de eliminar la tabla auxiliar y el tipo compuesto](../img/empresa/07-empresa-completa.png){ width="800" }
+    ![Empresa sin el tipo compuesto ni la tabla auxiliar](../img/empresa/12-tipos-eliminados.svg){ width="700" }
+
+    🦫 **DBeaver — Comprobación gráfica:** comprueba que han desaparecido estos dos objetos. Se conservan las cinco tablas de Empresa.
+
+
 
 Consulta la [documentación de tipos compuestos de PostgreSQL 17](https://www.postgresql.org/docs/17/rowtypes.html).
+
+Consulta también la [sintaxis de ALTER TYPE en PostgreSQL 17](https://www.postgresql.org/docs/17/sql-altertype.html).

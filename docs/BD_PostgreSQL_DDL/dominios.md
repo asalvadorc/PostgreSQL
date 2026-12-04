@@ -41,6 +41,8 @@ Un dominio reutiliza un tipo de dato y sus restricciones en distintas columnas. 
 
 En los CHECK de un dominio, `VALUE` representa el valor que se está validando. Los cambios deben ser compatibles con los datos de las columnas que ya lo utilizan.
 
+Para validar formatos de texto con `VALUE`, consulta el [anexo de expresiones regulares y patrones](../anexo_patrones.md).
+
 !!! example practica "Pruébalo: Probar un dominio"
 
     Crea el dominio y la tabla que lo utiliza. Revisa sus definiciones antes de eliminar los objetos.
@@ -52,13 +54,27 @@ En los CHECK de un dominio, `VALUE` representa el valor que se está validando. 
         id_promocion SERIAL PRIMARY KEY,
         descuento porcentaje_demo NOT NULL
     );
+    ```
+
+    🔄 Refresca la conexión **Empresa** y despliega **Esquemas → public → Data types** para localizar `porcentaje_demo`. En **Tablas** aparecerá `promociones_demo`.
+
+    ![Data types con el dominio porcentaje_demo y la tabla promociones_demo](../img/empresa/08-dominio.svg){ width="700" }
+
+    🦫 **DBeaver — Comprobación gráfica:** abre `promociones_demo` y selecciona **Datos**. Añade una fila con `descuento` igual a `25`, dejando `id_promocion` sin rellenar, y guarda los cambios. Después prueba otra fila con `descuento` igual a `150`: al guardar, el dominio debe rechazarla. Descarta los cambios de esa fila incorrecta antes de continuar.
+
+!!! example practica "Pruébalo: Eliminar la tabla y el dominio"
+
+    Desde **Empresa**, elimina primero la tabla dependiente y después el dominio:
+
+    ```sql
     DROP TABLE promociones_demo;
     DROP DOMAIN porcentaje_demo;
     ```
 
-Actualiza la conexión **Empresa** y despliega las tablas. Esta imagen orientativa muestra el estado al terminar el ejemplo:
+    🔄 **Refresca DBeaver:** actualiza la conexión **Empresa** y despliega **Esquemas → public → Data types** y **Tablas**.
 
-![Empresa tras eliminar promociones_demo y porcentaje_demo: las cinco tablas originales se conservan](../img/empresa/07-empresa-completa.png){ width="800" }
+    ![Empresa sin el dominio ni la tabla auxiliar](../img/empresa/12-tipos-eliminados.svg){ width="700" }
 
+    🦫 **DBeaver — Comprobación gráfica:** comprueba que `promociones_demo` y `porcentaje_demo` han desaparecido. Se conservan las cinco tablas de Empresa.
 
 La práctica que combina un dominio con un tipo enumerado se realizará en el [ejercicio 14 de dominios y tipos](ejercicios_dominios_tipos.md#ejercicios-juegos). Conserva esa actividad para después de estudiar los tipos enumerados.

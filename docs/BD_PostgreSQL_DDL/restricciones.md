@@ -48,6 +48,8 @@ Los siguientes fragmentos muestran distintas reglas posibles. Son ejemplos de re
 | Expresión regular | `campo ~ 'patron'` | `CHECK (telefono ~ '^[0-9]{9}$')` |
 | Función sobre un valor | `funcion(campo)` dentro de una condición | `CHECK (char_length(nombre) >= 3)` |
 
+El [anexo de expresiones regulares y patrones](../anexo_patrones.md) explica cómo usar `LIKE` y `~` dentro de un `CHECK`.
+
 `BETWEEN` incluye los dos extremos. También pueden utilizarse `NOT BETWEEN`, `NOT IN` y `NOT LIKE`. En los patrones de `LIKE`, `%` representa cualquier secuencia de caracteres y `_` un único carácter. El operador `~` comprueba una expresión regular y distingue mayúsculas de minúsculas.
 
 **Combinar condiciones con AND y OR**

@@ -108,6 +108,7 @@ nav:
       # - Seguridad y control de acceso:
       #     - Usuarios y privilegios: BD_PostgreSQL_DDL/3_usuarios_roles_privilegios.md
       - 5. Enunciados de todos los ejercicios: BD_PostgreSQL_DDL/enunciados_ejercicios.md
+      - Anexo de expresiones regulares y patrones: anexo_patrones.md
   # DML se muestra en la versión de revisión (mkdocs.revision.yml).
   # - DML - Manipulación de Datos:
   #     - 1. Introducción y carga de datos: BD_PostgreSQL_DML/1_introducci.md
@@ -143,6 +144,5 @@ nav:
     #  - 4. Consultas de operaciones de conjuntos: BD_PostgreSQL_DQL_Avancat/24_consultes_doperacions_de_conjunts.md
 
 #  - Soluciones:
-    #  - Referencias y scripts: soluciones/index.md
     #  - DQL básico: BD_PostgreSQL_DQL/exercicis_de_tot_el_tema_amb_els_resultats.md
     #  - DQL avanzado: BD_PostgreSQL_DQL_Avancat/exercicis_de_tot_el_tema_amb_els_resultats.md

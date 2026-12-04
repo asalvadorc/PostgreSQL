@@ -1,2 +1,5 @@
 site/
 .codex-check/
+
+# Soluciones locales del profesorado
+/soluciones/

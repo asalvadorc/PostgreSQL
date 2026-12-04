@@ -744,4 +744,4 @@ Sacar mediante EXCEPT las ciudades donde hay vendedores pero no jugadores.
 
     *Resultado: 0 filas con los datos iniciales.*
 
-Descarga las [consultas de solución](../soluciones/sql/juegos-dql-avanzado.sql).
+
