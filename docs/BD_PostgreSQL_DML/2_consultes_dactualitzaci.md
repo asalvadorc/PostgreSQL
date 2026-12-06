@@ -1,90 +1,151 @@
-# 2. INSERT, UPDATE y DELETE
+# 2. INSERT, DELETE y UPDATE
 
-Trabaja en tu conexión **juegos**, después de la [carga inicial](1_introducci.md). Verifica siempre `SELECT current_database();`.
+Realiza los ejemplos en **Empresa** y los [ejercicios](#exercicis) en **Juegos**. Comprueba la conexión activa con `SELECT current_database();` antes de ejecutar cada bloque.
+
+## Preparar los ejemplos en Empresa
+
+Abre un editor SQL conectado a `empresa` y ejecuta la preparación una vez. Mantén abierto ese editor para los tres apartados. Las tablas temporales reproducen columnas y tipos del modelo. Los códigos de departamento se usan como valores de prueba en esas tablas.
+
+```sql
+BEGIN;
+
+CREATE TEMP TABLE empleados_practica AS
+SELECT codigo, nombre, fecha_nacimiento, salario, codigo_departamento
+FROM empleados WITH NO DATA;
+
+CREATE TEMP TABLE empleados_seleccion AS
+SELECT codigo, nombre, fecha_nacimiento, salario, codigo_departamento
+FROM empleados WITH NO DATA;
+```
+
+Al terminar los ejemplos, ejecuta `ROLLBACK;` en el mismo editor. La transacción revierte los cambios y elimina las tablas temporales creadas en ella.
 
 ## 2.1 INSERT
 
-```sql
-INSERT INTO tabla (columna1, columna2) VALUES (valor1, valor2);
-```
+`INSERT` añade filas con valores escritos directamente o con datos devueltos por un `SELECT`.
 
-Nombra las columnas para que el orden sea explícito. Si omites un código SERIAL se genera; si omites una columna sin valor por defecto, queda NULL cuando está permitido.
+### Insertar una o varias filas con VALUES
 
 ```sql
-BEGIN;
-INSERT INTO categorias (descripcion) VALUES ('Realidad virtual')
-RETURNING id_categoria, descripcion;
-ROLLBACK;
+INSERT INTO tabla (columna1, columna2)
+VALUES (valor1, valor2), (otro_valor1, otro_valor2);
 ```
 
-`RETURNING` muestra la fila insertada. También se pueden insertar varias filas o el resultado de un `SELECT`:
+Cada grupo de valores corresponde a una fila. Escribe la lista de columnas para fijar su orden y dejar que las columnas omitidas tomen su valor por defecto o `NULL` si lo admiten. Para solicitar un valor por defecto de forma explícita escribe `DEFAULT`. `NULL` representa un valor ausente y se escribe sin comillas.
+
+Inserta primero una persona con su fecha de nacimiento y luego dos cuyas fechas se desconocen.
 
 ```sql
-BEGIN;
-CREATE TEMP TABLE productos_copia AS SELECT * FROM productos WITH NO DATA;
-INSERT INTO productos_copia SELECT * FROM productos WHERE id_categoria = 3;
-SELECT * FROM productos_copia;
-ROLLBACK;
+INSERT INTO empleados_practica
+    (codigo, nombre, fecha_nacimiento, salario, codigo_departamento)
+VALUES (101, 'Alba Ferrer', DATE '1995-03-12', 1500, 6);
+
+INSERT INTO empleados_practica (codigo, nombre, salario, codigo_departamento)
+VALUES (102, 'Bruno Vidal', 1650, 6),
+       (103, 'Clara Soler', 1850, 7);
+
+SELECT codigo, nombre, fecha_nacimiento, salario, codigo_departamento
+FROM empleados_practica
+ORDER BY codigo;
 ```
 
-### Insertar filas relacionadas
+En Juegos, varias tablas tienen una PK `SERIAL`. Omite esa columna al insertar y usa `RETURNING id_categoria`, `RETURNING id_jugador` o `RETURNING id_compra` para saber qué código se generó. Si escribes un código explícito, la secuencia conserva su posición.
 
-Primero crea las filas referenciadas y después las dependientes. En este ejemplo una CTE recupera el código generado de la compra para insertar su línea:
+### Insertar las filas devueltas por SELECT
+
+En `INSERT ... SELECT`, escribe primero las columnas de destino y después el `SELECT` que proporciona sus valores. PostgreSQL los asigna por posición. La consulta debe devolver el mismo número de columnas y tipos compatibles.
 
 ```sql
-BEGIN;
-WITH nueva_compra AS (
-    INSERT INTO compras (fecha, id_jugador, id_vendedor, iva, descuento)
-    VALUES (CURRENT_DATE, 1, 2, 21, 0)
-    RETURNING id_compra
-)
-INSERT INTO lineas_compra
-    (id_compra, num_linea, id_producto, cantidad, precio_unitario, descuento_linea)
-SELECT id_compra, 1, 1, 1, 59.99, 0 FROM nueva_compra;
-ROLLBACK;
+INSERT INTO empleados_seleccion
+    (codigo, nombre, fecha_nacimiento, salario, codigo_departamento)
+SELECT codigo, nombre, fecha_nacimiento, salario, codigo_departamento
+FROM empleados_practica
+WHERE codigo_departamento IN (6, 7)
+RETURNING codigo, nombre;
 ```
 
-Una compra sin jugador o vendedor falla por NOT NULL. Una referencia a un código inexistente falla por la FK. Al probar un error dentro de una transacción, ejecuta después `ROLLBACK;` para salir de su estado abortado.
+El resultado muestra los tres empleados copiados. Cuando una tabla referencia a otra, inserta primero las filas referenciadas. En Juegos, la categoría debe existir antes que el producto, y la compra y sus productos deben existir antes que las líneas.
 
-## 2.2 UPDATE
+[Practica INSERT en Juegos](exercicis_de_tot_el_tema.md#insertar-filas).
+
+## 2.2 DELETE
+
+`DELETE` elimina filas completas. `WHERE` determina qué filas se borran. Al omitirlo, la tabla queda vacía y su estructura se conserva.
 
 ```sql
-UPDATE tabla SET columna = expresion WHERE condicion;
+DELETE FROM tabla
+WHERE condicion;
 ```
 
-Antes de actualizar, ejecuta un `SELECT` con el mismo filtro para revisar qué filas cambiarán.
+Usa primero un `SELECT` con el mismo filtro y, si las filas son las esperadas, ejecuta el borrado. `RETURNING` permite comprobar qué filas se eliminaron.
 
 ```sql
-BEGIN;
-SELECT id_producto, nombre, precio FROM productos WHERE id_categoria = 3;
-UPDATE productos
-SET precio = ROUND(precio * 1.05, 2)
-WHERE id_categoria = 3
-RETURNING id_producto, nombre, precio;
-ROLLBACK;
+SELECT codigo, nombre
+FROM empleados_seleccion
+WHERE codigo_departamento = 7;
+
+DELETE FROM empleados_seleccion
+WHERE codigo_departamento = 7
+RETURNING codigo, nombre;
+
+SELECT codigo, nombre FROM empleados_seleccion ORDER BY codigo;
 ```
 
-Sin `WHERE` se modifican todas las filas. `SET codigo_postal = NULL` elimina el valor; la cadena vacía no es NULL.
+Se elimina Clara y quedan Alba y Bruno. Para vaciar esa tabla temporal puedes ejecutar `DELETE FROM empleados_seleccion;`.
 
-## 2.3 DELETE
+En Juegos, al eliminar una compra se eliminan sus líneas por `ON DELETE CASCADE`. En cambio, la FK de una línea hacia su producto tiene `NO ACTION`. PostgreSQL rechaza el borrado de un producto que siga referenciado.
+
+[Practica DELETE en Juegos](exercicis_de_tot_el_tema.md#eliminar-filas).
+
+## 2.3 UPDATE
+
+`UPDATE` cambia los valores de una o varias columnas. Separa las asignaciones con comas. Usa `WHERE` para limitar las filas. Sin ese filtro, se modifican todas.
 
 ```sql
-DELETE FROM tabla WHERE condicion;
+UPDATE tabla
+SET columna1 = expresion1,
+    columna2 = expresion2
+WHERE condicion;
 ```
+
+En Empresa, revisa los salarios del departamento 6, súbelos un 5 % y comprueba el resultado. La expresión usa el salario de cada fila.
 
 ```sql
-BEGIN;
-DELETE FROM compras WHERE id_compra = 12;
-SELECT COUNT(*) FROM lineas_compra WHERE id_compra = 12;
-ROLLBACK;
+SELECT codigo, nombre, salario
+FROM empleados_practica
+WHERE codigo_departamento = 6;
+
+UPDATE empleados_practica
+SET salario = ROUND(salario * 1.05, 2)
+WHERE codigo_departamento = 6
+RETURNING codigo, nombre, salario;
 ```
 
-El resultado es 0 porque la FK de `lineas_compra` hacia `compras` tiene `ON DELETE CASCADE`. El `ROLLBACK` restaura la compra y sus diez líneas. Si construiste esa FK sin cascada, corrígela siguiendo la práctica DDL antes de realizar el ejemplo.
+Los salarios de Alba y Bruno pasan a 1575.00 y 1732.50. También puedes cambiar varios campos de una misma fila y asignar `NULL` a un campo opcional.
 
-No puedes borrar un producto que siga referenciado por una línea con `NO ACTION`. No resuelvas el error quitando restricciones: revisa la operación que se pide.
+```sql
+UPDATE empleados_practica
+SET fecha_nacimiento = NULL,
+    codigo_departamento = 7
+WHERE codigo = 101
+RETURNING codigo, nombre, fecha_nacimiento, codigo_departamento;
+```
+
+Para buscar valores ausentes usa `IS NULL`. La cadena vacía `''` es un valor de texto. Después de comprobar los resultados, cierra la práctica en Empresa con `ROLLBACK;`.
+
+[Practica UPDATE en Juegos](exercicis_de_tot_el_tema.md#modificar-filas).
 
 ## 2.4 Transacciones
 
-`BEGIN` inicia una transacción, `COMMIT` confirma y `ROLLBACK` revierte sus cambios. Utiliza `ROLLBACK` para las prácticas que deben conservar los datos iniciales. `TRUNCATE` vacía tablas completas y no acepta `WHERE`; no lo confundas con un borrado filtrado.
+`BEGIN` inicia una transacción, `COMMIT` confirma los cambios y `ROLLBACK` los revierte. Ejecuta las comprobaciones en la misma conexión antes de revertir. Si una sentencia falla dentro de una transacción, ejecuta `ROLLBACK` antes de comenzar otra.
 
-Continúa con los [ejercicios DML de Juegos](exercicis_de_tot_el_tema.md). Al terminar, pasa a DQL y conserva las cargas iniciales.
+## Ejercicios { #exercicis }
+
+Cambia a **Juegos** con los [datos iniciales cargados](1_introducci.md#11-cargar-juegos). Conserva los cambios de los ejercicios de inserción dentro de la misma transacción hasta comprobar el borrado en cascada.
+
+- [Insertar categorías, productos, jugadores y compras](exercicis_de_tot_el_tema.md#insertar-filas)
+- [Eliminar compras y productos](exercicis_de_tot_el_tema.md#eliminar-filas)
+- [Modificar códigos postales, precios y otros datos](exercicis_de_tot_el_tema.md#modificar-filas)
+- [Comprobar el efecto de un error en una transacción](exercicis_de_tot_el_tema.md#transacciones)
+
+Adaptación de los apuntes previos de [consultas de actualización](https://asalvadorc.github.io/BBDD_PostgreSQL_DML/2_consultes_dactualitzaci/#exercicis), con licencia [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/).

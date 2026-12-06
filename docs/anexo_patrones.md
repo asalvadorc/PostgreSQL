@@ -8,15 +8,15 @@ Una restricción `CHECK` puede validar el formato de un texto al insertar o modi
 
 | Condición de validación | Admite textos que… | Ejemplo |
 | --- | --- | --- |
-| `CHECK (nombre LIKE 'Pro%')` | Empiezan por `Pro`. | `Producto` |
-| `CHECK (nombre LIKE '%Pro')` | Terminan en `Pro`. | `Mando Pro` |
-| `CHECK (nombre LIKE '%Pro%')` | Contienen `Pro` en cualquier posición. | `Mando Pro XL` |
-| `CHECK (referencia LIKE 'PG__')` | Empiezan por `PG` y tienen dos caracteres más. | `PG01`, `PGAB` |
+| `CHECK (etiqueta LIKE 'Sala%')` | Empiezan por `Sala`. | `Sala Norte` |
+| `CHECK (archivo LIKE '%.pdf')` | Terminan en `.pdf`. | `plano.pdf` |
+| `CHECK (titulo LIKE '%taller%')` | Contienen `taller` en cualquier posición. | `Horario del taller` |
+| `CHECK (sector LIKE 'A_')` | Empiezan por `A` y tienen un carácter más. | `A3`, `AB` |
 
-Para exigir un guion bajo literal después de `PG`, puedes elegir `!` como carácter de escape y escribir `!_` en el patrón.
+Para exigir un guion bajo literal después de `aula`, puedes elegir `!` como carácter de escape y escribir `!_` en el patrón.
 
 ```sql
-CHECK (referencia LIKE 'PG!_%' ESCAPE '!')
+CHECK (etiqueta LIKE 'aula!_%' ESCAPE '!')
 ```
 
 ## Expresiones regulares con ~
@@ -39,23 +39,23 @@ Los anclajes `^` y `$` permiten validar el formato completo. Por ejemplo, `'abc1
 En una restricción de columna se usa el nombre de la columna. En un dominio se usa `VALUE` para representar el valor que se valida.
 
 ```sql
-CREATE TABLE telefonos_prueba (
-    telefono TEXT NOT NULL CHECK (telefono ~ '^[0-9]{9}$')
+CREATE TABLE planos (
+    archivo TEXT NOT NULL CHECK (archivo ~ '^[a-z]+[.]pdf$')
 );
 
-CREATE DOMAIN dom_codigo_postal AS VARCHAR(5)
-    CHECK (VALUE ~ '^[0-9]{5}$');
+CREATE DOMAIN dom_casilla AS TEXT
+    CHECK (VALUE ~ '^[A-H][1-8]$');
 ```
 
-Un `CHECK` rechaza el valor cuando la condición devuelve `false`. Al comparar `NULL` con un patrón, el resultado es `NULL` y la restricción lo acepta. Declara `NOT NULL` en la columna si el dato es obligatorio. Guarda códigos postales y otros identificadores como texto para conservar ceros iniciales como el de `08001`.
+Un `CHECK` rechaza el valor cuando la condición devuelve `false`. Al comparar `NULL` con un patrón, el resultado es `NULL` y la restricción lo acepta. Declara `NOT NULL` en la columna si el dato es obligatorio. Guarda como texto los identificadores cuyos ceros iniciales sean significativos, como el número de taquilla `0042`.
 
-| Formato de los ejercicios | Expresión regular | Válido | No válido |
+| Formato | Expresión regular | Válido | No válido |
 | --- | --- | --- | --- |
-| Código de barras de 13 dígitos | `^[0-9]{13}$` | `0123456789012` | `123456789012` |
-| Código postal de 5 dígitos | `^[0-9]{5}$` | `08001` | `08A01` |
-| Referencia de pago con `PG` y 10 dígitos | `^PG[0-9]{10}$` | `PG0000000001` | `PG000000000A` |
-| Código de categoría con 3 letras mayúsculas y 2 dígitos | `^[A-Z]{3}[0-9]{2}$` | `RPG01` | `RPG001` |
+| Archivo con nombre en minúsculas y extensión `.pdf` | `^[a-z]+[.]pdf$` | `plano.pdf` | `Plano.pdf` |
+| Casilla de ajedrez con letra mayúscula | `^[A-H][1-8]$` | `D4` | `D9` |
+| Taquilla con cuatro dígitos | `^[0-9]{4}$` | `0042` | `A042` |
+| Planta de un edificio con un dígito y un sufijo `B` opcional | `^[0-9]B?$` | `3B` | `3C` |
 
-`CHECK (referencia LIKE 'PG__________')` exige el prefijo `PG` y diez caracteres después. Si esos diez caracteres deben ser dígitos, usa `CHECK (referencia ~ '^PG[0-9]{10}$')`.
+`CHECK (sector LIKE 'A_')` admite cualquier carácter después de `A`. Si ese carácter debe ser un dígito, usa `CHECK (sector ~ '^A[0-9]$')`.
 
 Consulta la documentación de [patrones](https://www.postgresql.org/docs/17/functions-matching.html) y [restricciones](https://www.postgresql.org/docs/17/ddl-constraints.html#DDL-CONSTRAINTS-CHECK-CONSTRAINTS) de PostgreSQL 17.

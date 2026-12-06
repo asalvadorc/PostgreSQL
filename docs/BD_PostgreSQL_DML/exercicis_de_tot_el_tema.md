@@ -1,31 +1,59 @@
-# Ejercicios DML: Juegos
+# Ejercicios DML de Juegos
 
-Trabaja sobre tu **juegos local**, con sus datos iniciales cargados. Para cada bloque utiliza `BEGIN` y termina con `ROLLBACK`, de modo que DQL utilice el mismo conjunto de datos. Si quieres conservar un cambio, sustituye `ROLLBACK` por `COMMIT` solo cuando el profesor lo indique.
+Trabaja en **Juegos** con los [datos iniciales cargados](1_introducci.md). Consulta el [modelo relacional](../juegos.md) para localizar las claves y los campos obligatorios. Guarda las sentencias y las comprobaciones en `03_juegos_dml.sql`.
 
-Consulta el [modelo de Juegos](../juegos.md) y la [carga inicial](1_introducci.md).
+## Insertar filas { #insertar-filas }
 
-**Ex_1.** Inserta las categorías `Realidad virtual` y `Streaming`. Omite sus códigos y recupéralos con `RETURNING`. No adivines los valores de la secuencia.
+Ejecuta `BEGIN;`. Resuelve los ejercicios 1 a 6 en la misma conexión y en la misma transacción. Usa `RETURNING` para recuperar los códigos generados.
 
-**Ex_2.** En la categoría Streaming que acabas de crear, inserta `Micrófono: Stream USB`, precio 79.90, stock 8 y stock mínimo 2. Utiliza el código devuelto en el ejercicio anterior.
+**Ejercicio 1.** Inserta en `categorias` dos filas en una sola sentencia. Usa las descripciones **Realidad virtual** y **Streaming**.
 
-**Ex_3.** Inserta un jugador llamado `Alex Torres`, dirección `Calle Sol 10`, código postal `28001` y ciudad Madrid. Localiza primero el código de la ciudad.
+**Ejercicio 2.** Inserta estos productos en `productos`. Usa los identificadores de las categorías del ejercicio 1.
 
-**Ex_4.** Crea una compra para ese jugador, atendida por el vendedor 2, con fecha actual, IVA 21 y descuento 0. Añade una línea del producto 1 y otra del 5, cada una con cantidad 1 y su precio actual. Recupera el código generado de la compra.
+| nombre | precio | stock | stock_minimo | Categoría |
+| --- | ---: | ---: | ---: | --- |
+| Visor VR | 249.90 | 5 | 1 | Realidad virtual |
+| Mando VR | 39.90 | 8 | `NULL` | Realidad virtual |
+| Micrófono Stream USB | 79.90 | 8 | 2 | Streaming |
+| Luz para streaming | 24.90 | 12 | 3 | Streaming |
 
-**Ex_5.** Añade una tercera línea con cantidad 2 del producto 10 y descuento de línea 10 %. Comprueba que no repites `(id_compra, num_linea)`.
+**Ejercicio 3.** Inserta estos jugadores. Busca primero el identificador de cada ciudad en `ciudades`. Guarda los códigos de los jugadores para las compras.
 
-**Ex_6.** Borra la compra recién creada. Comprueba que desaparecen sus tres líneas por la cascada y que permanecen jugador, vendedor y productos. Revierte todo el bloque con `ROLLBACK`.
+| nombre | direccion | codigo_postal | Ciudad |
+| --- | --- | --- | --- |
+| Alex Torres | Calle Sol 10 | `28001` | Madrid |
+| Berta Gil | `NULL` | `08001` | Barcelona |
+| Clara Roca | Calle Mayor 7 | `NULL` | Castellón de la Plana |
 
-**Ex_7.** Dentro de una transacción nueva, intenta borrar el producto 8, cuyo stock mínimo es nulo. Explica por qué falla si tiene líneas que lo referencian. Ejecuta `ROLLBACK` tras el error. Propón marcar un producto como inactivo en lugar de borrar su historial.
+**Ejercicio 4.** Registra una compra de Alex Torres atendida por el vendedor 2, con fecha actual, IVA 21 % y descuento 10 %. Añade la línea 1 con dos unidades de **Mando VR**, su precio del ejercicio 2 y un descuento de línea del 25 %.
 
-**Ex_8.** Quita los códigos postales de todos los jugadores, comprueba el resultado y revierte el cambio.
+**Ejercicio 5.** Registra una segunda compra, esta vez de Clara Roca, atendida por el vendedor 3, con fecha actual, IVA 21 % y descuento 0 %. Añade dos líneas con estos datos. Usa el código que acaba de generar la compra.
 
-**Ex_9.** Sube un 5 % los precios de los productos de Periféricos, redondeando a dos decimales. Muestra los valores antes y después y revierte.
+| num_linea | Producto | cantidad | precio_unitario | descuento_linea |
+| ---: | --- | ---: | ---: | --- |
+| 1 | Micrófono Stream USB | 1 | 79.90 | `NULL` |
+| 2 | Luz para streaming | 2 | 24.90 | 20 |
 
-**Ex_10.** Cambia el jefe del vendedor 3 al vendedor 2. Comprueba la jerarquía y revierte. Explica por qué una FK reflexiva no impide por sí sola formar ciclos.
+## Eliminar filas { #eliminar-filas }
 
-**Ex_11.** Modifica a 0 los descuentos nulos de las líneas. Comprueba cuántas filas cambian y revierte.
+**Ejercicio 6.** Borra la compra del ejercicio 5. Comprueba que sus dos líneas se han eliminado en cascada, que la compra del ejercicio 4 conserva su línea y que siguen existiendo la jugadora y los productos. Ejecuta `ROLLBACK;` para revertir el bloque de los ejercicios 1 a 6.
 
-**Ex_12.** Inserta una compra y sus líneas dentro de una única transacción. Provoca un error usando un producto inexistente y realiza `ROLLBACK`. Comprueba que no quedan filas incompletas.
+**Ejercicio 7.** En una nueva transacción, localiza los productos con `stock_minimo IS NULL` y comprueba si alguna línea de compra los referencia. Intenta borrarlos con ese mismo filtro, explica el resultado y ejecuta `ROLLBACK;` tras el intento.
 
-Al terminar deben seguir existiendo las **12 compras y 28 líneas iniciales**. Guarda las sentencias y las comprobaciones en `03_juegos_dml.sql`.
+## Modificar filas { #modificar-filas }
+
+Abre una transacción para cada ejercicio, comprueba los resultados y ejecuta `ROLLBACK;`.
+
+**Ejercicio 8.** Quita los códigos postales de todos los jugadores. Comprueba que se conservan las filas y que `codigo_postal` queda a `NULL`.
+
+**Ejercicio 9.** Sube un 5 % los precios de los productos de **Periféricos** y redondea a dos decimales. Obtén el código de la categoría, comprueba con un `SELECT` qué productos cambiarán y muestra los valores antes y después.
+
+**Ejercicio 10.** Cambia el jefe del vendedor 3 al vendedor 2. Comprueba la jerarquía. Explica si una FK reflexiva por sí sola puede impedir ciclos.
+
+**Ejercicio 11.** Cambia a cero los valores nulos de `descuento_linea`. Comprueba cuántas filas cambian.
+
+## Transacciones { #transacciones }
+
+**Ejercicio 12.** Dentro de una transacción, inserta una compra para el jugador 1 atendida por el vendedor 2, una línea con un producto existente y otra con un código de producto que hayas comprobado que no existe. Ejecuta `ROLLBACK;` tras el error y verifica que la compra y su primera línea no se conservaron.
+
+Después de revertir todos los bloques, deben quedar las **12 compras** y **28 líneas** de la carga inicial.

@@ -1,6 +1,8 @@
 # 1. DML: cargar y modificar los datos
 
-En DDL has creado **juegos**, con sus tablas vacías. Ahora utilizarás `INSERT`, `UPDATE` y `DELETE`. Cada alumno mantiene sus propios datos en el [servidor Docker local](../entorno_postgresql.md).
+Las sentencias DML modifican las filas de una tabla. `INSERT` añade filas, `DELETE` las elimina y `UPDATE` modifica sus valores.
+
+Usa dos conexiones del [servidor Docker local](../entorno_postgresql.md). En **Empresa** harás los ejemplos guiados con tablas temporales basadas en la estructura creada en DDL. En **Juegos** resolverás los ejercicios con los datos iniciales cargados en las ocho tablas de la tienda. **Moviles** se utiliza en DQL.
 
 ## 1.1 Cargar Juegos
 
@@ -48,6 +50,6 @@ Estas sentencias eliminan los datos de las tablas indicadas. Después ejecuta ú
 
 ## 1.3 Conservar los datos para DQL
 
-Realiza los ejercicios de modificación dentro de una transacción y termina con `ROLLBACK` cuando quieras conservar el conjunto inicial. Así las consultas y los resultados del tema DQL seguirán siendo reproducibles. Las secuencias pueden avanzar aunque se reviertan las filas: no supongas que los códigos nuevos son consecutivos.
+Realiza cada bloque de ejercicios de Juegos dentro de una transacción y termina con `ROLLBACK`. Así las consultas y los resultados del tema DQL seguirán siendo reproducibles. Las secuencias pueden avanzar aunque se reviertan las filas, por lo que debes obtener los códigos generados con `RETURNING`.
 
-Continúa con [INSERT, UPDATE y DELETE](2_consultes_dactualitzaci.md).
+Continúa con [INSERT, DELETE y UPDATE](2_consultes_dactualitzaci.md).
