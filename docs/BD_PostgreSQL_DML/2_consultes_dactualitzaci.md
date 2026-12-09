@@ -1,4 +1,4 @@
-# 2. INSERT, DELETE y UPDATE
+# 2. Consultas de actualización (DML)
 
 Realiza los ejemplos en **Empresa** y los [ejercicios](#exercicis) en **Juegos**. Comprueba la conexión activa con `SELECT current_database();` antes de ejecutar cada bloque.
 
@@ -49,7 +49,27 @@ FROM empleados_practica
 ORDER BY codigo;
 ```
 
-En Juegos, varias tablas tienen una PK `SERIAL`. Omite esa columna al insertar y usa `RETURNING id_categoria`, `RETURNING id_jugador` o `RETURNING id_compra` para saber qué código se generó. Si escribes un código explícito, la secuencia conserva su posición.
+### Insertar con una clave SERIAL
+
+En Empresa, crea una tabla temporal con los campos de identificación de `proyectos` para comprobar cómo se genera una clave. Ejecuta las tres inserciones en este orden.
+
+```sql
+CREATE TEMP TABLE proyectos_practica (
+    codigo SERIAL PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL
+);
+
+INSERT INTO proyectos_practica (nombre)
+VALUES ('Inventario') RETURNING codigo, nombre;
+
+INSERT INTO proyectos_practica (codigo, nombre)
+VALUES (900, 'Archivo') RETURNING codigo, nombre;
+
+INSERT INTO proyectos_practica (nombre)
+VALUES ('Formación') RETURNING codigo, nombre;
+```
+
+Se obtienen los códigos `1`, `900` y `2`. Escribir `900` explícitamente no hace avanzar la secuencia. En los ejercicios de Juegos, omite la clave `SERIAL` y recupera el código generado con `RETURNING`.
 
 ### Insertar las filas devueltas por SELECT
 
@@ -66,7 +86,11 @@ RETURNING codigo, nombre;
 
 El resultado muestra los tres empleados copiados. Cuando una tabla referencia a otra, inserta primero las filas referenciadas. En Juegos, la categoría debe existir antes que el producto, y la compra y sus productos deben existir antes que las líneas.
 
-[Practica INSERT en Juegos](exercicis_de_tot_el_tema.md#insertar-filas).
+### Ejercicios de INSERT en Juegos { #exercicis }
+
+Abre otro editor SQL conectado a **Juegos** con los [datos iniciales cargados](1_introducci.md#11-cargar-juegos). Consulta el [modelo relacional](../juegos.md) para localizar las claves y los campos obligatorios.
+
+--8<-- "exercicis_de_tot_el_tema.md:insertar"
 
 ## 2.2 DELETE
 
@@ -95,7 +119,9 @@ Se elimina Clara y quedan Alba y Bruno. Para vaciar esa tabla temporal puedes ej
 
 En Juegos, al eliminar una compra se eliminan sus líneas por `ON DELETE CASCADE`. En cambio, la FK de una línea hacia su producto tiene `NO ACTION`. PostgreSQL rechaza el borrado de un producto que siga referenciado.
 
-[Practica DELETE en Juegos](exercicis_de_tot_el_tema.md#eliminar-filas).
+### Ejercicios de DELETE en Juegos
+
+--8<-- "exercicis_de_tot_el_tema.md:eliminar"
 
 ## 2.3 UPDATE
 
@@ -133,19 +159,18 @@ RETURNING codigo, nombre, fecha_nacimiento, codigo_departamento;
 
 Para buscar valores ausentes usa `IS NULL`. La cadena vacía `''` es un valor de texto. Después de comprobar los resultados, cierra la práctica en Empresa con `ROLLBACK;`.
 
-[Practica UPDATE en Juegos](exercicis_de_tot_el_tema.md#modificar-filas).
+### Ejercicios de UPDATE en Juegos
+
+--8<-- "exercicis_de_tot_el_tema.md:modificar"
 
 ## 2.4 Transacciones
 
 `BEGIN` inicia una transacción, `COMMIT` confirma los cambios y `ROLLBACK` los revierte. Ejecuta las comprobaciones en la misma conexión antes de revertir. Si una sentencia falla dentro de una transacción, ejecuta `ROLLBACK` antes de comenzar otra.
 
-## Ejercicios { #exercicis }
+### Ejercicio de transacciones en Juegos
 
-Cambia a **Juegos** con los [datos iniciales cargados](1_introducci.md#11-cargar-juegos). Conserva los cambios de los ejercicios de inserción dentro de la misma transacción hasta comprobar el borrado en cascada.
+--8<-- "exercicis_de_tot_el_tema.md:transacciones"
 
-- [Insertar categorías, productos, jugadores y compras](exercicis_de_tot_el_tema.md#insertar-filas)
-- [Eliminar compras y productos](exercicis_de_tot_el_tema.md#eliminar-filas)
-- [Modificar códigos postales, precios y otros datos](exercicis_de_tot_el_tema.md#modificar-filas)
-- [Comprobar el efecto de un error en una transacción](exercicis_de_tot_el_tema.md#transacciones)
+[Ver todos los ejercicios juntos](exercicis_de_tot_el_tema.md).
 
 Adaptación de los apuntes previos de [consultas de actualización](https://asalvadorc.github.io/BBDD_PostgreSQL_DML/2_consultes_dactualitzaci/#exercicis), con licencia [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/).
