@@ -9,8 +9,17 @@ def on_config(config):
     if not any(title in entry for entry in navigation):
         dml = {
             title: [
-                {"1. Introducción y carga de datos": "BD_PostgreSQL_DML/1_introducci.md"},
-                {"2. Consultas de actualización (DML)": "BD_PostgreSQL_DML/2_consultes_dactualitzaci.md"},
+                {"1. Introducción": "BD_PostgreSQL_DML/1_introducci.md"},
+                {"2. Consultas de actualización (DML)": [
+                    {"2.1 INSERT": "BD_PostgreSQL_DML/insert.md"},
+                    {"📝 Ejercicios 0..5": "BD_PostgreSQL_DML/ejercicios_insert.md"},
+                    {"2.2 DELETE": "BD_PostgreSQL_DML/delete.md"},
+                    {"📝 Ejercicios 6..7": "BD_PostgreSQL_DML/ejercicios_delete.md"},
+                    {"2.3 UPDATE": "BD_PostgreSQL_DML/update.md"},
+                    {"📝 Ejercicios 8..11": "BD_PostgreSQL_DML/ejercicios_update.md"},
+                    {"2.4 Transacciones": "BD_PostgreSQL_DML/transacciones.md"},
+                    {"📝 Ejercicio 12": "BD_PostgreSQL_DML/ejercicios_transacciones.md"},
+                ]},
                 {"Ejercicios de todo el tema": "BD_PostgreSQL_DML/exercicis_de_tot_el_tema.md"},
             ]
         }

@@ -1,6 +1,6 @@
 # Ejercicios DML de Juegos
 
-Trabaja en **Juegos** con los [datos iniciales cargados](1_introducci.md). Consulta el [modelo relacional](../juegos.md) para localizar las claves y los campos obligatorios. Guarda las sentencias y las comprobaciones en `03_juegos_dml.sql`.
+Trabaja en **Juegos** con las ocho tablas de DDL vacías. Consulta el [modelo relacional](../juegos.md) para localizar las claves y los campos obligatorios. Guarda las sentencias y las comprobaciones en `03_juegos_dml.sql`.
 
 ![Modelo entidad-relación de Juegos](../juegos_er.png)
 
@@ -8,11 +8,31 @@ Trabaja en **Juegos** con los [datos iniciales cargados](1_introducci.md). Consu
 
 <!-- --8<-- [start:insertar] -->
 
-Ejecuta `BEGIN;`. Resuelve los ejercicios 1 a 6 en la misma conexión y en la misma transacción. Usa `RETURNING` para recuperar los códigos generados.
+Ejecuta `BEGIN;` y mantén la misma conexión y transacción hasta terminar el ejercicio 12. Utiliza `RETURNING` para recuperar los códigos generados.
 
-**Ejercicio 1.** Inserta en `categorias` dos filas en una sola sentencia. Usa las descripciones **Realidad virtual** y **Streaming**.
+### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 0</span></span> {#ejercicio-0}
 
-**Ejercicio 2.** Inserta estos productos en `productos`. Usa los identificadores de las categorías del ejercicio 1.
+Inserta primero las provincias, después las ciudades y, por último, los vendedores que necesitarás en las compras.
+
+| Provincia | Ciudad |
+| --- | --- |
+| Madrid | Madrid |
+| Barcelona | Barcelona |
+| Castellón | Castellón de la Plana |
+
+| Vendedor | Ciudad | Jefe |
+| --- | --- | --- |
+| Alicia Serra | Madrid | `NULL` |
+| Mateo Vidal | Barcelona | Alicia Serra |
+| Nora Soler | Castellón de la Plana | Alicia Serra |
+
+### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 1</span></span> {#ejercicio-1}
+
+Inserta en `categorias` cuatro filas en una sola sentencia. Utiliza las descripciones **Realidad virtual**, **Streaming**, **Periféricos** y **Merchandising**.
+
+### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 2</span></span> {#ejercicio-2}
+
+Inserta estos productos en `productos`. Utiliza los identificadores de las categorías del ejercicio 1.
 
 | nombre | precio | stock | stock_minimo | Categoría |
 | --- | ---: | ---: | ---: | --- |
@@ -20,8 +40,12 @@ Ejecuta `BEGIN;`. Resuelve los ejercicios 1 a 6 en la misma conexión y en la mi
 | Mando VR | 39.90 | 8 | `NULL` | Realidad virtual |
 | Micrófono Stream USB | 79.90 | 8 | 2 | Streaming |
 | Luz para streaming | 24.90 | 12 | 3 | Streaming |
+| Alfombrilla XL | 12.90 | 10 | `NULL` | Periféricos |
+| Figura pixelada | 18.50 | 6 | 2 | Merchandising |
 
-**Ejercicio 3.** Inserta estos jugadores. Busca primero el identificador de cada ciudad en `ciudades`. Guarda los códigos de los jugadores para las compras.
+### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 3</span></span> {#ejercicio-3}
+
+Inserta estos jugadores. Busca primero el identificador de cada ciudad en `ciudades`. Guarda los códigos de los jugadores para las compras.
 
 | nombre | direccion | codigo_postal | Ciudad |
 | --- | --- | --- | --- |
@@ -29,9 +53,25 @@ Ejecuta `BEGIN;`. Resuelve los ejercicios 1 a 6 en la misma conexión y en la mi
 | Berta Gil | `NULL` | `08001` | Barcelona |
 | Clara Roca | Calle Mayor 7 | `NULL` | Castellón de la Plana |
 
-**Ejercicio 4.** Registra una compra de Alex Torres atendida por el vendedor 2, con fecha actual, IVA 21 % y descuento 10 %. Añade la línea 1 con dos unidades de **Mando VR**, su precio del ejercicio 2 y un descuento de línea del 25 %.
+### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 4</span></span> {#ejercicio-4}
 
-**Ejercicio 5.** Registra una segunda compra, esta vez de Clara Roca, atendida por el vendedor 3, con fecha actual, IVA 21 % y descuento 0 %. Añade dos líneas con estos datos. Usa el código que acaba de generar la compra.
+Inserta esta compra y su línea. Utiliza el código que genere la compra.
+
+| Fecha | Jugador | Vendedor | IVA (%) | Descuento (%) |
+| --- | --- | --- | ---: | ---: |
+| Fecha actual | Alex Torres | Mateo Vidal | 21 | 10 |
+
+| num_linea | Producto | cantidad | precio_unitario | descuento_linea |
+| ---: | --- | ---: | ---: | --- |
+| 1 | Mando VR | 2 | 39.90 | `NULL` |
+
+### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 5</span></span> {#ejercicio-5}
+
+Inserta una segunda compra, esta vez con dos líneas. Utiliza el nuevo código en ambas líneas.
+
+| Fecha | Jugador | Vendedor | IVA (%) | Descuento (%) |
+| --- | --- | --- | ---: | ---: |
+| Fecha actual | Clara Roca | Nora Soler | 21 | 0 |
 
 | num_linea | Producto | cantidad | precio_unitario | descuento_linea |
 | ---: | --- | ---: | ---: | --- |
@@ -44,9 +84,13 @@ Ejecuta `BEGIN;`. Resuelve los ejercicios 1 a 6 en la misma conexión y en la mi
 
 <!-- --8<-- [start:eliminar] -->
 
-**Ejercicio 6.** Borra la compra del ejercicio 5. Comprueba que sus dos líneas se han eliminado en cascada, que la compra del ejercicio 4 conserva su línea y que siguen existiendo la jugadora y los productos. Ejecuta `ROLLBACK;` para revertir el bloque de los ejercicios 1 a 6.
+### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 6</span></span> {#ejercicio-6}
 
-**Ejercicio 7.** En una nueva transacción, localiza los productos con `stock_minimo IS NULL` y comprueba si alguna línea de compra los referencia. Intenta borrarlos con ese mismo filtro, explica el resultado y ejecuta `ROLLBACK;` tras el intento.
+Borra la compra del ejercicio 5. Comprueba que sus dos líneas se han eliminado en cascada, que la compra del ejercicio 4 conserva su línea y que siguen existiendo la jugadora y los productos.
+
+### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 7</span></span> {#ejercicio-7}
+
+Localiza los productos con `stock_minimo IS NULL` y comprueba si alguna línea de compra los referencia. Ejecuta `SAVEPOINT antes_de_borrar;` e intenta borrarlos con ese mismo filtro. Explica el resultado y ejecuta `ROLLBACK TO SAVEPOINT antes_de_borrar;` para continuar. Después borra únicamente el producto sin stock mínimo que nunca se ha vendido y comprueba que el otro sigue en la tabla.
 
 <!-- --8<-- [end:eliminar] -->
 
@@ -54,15 +98,23 @@ Ejecuta `BEGIN;`. Resuelve los ejercicios 1 a 6 en la misma conexión y en la mi
 
 <!-- --8<-- [start:modificar] -->
 
-Abre una transacción para cada ejercicio, comprueba los resultados y ejecuta `ROLLBACK;`.
+Utiliza los datos que has introducido y comprueba el resultado de cada modificación antes de continuar.
 
-**Ejercicio 8.** Quita los códigos postales de todos los jugadores. Comprueba que se conservan las filas y que `codigo_postal` queda a `NULL`.
+### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 8</span></span> {#ejercicio-8}
 
-**Ejercicio 9.** Sube un 5 % los precios de los productos de **Periféricos** y redondea a dos decimales. Obtén el código de la categoría, comprueba con un `SELECT` qué productos cambiarán y muestra los valores antes y después.
+Quita los códigos postales de todos los jugadores. Comprueba que se conservan las filas y que `codigo_postal` queda a `NULL`.
 
-**Ejercicio 10.** Cambia el jefe del vendedor 3 al vendedor 2. Comprueba la jerarquía. Explica si una FK reflexiva por sí sola puede impedir ciclos.
+### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 9</span></span> {#ejercicio-9}
 
-**Ejercicio 11.** Cambia a cero los valores nulos de `descuento_linea`. Comprueba cuántas filas cambian.
+Sube un 5 % los precios de los productos de **Streaming** y redondea a dos decimales. Obtén el código de la categoría, comprueba con un `SELECT` qué productos cambiarán y muestra los valores antes y después.
+
+### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 10</span></span> {#ejercicio-10}
+
+Cambia la jefatura de **Nora Soler** para que dependa de **Mateo Vidal**. Comprueba la jerarquía. Explica si una FK reflexiva por sí sola puede impedir ciclos.
+
+### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 11</span></span> {#ejercicio-11}
+
+Cambia a cero los valores nulos de `descuento_linea`. Comprueba cuántas filas cambian.
 
 <!-- --8<-- [end:modificar] -->
 
@@ -70,8 +122,10 @@ Abre una transacción para cada ejercicio, comprueba los resultados y ejecuta `R
 
 <!-- --8<-- [start:transacciones] -->
 
-**Ejercicio 12.** Dentro de una transacción, inserta una compra para el jugador 1 atendida por el vendedor 2, una línea con un producto existente y otra con un código de producto que hayas comprobado que no existe. Ejecuta `ROLLBACK;` tras el error y verifica que la compra y su primera línea no se conservaron.
+### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 12</span></span> {#ejercicio-12}
 
-Después de revertir todos los bloques, deben quedar las **12 compras** y **28 líneas** de la carga inicial.
+Ejecuta `SAVEPOINT antes_de_la_compra;`. Inserta una compra para **Alex Torres** atendida por **Mateo Vidal**, una línea con un producto existente y otra con un código de producto que hayas comprobado que no existe. Tras el error, ejecuta `ROLLBACK TO SAVEPOINT antes_de_la_compra;`. Comprueba que la compra nueva y su primera línea han desaparecido y que sigue existiendo la compra del ejercicio 4.
+
+Al terminar, ejecuta `ROLLBACK;` para dejar vacías las ocho tablas de Juegos y poder repetir la práctica.
 
 <!-- --8<-- [end:transacciones] -->
