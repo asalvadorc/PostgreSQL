@@ -47,4 +47,4 @@ En Juegos, al eliminar una compra se eliminan sus líneas por `ON DELETE CASCADE
 
 [Continúa con UPDATE](update.md).
 
-Adaptación de los apuntes previos de [consultas de actualización](https://asalvadorc.github.io/BBDD_PostgreSQL_DML/2_consultes_dactualitzaci/#exercicis), con licencia [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/).
+

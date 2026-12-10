@@ -57,4 +57,3 @@ Los corchetes indican partes opcionales. Comprueba con un `SELECT` qué filas cu
 
 [Continúa con Transacciones](transacciones.md).
 
-Adaptación de los apuntes previos de [consultas de actualización](https://asalvadorc.github.io/BBDD_PostgreSQL_DML/2_consultes_dactualitzaci/#exercicis), con licencia [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/).

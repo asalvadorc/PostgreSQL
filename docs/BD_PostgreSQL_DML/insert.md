@@ -119,4 +119,4 @@ Abre otro editor SQL conectado a **Juegos**. Empieza con las ocho tablas de DDL 
 
 [Continúa con DELETE](delete.md).
 
-Adaptación de los apuntes previos de [consultas de actualización](https://asalvadorc.github.io/BBDD_PostgreSQL_DML/2_consultes_dactualitzaci/#exercicis), con licencia [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/).
+

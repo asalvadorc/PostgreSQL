@@ -18,4 +18,4 @@ Después de volver al punto de guardado, también puedes corregir los datos e in
 
 [Ver todos los ejercicios juntos](exercicis_de_tot_el_tema.md).
 
-Adaptación de los apuntes previos de [consultas de actualización](https://asalvadorc.github.io/BBDD_PostgreSQL_DML/2_consultes_dactualitzaci/#exercicis), con licencia [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/).
+
