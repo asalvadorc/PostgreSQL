@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="630" viewBox="0 0 520 630" role="img" aria-labelledby="title desc">
+<title id="title">Ejemplo de una transacción</title>
+<desc id="desc">Tras insertar una compra, se crea un punto de guardado y se recupera un error. COMMIT confirma la compra y ROLLBACK revierte toda la transacción.</desc>
+<rect width="520" height="630" rx="14" fill="#ffffff"/>
+<g fill="none" stroke="#71819b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M260 72v20m-5-6 5 6 5-6 M260 158v20m-5-6 5 6 5-6 M260 244v20m-5-6 5 6 5-6 M260 330v20m-5-6 5 6 5-6 M260 416v23m-5-6 5 6 5-6"/>
+<path d="M260 506v16H130v18m-5-6 5 6 5-6 M260 522h130v18m-5-6 5 6 5-6"/>
+</g>
+<g font-family="Arial, sans-serif" text-anchor="middle" fill="#233149">
+<rect x="45" y="12" width="430" height="60" rx="12" fill="#e8f0ff" stroke="#7d9de0" stroke-width="2"/>
+<text x="260" y="37" font-size="18" font-weight="bold">BEGIN</text><text x="260" y="58" font-size="14">Inicia la transacción</text>
+<rect x="45" y="98" width="430" height="60" rx="12" fill="#f2f5fa" stroke="#aeb9ca" stroke-width="2"/>
+<text x="260" y="123" font-size="18" font-weight="bold">Insertar una compra</text><text x="260" y="144" font-size="14">El cambio queda pendiente</text>
+<rect x="45" y="184" width="430" height="60" rx="12" fill="#f0eafa" stroke="#a993d0" stroke-width="2"/>
+<text x="260" y="209" font-size="18" font-weight="bold">SAVEPOINT</text><text x="260" y="230" font-size="14">Marca un punto de guardado</text>
+<rect x="45" y="270" width="430" height="60" rx="12" fill="#fff1e5" stroke="#e4a66f" stroke-width="2"/>
+<text x="260" y="295" font-size="18" font-weight="bold">Error al insertar una línea</text><text x="260" y="316" font-size="14">La compra se insertó antes del punto de guardado</text>
+<rect x="45" y="356" width="430" height="60" rx="12" fill="#f0eafa" stroke="#a993d0" stroke-width="2"/>
+<text x="260" y="381" font-size="18" font-weight="bold">ROLLBACK TO SAVEPOINT</text><text x="260" y="402" font-size="14">Recupera el punto de guardado y permite continuar</text>
+<text x="260" y="477" font-size="15" font-weight="bold">Elegir cómo terminar</text>
+<rect x="20" y="542" width="220" height="66" rx="12" fill="#e7f6ec" stroke="#74ba8d" stroke-width="2"/>
+<text x="130" y="569" font-size="18" font-weight="bold">COMMIT</text><text x="130" y="591" font-size="14">Confirma la compra</text>
+<rect x="280" y="542" width="220" height="66" rx="12" fill="#fcebec" stroke="#d79399" stroke-width="2"/>
+<text x="390" y="569" font-size="18" font-weight="bold">ROLLBACK</text><text x="390" y="591" font-size="14">Revierte toda la transacción</text>
+</g></svg>
