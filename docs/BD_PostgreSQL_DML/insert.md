@@ -12,74 +12,67 @@
     <div class="syntax-table-wrap">
     <table class="syntax-table syntax-completa">
     <tbody>
-    <tr><td><code>INSERT INTO <span class="ddl-table">tabla</span> [(<span class="ddl-field">columna1</span>, <span class="ddl-field">columna2</span>, ...)]</code><br/><code><span class="ddl-option">VALUES</span> (<span class="ddl-option">valor1</span>, <span class="ddl-option">valor2</span>, ...) [, (<span class="ddl-option">otro_valor1</span>, <span class="ddl-option">otro_valor2</span>, ...)]</code><br/><code>[<span class="ddl-option">RETURNING</span> <span class="ddl-field">columna</span>, ...];</code></td></tr>
+    <tr><td><code>INSERT INTO <span class="ddl-table">tabla</span> [ (<span class="ddl-field">columna1</span> [, <span class="ddl-field">columna2</span> [, ...]]) ]</code><br/><code>    <span class="ddl-option">VALUES</span> (<span class="ddl-option">valor1</span> [, <span class="ddl-option">valor2</span> [, ...]]) [, (...)];</code></td></tr>
     </tbody>
     </table>
     </div>
 
     - Cada grupo de valores entre paréntesis corresponde a una fila.
-    - La lista de columnas fija el orden de los valores. Una columna omitida toma su valor por defecto o queda a `NULL` si lo admite.
+    - Si omites la lista de columnas, los valores se asignan según el orden de la tabla. Si la escribes, puedes elegir el orden y las columnas que quieres informar. Una columna omitida toma su valor por defecto o queda a `NULL` si lo admite.
     - `DEFAULT` solicita el valor por defecto. `NULL` representa un valor ausente y se escribe sin comillas.
-    - `RETURNING` devuelve los valores de las filas insertadas, incluida la clave generada.
 
 Los corchetes indican partes opcionales.
 
-En Juegos, omite la clave `SERIAL` y recupera el código generado con `RETURNING`. Si escribes un código explícito, la secuencia conserva su posición.
+En una tabla con una columna `SERIAL`, omite esa columna para que se genere su valor. Si escribes un código explícito, la secuencia conserva su posición.
 
 ## Ejemplos de INSERT con VALUES
 
-Abre un editor SQL conectado a `empresa` y comprueba la conexión con `SELECT current_database();`. Utilizarás las tablas de Empresa que creaste en DDL. Comienza con `BEGIN;` y mantén el mismo editor para los ejemplos de `DELETE` y `UPDATE`.
+Abre un editor SQL conectado a `empresa` y crea una tabla de práctica sin claves ajenas. La utilizaremos también en los ejemplos de `DELETE` y `UPDATE`.
 
-### Primer departamento y su directora
+```sql
+CREATE TABLE departamentos_practica (
+    codigo SERIAL PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    director VARCHAR(100),
+    fecha_inicio DATE
+);
+```
 
-Al partir de Empresa vacía, el primer empleado y su departamento se insertan en una misma sentencia. El empleado debe pertenecer a un departamento y el departamento debe tener un director. En esta variante, `WITH` recoge el resultado de `RETURNING` para que el segundo `INSERT` pueda utilizarlo.
+!!! example practica "Pruébalo: Insertar una fila sin indicar las columnas"
 
-!!! quote sintaxis "Sintaxis de INSERT con WITH y RETURNING"
-
-    <div class="syntax-table-wrap">
-    <table class="syntax-table syntax-completa">
-    <tbody>
-    <tr><td><code><span class="ddl-option">WITH</span> <span class="ddl-table">filas_nuevas</span> AS (</code><br/><code>    INSERT INTO <span class="ddl-table">primera_tabla</span> (<span class="ddl-field">columna1</span>, <span class="ddl-field">columna2</span>)</code><br/><code>    <span class="ddl-option">VALUES</span> (<span class="ddl-option">valor1</span>, <span class="ddl-option">valor2</span>)</code><br/><code>    <span class="ddl-option">RETURNING</span> <span class="ddl-field">columna1</span></code><br/><code>)</code><br/><code>INSERT INTO <span class="ddl-table">segunda_tabla</span> (<span class="ddl-field">columna_relacionada</span>)</code><br/><code><span class="ddl-option">SELECT</span> <span class="ddl-field">columna1</span> FROM <span class="ddl-table">filas_nuevas</span>;</code></td></tr>
-    </tbody>
-    </table>
-    </div>
-
-    - `WITH` da un nombre al resultado de la primera inserción.
-    - `RETURNING` indica qué valores puede consultar el segundo `INSERT`.
-
-!!! example practica "Pruébalo: Insertar el primer departamento y su directora"
-
-    El bloque inserta a Alba y entrega su código al `INSERT` que crea el departamento.
+    Los valores se escriben en el orden de las columnas. `DEFAULT` genera el código automáticamente.
 
     ```sql
-    WITH nueva_directora AS (
-        INSERT INTO empleados
-            (codigo, dni, nombre, fecha_nacimiento, salario, codigo_departamento)
-        VALUES (101, '12345678Z', 'Alba Ferrer', DATE '1995-03-12', 1500, 6)
-        RETURNING codigo
-    )
-    INSERT INTO departamentos
-        (codigo, nombre, codigo_director, fecha_inicio_direccion)
-    SELECT 6, 'Soporte', codigo, CURRENT_DATE
-    FROM nueva_directora;
+    INSERT INTO departamentos_practica
+    VALUES (DEFAULT, 'Personal', 'Alba Ferrer', '2020-05-01');
     ```
 
-!!! example practica "Pruébalo: Insertar una fila y varias filas"
+!!! example practica "Pruébalo: Insertar una fila indicando las columnas"
 
-    Con el departamento ya creado, puedes insertar un empleado en una sentencia y dos más en otra. Las fechas de nacimiento omitidas quedan a `NULL`.
+    Añade un departamento. El código se genera y la fecha de inicio omitida queda a `NULL`.
 
     ```sql
-    INSERT INTO empleados (codigo, dni, nombre, salario, codigo_departamento)
-    VALUES (102, '12345679S', 'Bruno Vidal', 1650, 6);
+    INSERT INTO departamentos_practica (nombre, director)
+    VALUES ('Soporte', 'Bruno Vidal');
+    ```
 
-    INSERT INTO empleados (codigo, dni, nombre, salario, codigo_departamento)
-    VALUES (103, '12345680F', 'Clara Soler', 1850, 6),
-           (104, '12345681P', 'Diego Roca', 1600, 6);
+!!! example practica "Pruébalo: Insertar varias filas indicando las columnas"
 
-    SELECT codigo, nombre, fecha_nacimiento, salario, codigo_departamento
-    FROM empleados
-    WHERE codigo_departamento = 6
-    ORDER BY codigo;
+    Puedes cambiar el orden de las columnas si mantienes la correspondencia con los valores.
+
+    ```sql
+    INSERT INTO departamentos_practica (director, nombre)
+    VALUES ('Clara Soler', 'Ventas'),
+           ('Diego Roca', 'Formación');
+    ```
+
+!!! example practica "Pruébalo: Indicar NULL explícitamente"
+
+    Añade un departamento con la fecha de inicio desconocida. Escribe `NULL` sin comillas.
+
+    ```sql
+    INSERT INTO departamentos_practica (nombre, director, fecha_inicio)
+    VALUES ('Archivo', 'Elena Gil', NULL);
     ```
 
 ## INSERT con SELECT
@@ -89,7 +82,7 @@ Al partir de Empresa vacía, el primer empleado y su departamento se insertan en
     <div class="syntax-table-wrap">
     <table class="syntax-table syntax-completa">
     <tbody>
-    <tr><td><code>INSERT INTO <span class="ddl-table">tabla_destino</span> [(<span class="ddl-field">columna1</span>, <span class="ddl-field">columna2</span>, ...)]</code><br/><code><span class="ddl-option">SELECT</span> <span class="ddl-option">expresion1</span>, <span class="ddl-option">expresion2</span>, ...</code><br/><code>FROM <span class="ddl-table">tabla_origen</span></code><br/><code>[<span class="ddl-constraint">WHERE</span> <span class="ddl-option">condicion</span>]</code><br/><code>[<span class="ddl-option">RETURNING</span> <span class="ddl-field">columna</span>, ...];</code></td></tr>
+    <tr><td><code>INSERT INTO <span class="ddl-table">tabla</span> [ (<span class="ddl-field">columna1</span> [, <span class="ddl-field">columna2</span> [, ...]]) ]</code><br/><code>    <span class="ddl-option">SELECT</span> ...;</code></td></tr>
     </tbody>
     </table>
     </div>
@@ -97,17 +90,26 @@ Al partir de Empresa vacía, el primer empleado y su departamento se insertan en
     - `SELECT` proporciona los valores de las filas que se insertarán.
     - Las expresiones del `SELECT` se asignan por posición a las columnas de destino. Su número y sus tipos deben ser compatibles.
 
-!!! example practica "Pruébalo: Insertar un proyecto con SELECT"
+!!! example practica "Pruébalo: Insertar todas las filas que devuelve SELECT"
+
+    Inserta una copia de cada departamento de práctica con un prefijo en su nombre.
 
     ```sql
-    INSERT INTO proyectos (codigo, nombre, codigo_departamento)
-    SELECT 201, 'Inventario', codigo
-    FROM departamentos
-    WHERE nombre = 'Soporte'
-    RETURNING codigo, nombre, codigo_departamento;
+    INSERT INTO departamentos_practica (nombre, director, fecha_inicio)
+    SELECT 'Copia de ' || nombre, director, fecha_inicio
+    FROM departamentos_practica;
     ```
 
-    El proyecto queda vinculado al departamento encontrado por el `SELECT`. Cuando una tabla referencia a otra, normalmente se insertan primero las filas referenciadas. En Juegos, la categoría debe existir antes que el producto, y la compra y sus productos deben existir antes que las líneas.
+!!! example practica "Pruébalo: Insertar las filas seleccionadas con WHERE"
+
+    ```sql
+    INSERT INTO departamentos_practica (nombre, director, fecha_inicio)
+    SELECT 'Revisión de ' || nombre, director, fecha_inicio
+    FROM departamentos_practica
+    WHERE nombre = 'Soporte';
+    ```
+
+    Se inserta una copia del departamento de Soporte. En Juegos, la categoría debe existir antes que el producto, y la compra y sus productos deben existir antes que las líneas.
 
 ## Ejercicios de INSERT en Juegos { #exercicis }
 

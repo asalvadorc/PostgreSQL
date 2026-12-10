@@ -9,49 +9,47 @@ En Empresa, continúa en el mismo editor SQL de los [ejemplos anteriores](delete
     <div class="syntax-table-wrap">
     <table class="syntax-table syntax-completa">
     <tbody>
-    <tr><td><code>UPDATE <span class="ddl-table">tabla</span></code><br/><code><span class="ddl-option">SET</span> <span class="ddl-field">columna1</span> = <span class="ddl-option">expresion1</span> [, <span class="ddl-field">columna2</span> = <span class="ddl-option">expresion2</span>, ...]</code><br/><code>[<span class="ddl-constraint">WHERE</span> <span class="ddl-option">condicion</span>]</code><br/><code>[<span class="ddl-option">RETURNING</span> <span class="ddl-field">columna</span>, ...];</code></td></tr>
+    <tr><td><code>UPDATE <span class="ddl-table">tabla</span></code><br/><code>    <span class="ddl-option">SET</span> <span class="ddl-field">columna1</span> = <span class="ddl-option">valor1</span> [, <span class="ddl-field">columna2</span> = <span class="ddl-option">valor2</span> [, ...]]</code><br/><code>    [<span class="ddl-constraint">WHERE</span> <span class="ddl-option">condicion</span>];</code></td></tr>
     </tbody>
     </table>
     </div>
 
     - `SET` indica qué columnas se modifican. Separa las asignaciones con comas.
     - `WHERE` limita la modificación a las filas que cumplen la condición. Si se omite, se modifican todas.
-    - `RETURNING` muestra los nuevos valores de las filas modificadas.
 
 Los corchetes indican partes opcionales. Comprueba con un `SELECT` qué filas cumplen la condición antes de ejecutar el `UPDATE`.
 
 ## Ejemplos de UPDATE
 
-!!! example practica "Pruébalo: Actualizar un valor a partir del valor anterior"
+!!! example practica "Pruébalo: Quitar el valor de una columna en todas las filas"
 
-    En Empresa, revisa los salarios del departamento 6, súbelos un 5 % y comprueba el resultado. La expresión utiliza el salario de cada fila.
+    Al omitir WHERE, se quitan las fechas de todos los departamentos de práctica.
 
-    ```sql
-    SELECT codigo, nombre, salario
-    FROM empleados
-    WHERE codigo_departamento = 6;
+    ~~~sql
+    UPDATE departamentos_practica
+    SET fecha_inicio = NULL;
+    ~~~
 
-    UPDATE empleados
-    SET salario = ROUND(salario * 1.05, 2)
-    WHERE codigo_departamento = 6
-    RETURNING codigo, nombre, salario;
-    ```
+!!! example practica "Pruébalo: Modificar las filas que cumplen una condición"
 
-    Los salarios de Alba y Bruno pasan a 1575.00 y 1732.50.
+    Cambia el director del departamento de Soporte.
 
-!!! example practica "Pruébalo: Cambiar varios campos y asignar NULL"
+    ~~~sql
+    UPDATE departamentos_practica
+    SET director = 'Marta Gil'
+    WHERE nombre = 'Soporte';
+    ~~~
 
-    En una sola sentencia, quita la fecha de nacimiento de Alba y actualiza su correo.
+!!! example practica "Pruébalo: Cambiar varios campos"
 
-    ```sql
-    UPDATE empleados
-    SET fecha_nacimiento = NULL,
-        correo = 'alba.ferrer@example.org'
-    WHERE codigo = 101
-    RETURNING codigo, nombre, fecha_nacimiento, correo;
-    ```
+    Modifica el nombre y la fecha de inicio en una sola sentencia.
 
-    Para buscar valores ausentes utiliza `IS NULL`. La cadena vacía `''` es un valor de texto. Después de comprobar los resultados, cierra la práctica en Empresa con `ROLLBACK;`.
+    ~~~sql
+    UPDATE departamentos_practica
+    SET nombre = 'Administración',
+        fecha_inicio = '2025-01-15'
+    WHERE nombre = 'Personal';
+    ~~~
 
 ## Ejercicios de UPDATE en Juegos
 

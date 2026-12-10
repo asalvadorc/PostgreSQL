@@ -8,7 +8,7 @@ Trabaja en **Juegos** con las ocho tablas de DDL vacías. Consulta el [modelo re
 
 <!-- --8<-- [start:insertar] -->
 
-Ejecuta `BEGIN;` y mantén la misma conexión y transacción hasta terminar el ejercicio 12. Utiliza `RETURNING` para recuperar los códigos generados.
+Ejecuta `BEGIN;` y mantén la misma conexión y transacción hasta terminar el ejercicio 12. Consulta los códigos generados en la pestaña **Datos** de DBeaver antes de utilizarlos en otras tablas.
 
 ### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 0</span></span> {#ejercicio-0}
 

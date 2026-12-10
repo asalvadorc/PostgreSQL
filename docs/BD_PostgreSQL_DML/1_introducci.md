@@ -12,7 +12,7 @@ En DDL creaste la estructura de las tablas. El lenguaje de manipulación de dato
 
 En DML utilizarás dos conexiones locales, Empresa para los ejemplos guiados y Juegos para los ejercicios.
 
-- **Empresa.** Es la base de pruebas. Harás los ejemplos guiados directamente en las tablas creadas en DDL y podrás revertirlos al terminar.
+- **Empresa.** Es la base de pruebas. Harás los ejemplos guiados en una tabla de práctica que crearás en esta base de datos.
 - **Juegos.** Partirás de las ocho tablas vacías que creaste en DDL. Introducirás sus datos con `INSERT` durante los ejercicios y los reutilizarás para practicar `DELETE` y `UPDATE`.
 
 Continúa con [INSERT](insert.md).
