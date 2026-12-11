@@ -26,7 +26,7 @@ GROUP BY c.id_compra;
 
 ## Ejercicio 51
 
-Sacar el nombre del jugador, el código y la fecha de cada compra.
+Mostrar el nombre del jugador, el código y la fecha de cada compra.
 
 ??? success "Consulta y resultado"
 
@@ -56,7 +56,7 @@ Sacar el nombre del jugador, el código y la fecha de cada compra.
 
 ## Ejercicio 52
 
-Sacar el nombre de cada jugador y los productos que ha comprado, permitiendo repeticiones.
+Mostrar el nombre de cada jugador y los productos que ha comprado, permitiendo repeticiones.
 
 ??? success "Consulta y resultado"
 
@@ -147,7 +147,7 @@ Repetir la consulta anterior sin repetir una combinación de jugador y producto.
 
 ## Ejercicio 54
 
-Sacar todos los jugadores con su número de compras, incluyendo quienes no han comprado.
+Mostrar todos los jugadores con su número de compras, incluyendo quienes no han comprado.
 
 ??? success "Consulta y resultado"
 
@@ -175,7 +175,7 @@ Sacar todos los jugadores con su número de compras, incluyendo quienes no han c
 
 ## Ejercicio 55
 
-Sacar el código, la fecha, el jugador y la base sin descuentos ni IVA de cada compra.
+Mostrar el código, la fecha, el jugador y la base sin descuentos ni IVA de cada compra.
 
 ??? success "Consulta y resultado"
 
@@ -237,7 +237,7 @@ Calcular el total final de cada compra: descuento de líneas, descuento general 
 
 ## Ejercicio 57
 
-Sacar el código y nombre de los vendedores que supervisan a otro vendedor.
+Mostrar el código y nombre de los vendedores que supervisan a otro vendedor.
 
 ??? success "Consulta y resultado"
 
@@ -256,7 +256,7 @@ Sacar el código y nombre de los vendedores que supervisan a otro vendedor.
 
 ## Ejercicio 58
 
-Sacar los productos y su categoría, incluyendo productos sin categoría.
+Mostrar los productos y su categoría, incluyendo productos sin categoría.
 
 ??? success "Consulta y resultado"
 
@@ -287,7 +287,7 @@ Sacar los productos y su categoría, incluyendo productos sin categoría.
 
 ## Ejercicio 59
 
-Sacar las categorías y su número de productos, incluyendo las vacías.
+Mostrar las categorías y su número de productos, incluyendo las vacías.
 
 ??? success "Consulta y resultado"
 
@@ -311,7 +311,7 @@ Sacar las categorías y su número de productos, incluyendo las vacías.
 
 ## Ejercicio 60
 
-Sacar los jugadores que no han realizado compras.
+Mostrar los jugadores que no han realizado compras.
 
 ??? success "Consulta y resultado"
 
@@ -332,7 +332,7 @@ Sacar los jugadores que no han realizado compras.
 
 ## Ejercicio 61
 
-Sacar todos los productos y sus unidades vendidas, mostrando 0 si no tienen ventas.
+Mostrar todos los productos y sus unidades vendidas, mostrando 0 si no tienen ventas.
 
 ??? success "Consulta y resultado"
 
@@ -364,7 +364,7 @@ Sacar todos los productos y sus unidades vendidas, mostrando 0 si no tienen vent
 
 ## Ejercicio 62
 
-Sacar todas las ciudades con su número de jugadores, incluyendo las que no tienen ninguno.
+Mostrar todas las ciudades con su número de jugadores, incluyendo las que no tienen ninguno.
 
 ??? success "Consulta y resultado"
 
@@ -390,7 +390,7 @@ Sacar todas las ciudades con su número de jugadores, incluyendo las que no tien
 
 ## Ejercicio 63
 
-Sacar las categorías sin productos. Un resultado vacío puede ser correcto con estos datos.
+Mostrar las categorías sin productos. Un resultado vacío puede ser correcto con estos datos.
 
 ??? success "Consulta y resultado"
 
@@ -407,7 +407,7 @@ Sacar las categorías sin productos. Un resultado vacío puede ser correcto con 
 
 ## Ejercicio 64
 
-Sacar el mayor número de compras realizadas por un mismo jugador.
+Mostrar el mayor número de compras realizadas por un mismo jugador.
 
 ??? success "Consulta y resultado"
 
@@ -426,7 +426,7 @@ Sacar el mayor número de compras realizadas por un mismo jugador.
 
 ## Ejercicio 65
 
-Sacar el importe de la compra más cara y de la más barata, usando los totales finales.
+Mostrar el importe de la compra más cara y de la más barata, usando los totales finales.
 
 ??? success "Consulta y resultado"
 
@@ -443,7 +443,7 @@ Sacar el importe de la compra más cara y de la más barata, usando los totales 
 
 ## Ejercicio 66
 
-Sacar el mayor número de compras atendidas por un vendedor en el segundo semestre de 2024.
+Mostrar el mayor número de compras atendidas por un vendedor en el segundo semestre de 2024.
 
 ??? success "Consulta y resultado"
 
@@ -463,7 +463,7 @@ Sacar el mayor número de compras atendidas por un vendedor en el segundo semest
 
 ## Ejercicio 67
 
-Sacar los productos con precio superior a la media global, ordenados por precio descendente.
+Mostrar los productos con precio superior a la media global, ordenados por precio descendente.
 
 ??? success "Consulta y resultado"
 
@@ -485,7 +485,7 @@ Sacar los productos con precio superior a la media global, ordenados por precio 
 
 ## Ejercicio 68
 
-Sacar los productos con precio superior a la media de su propia categoría.
+Mostrar los productos con precio superior a la media de su propia categoría.
 
 ??? success "Consulta y resultado"
 
@@ -511,7 +511,7 @@ Sacar los productos con precio superior a la media de su propia categoría.
 
 ## Ejercicio 69
 
-Sacar las ciudades donde hay jugadores pero no vendedores, usando EXISTS y NOT EXISTS.
+Mostrar las ciudades donde hay jugadores pero no vendedores, usando EXISTS y NOT EXISTS.
 
 ??? success "Consulta y resultado"
 
@@ -534,7 +534,7 @@ Sacar las ciudades donde hay jugadores pero no vendedores, usando EXISTS y NOT E
 
 ## Ejercicio 70
 
-Sacar las ciudades con más vendedores que jugadores. Con los datos iniciales puede no haber ninguna.
+Mostrar las ciudades con más vendedores que jugadores. Con los datos iniciales puede no haber ninguna.
 
 ??? success "Consulta y resultado"
 
@@ -553,7 +553,7 @@ Sacar las ciudades con más vendedores que jugadores. Con los datos iniciales pu
 
 ## Ejercicio 71
 
-Sacar el importe máximo de compra de cada trimestre.
+Mostrar el importe máximo de compra de cada trimestre.
 
 ??? success "Consulta y resultado"
 
@@ -576,7 +576,7 @@ Sacar el importe máximo de compra de cada trimestre.
 
 ## Ejercicio 72
 
-Sacar todos los vendedores, su número de compras y su importe total vendido, incluyendo ceros.
+Mostrar todos los vendedores, su número de compras y su importe total vendido, incluyendo ceros.
 
 ??? success "Consulta y resultado"
 
@@ -600,7 +600,7 @@ Sacar todos los vendedores, su número de compras y su importe total vendido, in
 
 ## Ejercicio 73
 
-Sacar toda la información de la compra de mayor importe. Incluir todas si hay empate.
+Mostrar toda la información de la compra de mayor importe. Incluir todas si hay empate.
 
 ??? success "Consulta y resultado"
 
@@ -620,7 +620,7 @@ Sacar toda la información de la compra de mayor importe. Incluir todas si hay e
 
 ## Ejercicio 74
 
-Voluntario: sacar el vendedor con más unidades vendidas de cada categoría, incluyendo empates.
+Voluntario: mostrar el vendedor con más unidades vendidas de cada categoría, incluyendo empates.
 
 ??? success "Consulta y resultado"
 
@@ -649,7 +649,7 @@ Voluntario: sacar el vendedor con más unidades vendidas de cada categoría, inc
 
 ## Ejercicio 75
 
-Sacar sin repeticiones los nombres de jugadores y vendedores que participan en alguna compra.
+Mostrar sin repeticiones los nombres de jugadores y vendedores que participan en alguna compra.
 
 ??? success "Consulta y resultado"
 
@@ -679,7 +679,7 @@ Sacar sin repeticiones los nombres de jugadores y vendedores que participan en a
 
 ## Ejercicio 76a
 
-Sacar mediante UNION las ciudades donde hay jugadores o vendedores.
+Mostrar mediante UNION las ciudades donde hay jugadores o vendedores.
 
 ??? success "Consulta y resultado"
 
@@ -704,7 +704,7 @@ Sacar mediante UNION las ciudades donde hay jugadores o vendedores.
 
 ## Ejercicio 76b
 
-Sacar mediante INTERSECT las ciudades donde hay jugadores y también vendedores.
+Mostrar mediante INTERSECT las ciudades donde hay jugadores y también vendedores.
 
 ??? success "Consulta y resultado"
 
@@ -728,7 +728,7 @@ Sacar mediante INTERSECT las ciudades donde hay jugadores y también vendedores.
 
 ## Ejercicio 76c
 
-Sacar mediante EXCEPT las ciudades donde hay vendedores pero no jugadores.
+Mostrar mediante EXCEPT las ciudades donde hay vendedores pero no jugadores.
 
 ??? success "Consulta y resultado"
 

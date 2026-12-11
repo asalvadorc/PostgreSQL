@@ -1,9 +1,9 @@
-# 5. Funciones de agregado
+# 6. Funciones de agregado
 
 Las **funciones de agregado**, o funciones de dominio agregado, son aquellas que
 sacan un resultado a partir de los valores de un determinado campo en un conjunto de
 filas. Así tendremos una función para **sumar** los valores de una columna, o
-**contar** -los, o sacar la **media** , o el **máximo** , ...
+**contar** -los, o mostrar la **media** , o el **máximo** , ...
 
 Actuarán sobre un conjunto de filas determinado, que en principio supondremos que
 es toda la tabla (todas las filas de la tabla). En la siguiente pregunta, veremos

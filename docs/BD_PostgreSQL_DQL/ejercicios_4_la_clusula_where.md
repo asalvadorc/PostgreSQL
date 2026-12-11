@@ -1,51 +1,53 @@
 # Ejercicios 7–14
 
+<!-- --8<-- [start:contenido] -->
 En la BD **Juegos**, conectando como usuario **alumno**:
 
 ### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 7</span></span> {#ejercicio-7}
 
 !!! ejercicio "Juegos"
 
-    Sacar los **jugadores** que viven en la ciudad **Madrid**. Consultar `ciudades` para localizar su código.
+    Mostrar los **jugadores** que viven en la ciudad **Madrid**. Consultar `ciudades` para localizar su código.
 
 ### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 8</span></span> {#ejercicio-8}
 
 !!! ejercicio "Juegos"
 
-    Sacar todas las **compras** de marzo de 2024.
+    Mostrar todas las **compras** de marzo de 2024.
 
 ### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 9</span></span> {#ejercicio-9}
 
 !!! ejercicio "Juegos"
 
-    Sacar los **productos** de la categoría **Consolas** con un **stock** entre **2 y 7** unidades. Localizar el código en `categorias`.
+    Mostrar los **productos** de la categoría **Consolas** con un **stock** entre **2 y 7** unidades. Localizar el código en `categorias`.
 
 ### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 10</span></span> {#ejercicio-10}
 
 !!! ejercicio "Juegos"
 
-    Sacar los **jugadores** que no tienen introducida la **dirección**.
+    Mostrar los **jugadores** que no tienen introducida la **dirección**.
 
 ### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 11</span></span> {#ejercicio-11}
 
 !!! ejercicio "Juegos"
 
-    Sacar los **productos** con `stock` informado y `stock_minimo` nulo.
+    Mostrar los **productos** con `stock` informado y `stock_minimo` nulo.
 
 ### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 12</span></span> {#ejercicio-12}
 
 !!! ejercicio "Juegos"
 
-    Sacar los **jugadores** cuyo nombre completo contiene el apellido **Villalonga**.
+    Mostrar los **jugadores** cuyo nombre completo contiene el apellido **Villalonga**.
 
 ### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 13</span></span> {#ejercicio-13}
 
 !!! ejercicio "Juegos"
 
-    Sacar los jugadores cuyo nombre completo **no** contiene el apellido **Villalonga**.
+    Mostrar los jugadores cuyo nombre completo **no** contiene el apellido **Villalonga**.
 
 ### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 14</span></span> {#ejercicio-14}
 
 !!! ejercicio "Juegos"
 
-    Sacar los **productos** cuyo nombre comienza por **RZ**, cuyo **precio** está entre **20 y 100 €** y cuyo **stock** supera el **stock mínimo**.
+    Mostrar los **productos** cuyo nombre comienza por **RZ**, cuyo **precio** está entre **20 y 100 €** y cuyo **stock** supera el **stock mínimo**.
+<!-- --8<-- [end:contenido] -->

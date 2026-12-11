@@ -10,6 +10,8 @@ Necesitas el [servidor PostgreSQL con Docker](../entorno_postgresql.md) en march
 
 La estructura es **PAISES (1) → (N) EMPRESAS (1) → (N) MOVILES**. Crearemos primero las tablas referenciadas y después las que contienen sus claves ajenas.
 
+![Modelo entidad-relación de Moviles](../moviles-er.png)
+
 ## Crear la base de datos y su conexión
 
 !!! example practica "Pruébalo: Crear la base de datos"

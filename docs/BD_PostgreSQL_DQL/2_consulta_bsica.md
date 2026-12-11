@@ -1,4 +1,4 @@
-# 2. Consulta básica
+# 3. Consulta básica
 
 Una consulta básica con `SELECT` indica qué datos se quieren obtener y de qué tabla proceden. Para los ejemplos, utiliza la conexión **Moviles** preparada en la [introducción](0_introducci.md).
 

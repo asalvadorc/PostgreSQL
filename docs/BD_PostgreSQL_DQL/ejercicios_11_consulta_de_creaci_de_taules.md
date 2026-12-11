@@ -1,5 +1,6 @@
 # Ejercicios 49–50
 
+<!-- --8<-- [start:contenido] -->
 En la BD **Juegos**, conectando como usuario **alumno**:
 
 ### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 49</span></span> {#ejercicio-49}
@@ -13,3 +14,4 @@ En la BD **Juegos**, conectando como usuario **alumno**:
 !!! ejercicio "Juegos"
 
     Usar la tabla anterior para calcular el máximo, mínimo y media de **stock**. Comparar con **productos**, donde los valores nulos no entran en los cálculos.
+<!-- --8<-- [end:contenido] -->

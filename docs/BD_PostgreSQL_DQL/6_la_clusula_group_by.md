@@ -1,4 +1,4 @@
-# 6. La cláusula GROUP BY
+# 7. La cláusula GROUP BY
 
 Agrupa todas las filas con valores iguales de una o unas columnas
 
@@ -58,7 +58,7 @@ Pero ésta no:
       GROUP BY id_empresa;
     ```
 
-Es sintácticamente incorrecta: si agrupamos todos los móviles de la misma empresa, ¿cómo podemos sacar el modelo individual de cada móvil en la misma fila?
+Es sintácticamente incorrecta: si agrupamos todos los móviles de la misma empresa, ¿cómo podemos mostrar el modelo individual de cada móvil en la misma fila?
 
 Por ejemplo, esta consulta nos da el precio del móvil más caro de cada empresa:
 
@@ -70,7 +70,7 @@ Por ejemplo, esta consulta nos da el precio del móvil más caro de cada empresa
       GROUP BY id_empresa;
     ```
 
-Pero si intentamos sacar también el modelo del móvil más caro de cada empresa:
+Pero si intentamos mostrar también el modelo del móvil más caro de cada empresa:
 
 !!! example practica "Pruébalo: Ejecutar la consulta"
 

@@ -1,6 +1,6 @@
-# 9. El predicado DISTINCT
+# 10. El predicado DISTINCT
 
-Por defecto, si no especificamos lo contrario, saldrán _todas_ las filas de la tabla o tablas que cumplan las condiciones. Así, por ejemplo, si de la tabla de móviles quisiéramos sacar únicamente el ID de la empresa, nos saldría por ejemplo el 1 (Apple) en tantas filas como móviles de Apple tengamos (concretamente 3 en nuestros datos iniciales).
+Por defecto, si no especificamos lo contrario, saldrán _todas_ las filas de la tabla o tablas que cumplan las condiciones. Así, por ejemplo, si de la tabla de móviles quisiéramos mostrar únicamente el ID de la empresa, nos saldría por ejemplo el 1 (Apple) en tantas filas como móviles de Apple tengamos (concretamente 3 en nuestros datos iniciales).
 
 !!! example practica "Pruébalo: Ejecutar la consulta"
 
@@ -11,7 +11,7 @@ Por defecto, si no especificamos lo contrario, saldrán _todas_ las filas de la 
 
 Este resultado no es el más útil si queremos una lista de "Empresas que tienen móviles en el catálogo". Sería mejor si saliera el ID 1 solo una vez. Esto lo conseguiremos con el predicado **DISTINCT**.
 
-En definitiva lo que hará el predicado DISTINCT será sacar las filas distintas
+En definitiva lo que hará el predicado DISTINCT será mostrar las filas distintas
 del resultado que pedimos. Si sólo pedimos un campo, sacará los valores
 diferentes de este campo. Si pedimos más de un campo, sacará los valores diferentes
 para el conjunto de los campos (es decir las filas diferentes, que en un campo pueden
@@ -49,7 +49,7 @@ Así, por ejemplo, si queremos contar cuántas empresas diferentes tienen móvil
 
 ## Ejemplos
 
-  1) Sacar las sedes (países/ciudades) donde se encuentran las empresas.
+  1) Mostrar las sedes (países/ciudades) donde se encuentran las empresas.
 
 !!! example practica "Pruébalo: Ejecutar la consulta"
 
@@ -58,7 +58,7 @@ Así, por ejemplo, si queremos contar cuántas empresas diferentes tienen móvil
       FROM empresas;
     ```
 
-  2) Sacar los distintos países que tienen empresas registradas.
+  2) Mostrar los distintos países que tienen empresas registradas.
 
 !!! example practica "Pruébalo: Ejecutar la consulta"
 
@@ -67,7 +67,7 @@ Así, por ejemplo, si queremos contar cuántas empresas diferentes tienen móvil
       FROM empresas;
     ```
 
-  3) Sacar las distintas combinaciones de país y sede de las empresas.
+  3) Mostrar las distintas combinaciones de país y sede de las empresas.
 
 !!! example practica "Pruébalo: Ejecutar la consulta"
 

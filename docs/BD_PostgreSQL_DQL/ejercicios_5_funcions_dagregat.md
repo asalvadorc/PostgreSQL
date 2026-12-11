@@ -1,5 +1,6 @@
 # Ejercicios 15–20
 
+<!-- --8<-- [start:contenido] -->
 En la BD **Juegos**, conectando como usuario **alumno**:
 
 ### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 15</span></span> {#ejercicio-15}
@@ -37,3 +38,4 @@ En la BD **Juegos**, conectando como usuario **alumno**:
 !!! ejercicio "Juegos"
 
     Calcular el **descuento máximo**, **mínimo** y **medio** de las **compras**.
+<!-- --8<-- [end:contenido] -->

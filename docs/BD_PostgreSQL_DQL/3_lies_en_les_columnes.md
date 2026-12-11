@@ -1,4 +1,4 @@
-# 3. Alias ​​en las columnas
+# 4. Alias ​​en las columnas
 
 Tenemos también la posibilidad de dar nombres (_**alias**_) a las columnas que
 aparecerán en la cabecera de las columnas correspondientes en el resultado.
@@ -42,7 +42,7 @@ de una expresión.
 
 ## Ejemplos
 
-  1) Sacar de los móviles, el modelo y el precio, éste último con el nombre **Costo**.
+  1) Mostrar de los móviles, el modelo y el precio, éste último con el nombre **Costo**.
 
 !!! example practica "Pruébalo: Ejecutar la consulta"
 
@@ -51,7 +51,7 @@ de una expresión.
       FROM moviles;
     ```
 
-  2) Sacar todos los campos de la tabla **categorias** de forma elegante.
+  2) Mostrar todos los campos de la tabla **categorias** de forma elegante.
 
 !!! example practica "Pruébalo: Ejecutar la consulta"
 

@@ -8,7 +8,7 @@ El ejercicio 50 utiliza la tabla temporal creada en el 49: ejecútalos en la mis
 
 ## Ejercicio 1
 
-Sacar toda la información de los **productos**.
+Mostrar toda la información de los **productos**.
 
 ??? success "Consulta y resultado"
 
@@ -37,7 +37,7 @@ Sacar toda la información de los **productos**.
 
 ## Ejercicio 2
 
-Sacar el código, el nombre y la ciudad de todos los **vendedores**, por ese orden.
+Mostrar el código, el nombre y la ciudad de todos los **vendedores**, por ese orden.
 
 ??? success "Consulta y resultado"
 
@@ -57,7 +57,7 @@ Sacar el código, el nombre y la ciudad de todos los **vendedores**, por ese ord
 
 ## Ejercicio 3
 
-Sacar el código, el nombre, el precio y el precio incrementado en un 5 % de todos los **productos**.
+Mostrar el código, el nombre, el precio y el precio incrementado en un 5 % de todos los **productos**.
 
 ??? success "Consulta y resultado"
 
@@ -111,7 +111,7 @@ Mostrar los datos de los **jugadores** en una sola columna con el formato **Juan
 
 ## Ejercicio 5
 
-Sacar `id_compra`, `fecha` e `id_vendedor` de **compras** con las cabeceras **Número Compra**, **Fecha** y **Código Vendedor**.
+Mostrar `id_compra`, `fecha` e `id_vendedor` de **compras** con las cabeceras **Número Compra**, **Fecha** y **Código Vendedor**.
 
 ??? success "Consulta y resultado"
 
@@ -169,7 +169,7 @@ Dar alias legibles a los campos de la tabla **productos**.
 
 ## Ejercicio 7
 
-Sacar los **jugadores** que viven en la ciudad **Madrid**. Consultar `ciudades` para localizar su código.
+Mostrar los **jugadores** que viven en la ciudad **Madrid**. Consultar `ciudades` para localizar su código.
 
 ??? success "Consulta y resultado"
 
@@ -191,7 +191,7 @@ Sacar los **jugadores** que viven en la ciudad **Madrid**. Consultar `ciudades` 
 
 ## Ejercicio 8
 
-Sacar todas las **compras** de marzo de 2024.
+Mostrar todas las **compras** de marzo de 2024.
 
 ??? success "Consulta y resultado"
 
@@ -212,7 +212,7 @@ Sacar todas las **compras** de marzo de 2024.
 
 ## Ejercicio 9
 
-Sacar los **productos** de la categoría **Consolas** con un **stock** entre **2 y 7** unidades. Localizar el código en `categorias`.
+Mostrar los **productos** de la categoría **Consolas** con un **stock** entre **2 y 7** unidades. Localizar el código en `categorias`.
 
 ??? success "Consulta y resultado"
 
@@ -235,7 +235,7 @@ Sacar los **productos** de la categoría **Consolas** con un **stock** entre **2
 
 ## Ejercicio 10
 
-Sacar los **jugadores** que no tienen introducida la **dirección**.
+Mostrar los **jugadores** que no tienen introducida la **dirección**.
 
 ??? success "Consulta y resultado"
 
@@ -255,7 +255,7 @@ Sacar los **jugadores** que no tienen introducida la **dirección**.
 
 ## Ejercicio 11
 
-Sacar los **productos** con `stock` informado y `stock_minimo` nulo.
+Mostrar los **productos** con `stock` informado y `stock_minimo` nulo.
 
 ??? success "Consulta y resultado"
 
@@ -274,7 +274,7 @@ Sacar los **productos** con `stock` informado y `stock_minimo` nulo.
 
 ## Ejercicio 12
 
-Sacar los **jugadores** cuyo nombre completo contiene el apellido **Villalonga**.
+Mostrar los **jugadores** cuyo nombre completo contiene el apellido **Villalonga**.
 
 ??? success "Consulta y resultado"
 
@@ -294,7 +294,7 @@ Sacar los **jugadores** cuyo nombre completo contiene el apellido **Villalonga**
 
 ## Ejercicio 13
 
-Sacar los jugadores cuyo nombre completo **no** contiene el apellido **Villalonga**.
+Mostrar los jugadores cuyo nombre completo **no** contiene el apellido **Villalonga**.
 
 ??? success "Consulta y resultado"
 
@@ -318,7 +318,7 @@ Sacar los jugadores cuyo nombre completo **no** contiene el apellido **Villalong
 
 ## Ejercicio 14
 
-Sacar los **productos** cuyo nombre comienza por **RZ**, cuyo **precio** está entre **20 y 100 €** y cuyo **stock** supera el **stock mínimo**.
+Mostrar los **productos** cuyo nombre comienza por **RZ**, cuyo **precio** está entre **20 y 100 €** y cuyo **stock** supera el **stock mínimo**.
 
 ??? success "Consulta y resultado"
 
@@ -650,7 +650,7 @@ Calcular la media de cantidades vendidas de los **productos** que aparecen en m�
 
 ## Ejercicio 29
 
-Sacar las **ciudades** con entre 3 y 7 **jugadores**, mostrando el nombre de la ciudad y el número de jugadores.
+Mostrar las **ciudades** con entre 3 y 7 **jugadores**, mostrando el nombre de la ciudad y el número de jugadores.
 
 ??? success "Consulta y resultado"
 
@@ -671,7 +671,7 @@ Sacar las **ciudades** con entre 3 y 7 **jugadores**, mostrando el nombre de la 
 
 ## Ejercicio 30
 
-Sacar las **categorías** con más de un producto de precio superior a **500 €**.
+Mostrar las **categorías** con más de un producto de precio superior a **500 €**.
 
 ??? success "Consulta y resultado"
 
@@ -693,7 +693,7 @@ Sacar las **categorías** con más de un producto de precio superior a **500 €
 
 ## Ejercicio 31
 
-Sacar los **jugadores** con más de una **compra**, mostrando su número de compras.
+Mostrar los **jugadores** con más de una **compra**, mostrando su número de compras.
 
 ??? success "Consulta y resultado"
 
@@ -756,7 +756,7 @@ Para las **compras** con 10 o más líneas, calcular su base sin descuentos y su
 
 ## Ejercicio 34
 
-Sacar los **jugadores** ordenados por **ciudad** y, dentro de esta, por **código postal**.
+Mostrar los **jugadores** ordenados por **ciudad** y, dentro de esta, por **código postal**.
 
 ??? success "Consulta y resultado"
 
@@ -781,7 +781,7 @@ Sacar los **jugadores** ordenados por **ciudad** y, dentro de esta, por **códig
 
 ## Ejercicio 35
 
-Sacar los **productos** ordenados por **categoría**, después por **stock** y finalmente por **precio descendente**.
+Mostrar los **productos** ordenados por **categoría**, después por **stock** y finalmente por **precio descendente**.
 
 ??? success "Consulta y resultado"
 
@@ -830,7 +830,7 @@ Ordenar los resultados de **Ex_33** por la base con descuentos de línea, de may
 
 ## Ejercicio 37
 
-Sacar los **productos** ordenados por la diferencia entre **stock** y **stock mínimo**, de mayor a menor, tratando los nulos como 0 con `COALESCE`.
+Mostrar los **productos** ordenados por la diferencia entre **stock** y **stock mínimo**, de mayor a menor, tratando los nulos como 0 con `COALESCE`.
 
 ??? success "Consulta y resultado"
 
@@ -859,7 +859,7 @@ Sacar los **productos** ordenados por la diferencia entre **stock** y **stock m�
 
 ## Ejercicio 38
 
-Sacar los códigos de **vendedor** y su número de **compras** atendidas en el segundo semestre de 2024, ordenados por ese número de mayor a menor.
+Mostrar los códigos de **vendedor** y su número de **compras** atendidas en el segundo semestre de 2024, ordenados por ese número de mayor a menor.
 
 ??? success "Consulta y resultado"
 
@@ -880,7 +880,7 @@ Sacar los códigos de **vendedor** y su número de **compras** atendidas en el s
 
 ## Ejercicio 39
 
-Sacar los **vendedores** que atendieron alguna compra en enero de 2024, sin repetirlos.
+Mostrar los **vendedores** que atendieron alguna compra en enero de 2024, sin repetirlos.
 
 ??? success "Consulta y resultado"
 
@@ -901,7 +901,7 @@ Sacar los **vendedores** que atendieron alguna compra en enero de 2024, sin repe
 
 ## Ejercicio 40
 
-Sacar los distintos **descuentos de línea** aplicados por cada vendedor en enero de 2024.
+Mostrar los distintos **descuentos de línea** aplicados por cada vendedor en enero de 2024.
 
 ??? success "Consulta y resultado"
 
@@ -924,7 +924,7 @@ Sacar los distintos **descuentos de línea** aplicados por cada vendedor en ener
 
 ## Ejercicio 41
 
-Sacar los diferentes **jefes de vendedores**, evitando el valor nulo.
+Mostrar los diferentes **jefes de vendedores**, evitando el valor nulo.
 
 ??? success "Consulta y resultado"
 
@@ -943,7 +943,7 @@ Sacar los diferentes **jefes de vendedores**, evitando el valor nulo.
 
 ## Ejercicio 42
 
-Sacar los distintos descuentos de línea aplicados a productos cuyo nombre comienza por **RZ**, mostrando `id_producto` y `descuento_linea`.
+Mostrar los distintos descuentos de línea aplicados a productos cuyo nombre comienza por **RZ**, mostrando `id_producto` y `descuento_linea`.
 
 ??? success "Consulta y resultado"
 
@@ -982,7 +982,7 @@ Contar en cuántas **ciudades** diferentes viven los jugadores.
 
 ## Ejercicio 44
 
-Sacar toda la información de los dos **productos** más caros.
+Mostrar toda la información de los dos **productos** más caros.
 
 ??? success "Consulta y resultado"
 
@@ -1001,7 +1001,7 @@ Sacar toda la información de los dos **productos** más caros.
 
 ## Ejercicio 45
 
-Sacar las tres **ciudades** con más **jugadores**.
+Mostrar las tres **ciudades** con más **jugadores**.
 
 ??? success "Consulta y resultado"
 
@@ -1023,7 +1023,7 @@ Sacar las tres **ciudades** con más **jugadores**.
 
 ## Ejercicio 46
 
-Sacar el **vendedor** que ha atendido menos **compras**, incluyendo a quienes no han atendido ninguna.
+Mostrar el **vendedor** que ha atendido menos **compras**, incluyendo a quienes no han atendido ninguna.
 
 ??? success "Consulta y resultado"
 
@@ -1044,7 +1044,7 @@ Sacar el **vendedor** que ha atendido menos **compras**, incluyendo a quienes no
 
 ## Ejercicio 47
 
-Sacar las tres **compras** con mayor base sin descuentos ni IVA, sumando `precio_unitario * cantidad` en sus líneas.
+Mostrar las tres **compras** con mayor base sin descuentos ni IVA, sumando `precio_unitario * cantidad` en sus líneas.
 
 ??? success "Consulta y resultado"
 
@@ -1065,7 +1065,7 @@ Sacar las tres **compras** con mayor base sin descuentos ni IVA, sumando `precio
 
 ## Ejercicio 48
 
-Repetir lo anterior para sacar todas las compras excepto las tres de mayor base.
+Repetir lo anterior para mostrar todas las compras excepto las tres de mayor base.
 
 ??? success "Consulta y resultado"
 

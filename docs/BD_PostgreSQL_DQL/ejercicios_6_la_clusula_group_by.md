@@ -1,5 +1,6 @@
 # Ejercicios 21–27
 
+<!-- --8<-- [start:contenido] -->
 En la BD **Juegos**, conectando como usuario **alumno**:
 
 ### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 21</span></span> {#ejercicio-21}
@@ -43,3 +44,4 @@ En la BD **Juegos**, conectando como usuario **alumno**:
 !!! ejercicio "Juegos"
 
     Calcular la base de cada **compra**, sin descuentos ni IVA, sumando `precio_unitario * cantidad` en **lineas_compra** y agrupando por `id_compra`.
+<!-- --8<-- [end:contenido] -->

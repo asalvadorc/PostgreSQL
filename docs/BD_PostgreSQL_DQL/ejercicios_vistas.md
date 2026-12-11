@@ -1,5 +1,6 @@
 # Ejercicios 23–25
 
+<!-- --8<-- [start:contenido] -->
 Utiliza las tablas de Juegos construidas en DDL y cargadas en DML. Crea las vistas y consulta sus resultados con los datos disponibles. Conserva los índices de los ejercicios 21–22.
 
 ### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 23: Vista resumen_compras</span></span> {#ejercicio-23-vista-resumen_compras}
@@ -21,3 +22,4 @@ Utiliza las tablas de Juegos construidas en DDL y cargadas en DML. Crea las vist
     Crea `resumen_categorias`: categoría, unidades vendidas e importe de líneas tras aplicar solo `descuento_linea`.
 
 **Antes de continuar:** Comprueba que las tres vistas aparecen en DBeaver y consulta sus resultados. Los datos deben proceder de la carga de DML; no los vuelvas a insertar.
+<!-- --8<-- [end:contenido] -->

@@ -1,4 +1,4 @@
-# 8. La cláusula ORDER BY
+# 9. La cláusula ORDER BY
 
 Ordena las filas del resultado respecto al orden especificado
 
@@ -74,7 +74,7 @@ no respetar esto sería lo mismo que lo visto en aquel apartado.
 
 ## Ejemplos
 
-  1) Sacar toda la información de los móviles ordenados por el modelo de forma alfabética.
+  1) Mostrar toda la información de los móviles ordenados por el modelo de forma alfabética.
 
 !!! example practica "Pruébalo: Ejecutar la consulta"
 
@@ -84,7 +84,7 @@ no respetar esto sería lo mismo que lo visto en aquel apartado.
       ORDER BY modelo;
     ```
 
-  2) Sacar toda la información de los móviles, ordenados por el ID de empresa, y dentro de éste por el precio (de forma descendente).
+  2) Mostrar toda la información de los móviles, ordenados por el ID de empresa, y dentro de éste por el precio (de forma descendente).
 
 !!! example practica "Pruébalo: Ejecutar la consulta"
 
@@ -94,7 +94,7 @@ no respetar esto sería lo mismo que lo visto en aquel apartado.
       ORDER BY id_empresa, precio DESC;
     ```
 
-  3) Sacar las empresas con el número de móviles y el total de la suma de sus precios, para aquellas empresas que tienen más de 2 móviles, ordenados por el número de móviles, y dentro de éste por la suma total de forma descendente.
+  3) Mostrar las empresas con el número de móviles y el total de la suma de sus precios, para aquellas empresas que tienen más de 2 móviles, ordenados por el número de móviles, y dentro de éste por la suma total de forma descendente.
 
 !!! example practica "Pruébalo: Ejecutar la consulta"
 

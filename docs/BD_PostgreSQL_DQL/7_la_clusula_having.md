@@ -1,5 +1,5 @@
-# 7. La cláusula HAVING
-![alt text](image.png)
+# 8. La cláusula HAVING
+
 
 Esta cláusula acompaña normalmente a la de **GROUP BY**, y servirá pera
 poder elegir algunos grupos que cumplan una determinada condición.
@@ -26,7 +26,7 @@ Esta condición contendrá alguna función de agregado o contendrá columnas
 incluidas en el GROUP BY. Fíjese que es lógico, ya que sirve para elegir
 grupos una vez hechos, y entonces ya no se podrá ir a un elemento del grupo.
 
-Por ejemplo, esta sentencia servirá para sacar las empresas que tienen más de 2 móviles registrados en la plataforma:
+Por ejemplo, esta sentencia servirá para mostrar las empresas que tienen más de 2 móviles registrados en la plataforma:
 
 !!! example practica "Pruébalo: Ejecutar la consulta"
 
@@ -39,7 +39,7 @@ Por ejemplo, esta sentencia servirá para sacar las empresas que tienen más de 
 
 ## Ejemplos
 
-  1) Sacar aquellas empresas que tienen más de un móvil que comienza por la palabra 'iPhone'. De momento solo sacaremos el ID de la empresa.
+  1) Mostrar aquellas empresas que tienen más de un móvil que comienza por la palabra 'iPhone'. De momento solo sacaremos el ID de la empresa.
 
 !!! example practica "Pruébalo: Ejecutar la consulta"
 
@@ -62,7 +62,7 @@ Por ejemplo, esta sentencia servirá para sacar las empresas que tienen más de 
       HAVING COUNT(*) > 2;
     ```
 
-  3) Sacar el precio medio de aquellas empresas cuya media de precios de móviles es superior a 50 €.
+  3) Mostrar el precio medio de aquellas empresas cuya media de precios de móviles es superior a 50 €.
 
 !!! example practica "Pruébalo: Ejecutar la consulta"
 

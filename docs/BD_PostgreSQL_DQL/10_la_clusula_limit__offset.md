@@ -1,4 +1,4 @@
-# 10. La cláusula LIMIT .. OFFSET
+# 11. La cláusula LIMIT .. OFFSET
 
 Por medio de la cláusula **LIMIT - OFFSET** podremos hacer que no aparezcan todas
 las filas que devuelve la sentencia, sino unas cuantas.
@@ -37,7 +37,7 @@ Sin OFFSET se toman las primeras filas; con OFFSET se omiten tantas filas inicia
 
 Esta consulta omite los tres primeros móviles del orden indicado y muestra los demás.
 
-Por ejemplo, si queremos sacar los 10 móviles más caros, deberemos coger los 10 primeros, ordenando por precio en forma descendente:
+Por ejemplo, si queremos mostrar los 10 móviles más caros, deberemos coger los 10 primeros, ordenando por precio en forma descendente:
 
 !!! example practica "Pruébalo: Ejecutar la consulta"
 
@@ -48,7 +48,7 @@ Por ejemplo, si queremos sacar los 10 móviles más caros, deberemos coger los 1
       LIMIT 10;
     ```
 
-Si quisiéramos saltar algunos resultados, podemos usar OFFSET. Por ejemplo, sacar los móviles del 4º al 13º más caros (saltando los 3 primeros):
+Si quisiéramos saltar algunos resultados, podemos usar OFFSET. Por ejemplo, mostrar los móviles del 4º al 13º más caros (saltando los 3 primeros):
 
 !!! example practica "Pruébalo: Ejecutar la consulta"
 
@@ -71,7 +71,7 @@ Aunque es mejor asegurarse de que los valores no sean nulos si no queremos sorpr
       LIMIT 10;
     ```
 
-Si quisiéramos sacar todos los móviles excepto los 3 más caros, podemos poner OFFSET sin LIMIT:
+Si quisiéramos mostrar todos los móviles excepto los 3 más caros, podemos poner OFFSET sin LIMIT:
 
 !!! example practica "Pruébalo: Ejecutar la consulta"
 
@@ -84,7 +84,7 @@ Si quisiéramos sacar todos los móviles excepto los 3 más caros, podemos poner
 
 ## Ejemplos
 
-  1) Sacar los 5 móviles con mayor precio.
+  1) Mostrar los 5 móviles con mayor precio.
 
 !!! example practica "Pruébalo: Ejecutar la consulta"
 
@@ -95,7 +95,7 @@ Si quisiéramos sacar todos los móviles excepto los 3 más caros, podemos poner
       LIMIT 5;
     ```
 
-  2) Sacar las 4 empresas con más móviles en el catálogo.
+  2) Mostrar las 4 empresas con más móviles en el catálogo.
 
 !!! example practica "Pruébalo: Ejecutar la consulta"
 
@@ -107,7 +107,7 @@ Si quisiéramos sacar todos los móviles excepto los 3 más caros, podemos poner
       LIMIT 4;
     ```
 
-  3) Sacar las 10 empresas con más móviles, saltándonos los 3 primeros.
+  3) Mostrar las 10 empresas con más móviles, saltándonos los 3 primeros.
 
 !!! example practica "Pruébalo: Ejecutar la consulta"
 

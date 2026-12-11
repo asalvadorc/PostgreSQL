@@ -1,4 +1,4 @@
-# 4. La cláusula WHERE
+# 5. La cláusula WHERE
 
 Nos servirá para establecer filtros. Sólo saldrán las filas que satisfagan la
 condición del filtro.
@@ -45,7 +45,7 @@ Recordemos por otro lado cómo se escriben las constantes:
 
 ## Ejemplos
 
-1) Sacar las empresas cuya sede está en **Japón**.
+1) Mostrar las empresas cuya sede está en **Japón**.
 
 !!! example practica "Pruébalo: Ejecutar la consulta"
 
@@ -55,7 +55,7 @@ Recordemos por otro lado cómo se escriben las constantes:
       WHERE sede LIKE '%Japón%';
     ```
 
-2) Sacar todas las empresas de **Corea del Sur** (id_pais = 2).
+2) Mostrar todas las empresas de **Corea del Sur** (id_pais = 2).
 
 !!! example practica "Pruébalo: Ejecutar la consulta"
 
@@ -65,7 +65,7 @@ Recordemos por otro lado cómo se escriben las constantes:
       WHERE id_pais = 2;
     ```
 
-3) Sacar los móviles de la empresa **Xiaomi** con un precio superior a **40 €**.
+3) Mostrar los móviles de la empresa **Xiaomi** con un precio superior a **40 €**.
 
 !!! example practica "Pruébalo: Ejecutar la consulta"
 
@@ -75,7 +75,7 @@ Recordemos por otro lado cómo se escriben las constantes:
       WHERE id_empresa = 3 AND precio > 40;
     ```
 
-4) Sacar los productos de las categorías **1, 2 o 3**.
+4) Mostrar los productos de las categorías **1, 2 o 3**.
 
 !!! example practica "Pruébalo: Ejecutar la consulta"
 
@@ -109,7 +109,7 @@ Recordemos por otro lado cómo se escriben las constantes:
       WHERE id_categoria IN (1, 2, 3);
     ```
 
-5) Sacar los móviles de la empresa **O'Reilly Mobile** (Ejemplo de cómo manejar la comilla simple doblándola).
+5) Mostrar los móviles de la empresa **O'Reilly Mobile** (Ejemplo de cómo manejar la comilla simple doblándola).
 
 !!! example practica "Pruébalo: Ejecutar la consulta"
 
@@ -119,7 +119,7 @@ Recordemos por otro lado cómo se escriben las constantes:
       WHERE nombre = 'O''Reilly Mobile';
     ```
 
-6) Sacar el modelo de los móviles que comienzan por **i**.
+6) Mostrar el modelo de los móviles que comienzan por **i**.
 
 !!! example practica "Pruébalo: Ejecutar la consulta"
 
@@ -129,7 +129,7 @@ Recordemos por otro lado cómo se escriben las constantes:
       WHERE modelo LIKE 'i%';
     ```
 
-7) Sacar los móviles que tienen exactamente **5** caracteres en su modelo (usando `_`).
+7) Mostrar los móviles que tienen exactamente **5** caracteres en su modelo (usando `_`).
 
 !!! example practica "Pruébalo: Ejecutar la consulta"
 
@@ -139,7 +139,7 @@ Recordemos por otro lado cómo se escriben las constantes:
       WHERE modelo LIKE '_____';
     ```
 
-8) Sacar todos los móviles cuyo modelo solo consta de una palabra (no tienen espacios en blanco).
+8) Mostrar todos los móviles cuyo modelo solo consta de una palabra (no tienen espacios en blanco).
 
 !!! example practica "Pruébalo: Ejecutar la consulta"
 
@@ -149,7 +149,7 @@ Recordemos por otro lado cómo se escriben las constantes:
       WHERE modelo NOT LIKE '% %';
     ```
 
-9) Sacar a los vendedores que no tienen asignado un jefe (id_jefe es nulo).
+9) Mostrar a los vendedores que no tienen asignado un jefe (id_jefe es nulo).
 
 !!! example practica "Pruébalo: Ejecutar la consulta"
 

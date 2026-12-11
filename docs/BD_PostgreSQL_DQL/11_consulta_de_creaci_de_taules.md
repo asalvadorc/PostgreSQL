@@ -1,4 +1,4 @@
-# 11. Crear una tabla a partir de una consulta
+# 12. Crear una tabla a partir de una consulta
 
 Después de estudiar DDL y DML, puedes utilizar el resultado de un `SELECT` para crear una copia de trabajo. PostgreSQL admite `SELECT ... INTO`, pero para crear tablas suele ser más claro `CREATE TABLE ... AS SELECT`.
 
