@@ -1,0 +1,2617 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://asalvadorc.github.io/PostgreSQL/BD_PostgreSQL_DDL/ejercicios_dominios_tipos/">
+      
+      
+        <link rel="prev" href="../tipos_compuestos/">
+      
+      
+        <link rel="next" href="../enunciados_ejercicios/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../img/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>📝 Ejercicios 14..20 - BD - PostgreSQL</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#ejercicios-dominios-y-tipos" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="BD - PostgreSQL" class="md-header__button md-logo" aria-label="BD - PostgreSQL" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            BD - PostgreSQL
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              📝 Ejercicios 14..20
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Cambiar a modo oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Cambiar a modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../.." class="md-tabs__link">
+          
+  
+  
+    
+  
+  🏠 Inicio
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../1_introducci/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  DDL - Lenguaje de definición de datos
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../BD_PostgreSQL_DML/1_introducci/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  DML - Manipulación de Datos
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="BD - PostgreSQL" class="md-nav__button md-logo" aria-label="BD - PostgreSQL" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    BD - PostgreSQL
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../.." class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🏠 Inicio
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_1" id="__nav_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    🏠 Inicio
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../RA_CE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RA y CE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../1_introducci/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entorno_postgresql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Servidor PostgreSQL con Docker 
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../2_client_dbeaver_installaci_i_confiuraci/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Cliente PostgreSQL con Dbeaver
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_1_6" id="__nav_1_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Bases de Datos de los apuntes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    4. Bases de Datos de los apuntes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bases_datos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📖 Presentación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../empresa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🏢 Empresa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../juegos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🎮 Juegos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../moviles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📱 Moviles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DDL - Lenguaje de definición de datos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DDL - Lenguaje de definición de datos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1_introducci/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Bases de datos y esquemas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2. Bases de datos y esquemas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../crear_bases_datos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bases de Datos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ejercicios_bases_datos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📝 Ejercicios 0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../esquemas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Esquemas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Gestión de tablas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    3. Gestión de tablas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tipos_datos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tipos de datos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tablas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CREATE TABLE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ejercicios_create_table/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📝 Ejercicios 1..2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../restricciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Restricciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ejercicios_restricciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📝 Ejercicios 3..8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../drop_table/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DROP TABLE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../alter_table/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ALTER TABLE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ejercicios_alter_table/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📝 Ejercicios 9..13
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Dominios y tipos de datos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    4. Dominios y tipos de datos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dominios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dominios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4_2" id="__nav_2_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tipos de datos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tipos de datos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tipos_enumerados/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tipos enumerados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tipos_compuestos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tipos compuestos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📝 Ejercicios 14..20
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📝 Ejercicios 14..20
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ejercicio-14-combinar-dominio-tipo-y-restricciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝Ejercicio 14: Combinar dominio, tipo y restricciones
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ejercicio-15-dominios-y-tipos-para-jugadores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝Ejercicio 15: Dominios y tipos para jugadores
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ejercicio-16-dominios-y-tipos-para-compras" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝Ejercicio 16: Dominios y tipos para compras
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ejercicio-17-dominios-y-tipos-para-lineas-de-compra" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝Ejercicio 17: Dominios y tipos para líneas de compra
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ejercicio-18-dominios-y-tipos-para-vendedores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝Ejercicio 18: Dominios y tipos para vendedores
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ejercicio-19-dominios-y-tipos-para-categorias-de-productos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝Ejercicio 19: Tipos compuestos para categorías de productos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ejercicio-20-dominios-y-tipos-para-productos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝Ejercicio 20: Tipos compuestos para productos
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../enunciados_ejercicios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Ejercicios de todo el tema
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../anexo_patrones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Anexo de expresiones regulares y patrones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DML - Manipulación de Datos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DML - Manipulación de Datos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BD_PostgreSQL_DML/1_introducci/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Consultas de actualización (DML)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2. Consultas de actualización (DML)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BD_PostgreSQL_DML/insert/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 INSERT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BD_PostgreSQL_DML/ejercicios_insert/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📝 Ejercicios 0..5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BD_PostgreSQL_DML/delete/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.2 DELETE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BD_PostgreSQL_DML/ejercicios_delete/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📝 Ejercicios 6..7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BD_PostgreSQL_DML/update/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.3 UPDATE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BD_PostgreSQL_DML/ejercicios_update/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📝 Ejercicios 8..11
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BD_PostgreSQL_DML/transacciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.4 Transacciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BD_PostgreSQL_DML/ejercicios_transacciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📝 Ejercicios 12..14
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BD_PostgreSQL_DML/exercicis_de_tot_el_tema/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Ejercicios de todo el tema
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ejercicio-14-combinar-dominio-tipo-y-restricciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝Ejercicio 14: Combinar dominio, tipo y restricciones
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ejercicio-15-dominios-y-tipos-para-jugadores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝Ejercicio 15: Dominios y tipos para jugadores
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ejercicio-16-dominios-y-tipos-para-compras" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝Ejercicio 16: Dominios y tipos para compras
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ejercicio-17-dominios-y-tipos-para-lineas-de-compra" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝Ejercicio 17: Dominios y tipos para líneas de compra
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ejercicio-18-dominios-y-tipos-para-vendedores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝Ejercicio 18: Dominios y tipos para vendedores
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ejercicio-19-dominios-y-tipos-para-categorias-de-productos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝Ejercicio 19: Tipos compuestos para categorías de productos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ejercicio-20-dominios-y-tipos-para-productos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝Ejercicio 20: Tipos compuestos para productos
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><a id="ejercicios-juegos"></a></p>
+<h1 id="ejercicios-dominios-y-tipos">Ejercicios: Dominios y tipos</h1>
+<p>Realiza estos ejercicios de ampliación después de estudiar CREATE TABLE, restricciones, dominios y tipos enumerados. Realiza los <strong>ejercicios 14–20</strong> en <strong>Juegos</strong> con tablas auxiliares.</p>
+<p>Consulta el <a href="../../anexo_patrones/">anexo de expresiones regulares y patrones</a> para escribir los <code>CHECK</code> que validan formatos de texto.</p>
+<h2 id="ejercicio-14-combinar-dominio-tipo-y-restricciones"><span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 14: Combinar dominio, tipo y restricciones</span></span></h2>
+<div class="admonition ejercicio">
+<p class="admonition-title">Juegos</p>
+<p>En la conexión <strong>Juegos</strong>, crea los objetos auxiliares necesarios para definir esta tabla y comprobar sus restricciones.</p>
+<p><strong>Modelo relacional</strong></p>
+<p><strong>PRODUCTOS_DEMO</strong> (<u>id_producto</u>, nombre, precio, stock, stock_minimo, codigo_barras, estado)</p>
+<ul>
+<li>PK: (id_producto)</li>
+</ul>
+<p>Realiza estos pasos:</p>
+<ol>
+<li>
+<p><strong>Crea el dominio <code>dom_codigo_barras</code></strong>, basado en <code>VARCHAR(13)</code>, para admitir únicamente textos formados por exactamente 13 dígitos.</p>
+</li>
+<li>
+<p><strong>Crea el tipo enumerado <code>tipo_estado_producto</code></strong>, con los valores <code>Disponible</code>, <code>Agotado</code> y <code>En espera</code>.</p>
+</li>
+<li>
+<p><strong>Crea los dominios reutilizables.</strong> Define <code>dom_importe_positivo</code> sobre <code>NUMERIC(10,2)</code> y <code>dom_entero_positivo</code> sobre <code>INTEGER</code>. En ambos, usa un <code>CHECK</code> que exija un valor mayor que cero. Aplica el primero a <code>precio</code> y conserva los dos para los ejercicios siguientes.</p>
+</li>
+<li>
+<p><strong>Crea la tabla <code>productos_demo</code></strong> con los campos del modelo. Utiliza <code>SERIAL</code> en <code>id_producto</code> y decláralo como clave primaria. Aplica el dominio de código de barras a <code>codigo_barras</code> y el tipo enumerado a <code>estado</code>.</p>
+</li>
+<li>
+<p><strong>Añade las validaciones de stock.</strong> El stock y el stock mínimo deben ser no negativos. Define además <code>stock &gt;= stock_minimo</code> como <strong>restricción de tabla con nombre</strong>.</p>
+</li>
+<li>
+<p>🦫 <strong>DBeaver — Comprueba las restricciones desde la pestaña Datos</strong>, añadiendo una fila válida y varias que deban rechazarse. Guarda cada fila por separado y descarta los cambios de las filas rechazadas.</p>
+</li>
+<li>
+<p><strong>Reflexiona</strong>: explica por qué en un inventario real puede ser útil permitir que el stock esté por debajo del mínimo.</p>
+</li>
+<li>
+<p><strong>Opcional.</strong> Elimina la tabla, el enumerado y el dominio del código de barras. Conserva <code>dom_importe_positivo</code> y <code>dom_entero_positivo</code> hasta el final del ejercicio 20.</p>
+</li>
+</ol>
+</div>
+<p>Guarda las sentencias de los ejercicios <strong>14–20</strong> en <code>juegos.sql</code> y conserva las ocho tablas definitivas de la tienda.</p>
+<h2 id="ejercicio-15-dominios-y-tipos-para-jugadores"><span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 15: Dominios y tipos para jugadores</span></span></h2>
+<div class="admonition ejercicio">
+<p class="admonition-title">Juegos</p>
+<p>En la conexión <strong>Juegos</strong>, crea los objetos auxiliares necesarios para definir esta tabla y comprobar sus restricciones.</p>
+<p><strong>Modelo relacional</strong></p>
+<p><strong>JUGADORES_DEMO</strong> (<u>id_jugador</u>, nombre, codigo_postal, nivel, fecha_alta)</p>
+<ul>
+<li>PK: (id_jugador)</li>
+</ul>
+<p>Realiza estos pasos:</p>
+<ol>
+<li>
+<p><strong>Crea el dominio <code>dom_codigo_postal</code></strong>, basado en <code>VARCHAR(5)</code>, para admitir únicamente códigos postales españoles formados por exactamente cinco dígitos.</p>
+</li>
+<li>
+<p><strong>Crea el tipo enumerado <code>tipo_nivel_jugador</code></strong>, con los valores <code>Principiante</code>, <code>Intermedio</code> y <code>Experto</code>.</p>
+</li>
+<li>
+<p><strong>Crea la tabla <code>jugadores_demo</code></strong> con los campos del modelo. Utiliza <code>SERIAL</code> en <code>id_jugador</code> y decláralo como clave primaria. Aplica el dominio a <code>codigo_postal</code> y el tipo enumerado a <code>nivel</code>.</p>
+</li>
+<li>
+<p><strong>Añade las validaciones:</strong></p>
+<ul>
+<li><code>nombre</code> no puede ser nulo.</li>
+<li><code>fecha_alta</code> no puede ser posterior a la fecha actual.</li>
+</ul>
+</li>
+</ol>
+<p>💡 <strong>Pista:</strong> <code>CURRENT_DATE</code> devuelve la fecha actual; se escribe con guion bajo, sin paréntesis y sin comillas. Para introducir una fecha, utiliza el formato <code>AAAA-MM-DD</code>, por ejemplo <code>2026-01-15</code>. En una sentencia SQL, una fecha literal se escribe entre comillas simples (<code>'2026-01-15'</code>); en el editor de datos de DBeaver, utiliza el selector de fecha o escribe el valor sin las comillas SQL.</p>
+<ol>
+<li>
+<p>🦫 <strong>DBeaver — Comprueba las restricciones desde la pestaña Datos</strong>, añadiendo una fila válida y, por separado, un jugador con un código postal incorrecto, otro con un nivel inexistente y otro con una fecha futura.</p>
+</li>
+<li>
+<p><strong>Guarda cada fila por separado y descarta los cambios de las filas rechazadas.</strong></p>
+</li>
+<li>
+<p><strong>Reflexiona:</strong> explica por qué el uso de un tipo enumerado puede ser más adecuado que almacenar el nivel como texto libre.</p>
+</li>
+<li>
+<p><strong>Opcional.</strong> Elimina primero la tabla y después el tipo enumerado y el dominio.</p>
+</li>
+</ol>
+</div>
+<h2 id="ejercicio-16-dominios-y-tipos-para-compras"><span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 16: Dominios y tipos para compras</span></span></h2>
+<div class="admonition ejercicio">
+<p class="admonition-title">Juegos</p>
+<p>En la conexión <strong>Juegos</strong>, crea los objetos auxiliares necesarios para definir esta tabla y comprobar sus restricciones.</p>
+<p><strong>Modelo relacional</strong></p>
+<p><strong>COMPRAS_DEMO</strong> (<u>id_compra</u>, fecha, importe_total, metodo_pago, referencia_pago)</p>
+<ul>
+<li>PK: (id_compra)</li>
+</ul>
+<p>Realiza estos pasos:</p>
+<ol>
+<li>
+<p><strong>Crea el dominio <code>dom_referencia_pago</code></strong>, basado en <code>VARCHAR(12)</code>, para admitir únicamente textos que comiencen por las letras <code>PG</code> seguidas de exactamente 10 dígitos. Ejemplos válidos: <code>PG1234567890</code> y <code>PG0000000001</code>.</p>
+</li>
+<li>
+<p><strong>Crea el tipo enumerado <code>tipo_metodo_pago</code></strong>, con los valores <code>Tarjeta</code>, <code>Efectivo</code> y <code>Transferencia</code>.</p>
+</li>
+<li>
+<p><strong>Crea la tabla <code>compras_demo</code></strong> con los campos del modelo. Utiliza <code>SERIAL</code> en <code>id_compra</code> y decláralo como clave primaria. Aplica el dominio a <code>referencia_pago</code> y el tipo enumerado a <code>metodo_pago</code>.</p>
+</li>
+<li>
+<p><strong>Añade las validaciones:</strong></p>
+<ul>
+<li>Reutiliza <code>dom_importe_positivo</code>, creado en el ejercicio 14, en <code>importe_total</code>.</li>
+<li><code>fecha</code> no puede ser posterior a la fecha actual.</li>
+</ul>
+</li>
+</ol>
+<p>💡 <strong>Pista:</strong> <code>CURRENT_DATE</code> devuelve la fecha actual; se escribe con guion bajo, sin paréntesis y sin comillas. Para introducir una fecha, utiliza el formato <code>AAAA-MM-DD</code>, por ejemplo <code>2026-01-15</code>. En una sentencia SQL, una fecha literal se escribe entre comillas simples (<code>'2026-01-15'</code>); en el editor de datos de DBeaver, utiliza el selector de fecha o escribe el valor sin las comillas SQL.</p>
+<ol>
+<li>
+<p>🦫 <strong>DBeaver — Comprueba las restricciones desde la pestaña Datos</strong>, añadiendo una fila válida y filas que deban rechazarse por una referencia de pago incorrecta, un método de pago inexistente, un importe negativo y una fecha futura.</p>
+</li>
+<li>
+<p><strong>Guarda cada fila por separado y descarta los cambios de las filas rechazadas.</strong></p>
+</li>
+<li>
+<p><strong>Reflexiona:</strong> explica qué ventajas aporta un dominio frente a repetir la misma restricción <code>CHECK</code> en varias tablas.</p>
+</li>
+<li>
+<p><strong>Opcional.</strong> Elimina primero la tabla y después el tipo enumerado y el dominio.</p>
+</li>
+</ol>
+</div>
+<h2 id="ejercicio-17-dominios-y-tipos-para-lineas-de-compra"><span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 17: Dominios y tipos para líneas de compra</span></span></h2>
+<div class="admonition ejercicio">
+<p class="admonition-title">Juegos</p>
+<p>En la conexión <strong>Juegos</strong>, crea los objetos auxiliares necesarios para definir esta tabla y comprobar sus restricciones.</p>
+<p><strong>Modelo relacional</strong></p>
+<p><strong>LINEAS_COMPRA_DEMO</strong> (<u>id_compra, num_linea</u>, id_producto, cantidad, precio_unitario, descuento_linea, estado_linea, observacion)</p>
+<ul>
+<li>PK: (id_compra, num_linea)</li>
+</ul>
+<p>Realiza estos pasos:</p>
+<ol>
+<li><strong>Crea el dominio <code>dom_observacion_linea</code></strong>, basado en <code>VARCHAR(100)</code>, para admitir únicamente textos de entre 10 y 100 caracteres.</li>
+</ol>
+<p>💡 <strong>Pista:</strong> <code>char_length()</code> cuenta los caracteres de un texto. En el <code>CHECK</code> del dominio, usa <code>char_length(VALUE)</code> para obtener la longitud de la observación.</p>
+<ol>
+<li>
+<p><strong>Crea el tipo enumerado <code>tipo_estado_linea</code></strong>, con los valores <code>Pendiente</code>, <code>Preparada</code>, <code>Entregada</code> y <code>Cancelada</code>.</p>
+</li>
+<li>
+<p><strong>Crea la tabla <code>lineas_compra_demo</code></strong> con los campos del modelo y su clave primaria compuesta. Utiliza el dominio en <code>observacion</code> y el tipo enumerado en <code>estado_linea</code>.</p>
+</li>
+<li>
+<p><strong>Añade las validaciones:</strong></p>
+<ul>
+<li>Reutiliza <code>dom_entero_positivo</code> en <code>id_compra</code>, <code>num_linea</code>, <code>id_producto</code> y <code>cantidad</code>.</li>
+<li>Reutiliza <code>dom_importe_positivo</code> en <code>precio_unitario</code>.</li>
+<li><code>descuento_linea</code> debe estar entre 0 y 100.</li>
+<li>Define una <strong>restricción de tabla con nombre</strong> que garantice que <code>descuento_linea &lt;= 50</code> cuando el estado de la línea sea <code>Pendiente</code>.</li>
+</ul>
+</li>
+<li>
+<p>🦫 <strong>DBeaver — Comprueba las restricciones desde la pestaña Datos</strong>, añadiendo una fila válida y filas que deban rechazarse por una cantidad negativa, un descuento superior al 100 %, un número de línea igual a cero, un estado inexistente, una observación demasiado corta y el incumplimiento de la restricción de tabla.</p>
+</li>
+<li>
+<p><strong>Guarda cada fila por separado y descarta los cambios de las filas rechazadas.</strong></p>
+</li>
+<li>
+<p><strong>Reflexiona:</strong> explica por qué puede resultar útil controlar el estado de una línea de compra mediante un tipo enumerado en lugar de un campo de texto libre.</p>
+</li>
+<li>
+<p><strong>Opcional.</strong> Elimina primero la tabla y después el tipo enumerado y el dominio.</p>
+</li>
+</ol>
+</div>
+<h2 id="ejercicio-18-dominios-y-tipos-para-vendedores"><span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 18: Dominios y tipos para vendedores</span></span></h2>
+<div class="admonition ejercicio">
+<p class="admonition-title">Juegos</p>
+<p>En la conexión <strong>Juegos</strong>, crea los objetos auxiliares necesarios para definir esta tabla y comprobar sus restricciones.</p>
+<p><strong>Modelo relacional</strong></p>
+<p><strong>VENDEDORES_DEMO</strong> (<u>id_vendedor</u>, nombre, telefono, categoria, salario)</p>
+<ul>
+<li>PK: (id_vendedor)</li>
+</ul>
+<p>Realiza estos pasos:</p>
+<ol>
+<li>
+<p><strong>Crea el dominio <code>dom_telefono_vendedor</code></strong>, basado en <code>VARCHAR(9)</code>, para admitir únicamente números de teléfono formados por exactamente 9 dígitos.</p>
+</li>
+<li>
+<p><strong>Crea el tipo enumerado <code>tipo_categoria_vendedor</code></strong>, con los valores <code>Junior</code>, <code>Senior</code>, <code>Supervisor</code> y <code>Gerente</code>.</p>
+</li>
+<li>
+<p><strong>Crea la tabla <code>vendedores_demo</code></strong> con los campos del modelo. Utiliza <code>SERIAL</code> en <code>id_vendedor</code> y decláralo como clave primaria. Aplica el dominio a <code>telefono</code> y el tipo enumerado a <code>categoria</code>.</p>
+</li>
+<li>
+<p><strong>Añade las validaciones:</strong></p>
+<ul>
+<li><code>nombre</code> no puede ser nulo.</li>
+<li>Reutiliza <code>dom_importe_positivo</code> en <code>salario</code>.</li>
+<li>Define una <strong>restricción de tabla con nombre</strong> que asegure que <code>salario &gt;= 2000</code> cuando la categoría sea <code>Gerente</code>.</li>
+</ul>
+</li>
+<li>
+<p>🦫 <strong>DBeaver — Comprueba las restricciones desde la pestaña Datos</strong>, añadiendo un vendedor válido y vendedores que deban rechazarse por un teléfono incorrecto, una categoría inexistente, un salario negativo y un salario de gerente inferior al mínimo exigido.</p>
+</li>
+<li>
+<p><strong>Guarda cada fila por separado y descarta los cambios de las filas rechazadas.</strong></p>
+</li>
+<li>
+<p><strong>Reflexiona:</strong> explica qué ventajas tiene definir un dominio para teléfonos cuando existen varias tablas que almacenan números telefónicos.</p>
+</li>
+<li>
+<p><strong>Opcional.</strong> Elimina primero la tabla y después el tipo enumerado y el dominio.</p>
+</li>
+</ol>
+</div>
+<h2 id="ejercicio-19-dominios-y-tipos-para-categorias-de-productos"><span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 19: Tipos compuestos para categorías de productos</span></span></h2>
+<div class="admonition ejercicio">
+<p class="admonition-title">Juegos</p>
+<p>En la conexión <strong>Juegos</strong>, combina un dominio, un enumerado y un tipo compuesto en una tabla auxiliar.</p>
+<p><strong>Modelo relacional</strong></p>
+<p><strong>CATEGORIAS_DEMO</strong> (<u>id_categoria</u>, datos)</p>
+<ul>
+<li>PK: (id_categoria)</li>
+</ul>
+<p><strong>Tipo compuesto</strong></p>
+<p><strong>TIPO_DATOS_CATEGORIA</strong> (descripcion VARCHAR(100), codigo_categoria dom_codigo_categoria, estado tipo_estado_categoria)</p>
+<p>Realiza estos pasos:</p>
+<ol>
+<li>
+<p><strong>Crea el dominio <code>dom_codigo_categoria</code></strong>, basado en <code>VARCHAR(5)</code>, para admitir tres letras mayúsculas seguidas de dos dígitos, como <code>RPG01</code> o <code>ACC15</code>.</p>
+</li>
+<li>
+<p><strong>Crea el tipo enumerado <code>tipo_estado_categoria</code></strong>, con los valores <code>Activa</code>, <code>Inactiva</code> y <code>Promocion</code>.</p>
+</li>
+<li>
+<p><strong>Crea el tipo compuesto <code>tipo_datos_categoria</code></strong> con los tres campos indicados. Después crea <code>categorias_demo</code> con <code>id_categoria SERIAL PRIMARY KEY</code> y una columna <code>datos</code> de ese tipo compuesto.</p>
+</li>
+<li>
+<p><strong>Define las validaciones en la tabla</strong>, mediante <code>CHECK</code> sobre los componentes de <code>datos</code>: la descripción debe estar informada y tener al menos 3 caracteres; si el estado es <code>Promocion</code>, debe tener al menos 10. Asigna un nombre a la restricción de promoción. No declares restricciones dentro de <code>CREATE TYPE</code>.</p>
+</li>
+<li>
+<p>🦫 <strong>DBeaver — Añade una categoría válida desde la pestaña Datos</strong> y prueba por separado un código incorrecto, un estado inexistente, una descripción de dos caracteres, una descripción nula y una categoría en promoción con una descripción de menos de diez caracteres.</p>
+</li>
+<li>
+<p><strong>Revisa <code>datos</code> en el editor de valores.</strong> Comprueba la descripción, el código y el estado de la fila válida. Guarda cada prueba por separado y descarta las filas rechazadas.</p>
+</li>
+<li>
+<p><strong>Reflexiona:</strong> explica la diferencia entre el dominio, el enumerado y el compuesto. ¿Por qué las validaciones de la descripción se definen en la tabla y no dentro de <code>CREATE TYPE</code>?</p>
+</li>
+<li>
+<p><strong>Opcional.</strong> Elimina los objetos auxiliares en este orden: tabla, tipo compuesto, tipo enumerado y dominio. Conserva las tablas definitivas de Juegos.</p>
+</li>
+</ol>
+</div>
+<h2 id="ejercicio-20-dominios-y-tipos-para-productos"><span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 20: Tipos compuestos para productos</span></span></h2>
+<div class="admonition ejercicio">
+<p class="admonition-title">Juegos</p>
+<p>En la conexión <strong>Juegos</strong>, combina un dominio, un enumerado y un tipo compuesto en una tabla auxiliar.</p>
+<p><strong>Modelo relacional</strong></p>
+<p><strong>PRODUCTOS_DEMO2</strong> (<u>id_producto</u>, nombre, ficha)</p>
+<ul>
+<li>PK: (id_producto)</li>
+</ul>
+<p><strong>Tipo compuesto</strong></p>
+<p><strong>TIPO_FICHA_PRODUCTO</strong> (precio dom_importe_positivo, stock INTEGER, nivel_edad dom_nivel_edad, clasificacion tipo_clasificacion_producto)</p>
+<p>Realiza estos pasos:</p>
+<ol>
+<li>
+<p><strong>Crea el dominio <code>dom_nivel_edad</code></strong>, basado en <code>dom_entero_positivo</code>, para admitir únicamente <code>3</code>, <code>7</code>, <code>12</code>, <code>16</code> y <code>18</code>.</p>
+</li>
+<li>
+<p><strong>Crea el enumerado <code>tipo_clasificacion_producto</code></strong>, con los valores <code>Videojuego</code>, <code>Juego de mesa</code>, <code>Accesorio</code> y <code>Merchandising</code>.</p>
+</li>
+<li>
+<p><strong>Crea el tipo compuesto <code>tipo_ficha_producto</code></strong> con los cuatro campos indicados. Después crea <code>productos_demo2</code> con <code>id_producto SERIAL PRIMARY KEY</code>, <code>nombre VARCHAR(200) NOT NULL</code> y una columna <code>ficha</code> de ese tipo compuesto.</p>
+</li>
+<li>
+<p><strong>Define las validaciones en la tabla</strong>, mediante <code>CHECK</code> sobre los componentes de <code>ficha</code>. El stock debe ser no negativo y el precio debe ser de al menos 5 euros cuando la clasificación sea <code>Merchandising</code>. Asigna un nombre a esta última restricción.</p>
+</li>
+<li>
+<p>🦫 <strong>DBeaver — Añade un producto válido desde la pestaña Datos</strong> y prueba por separado una edad no permitida, una clasificación inexistente, un precio negativo, un stock negativo, un nombre nulo y un producto de <code>Merchandising</code> con precio inferior a 5.</p>
+</li>
+<li>
+<p><strong>Revisa <code>ficha</code> en el editor de valores.</strong> Comprueba el precio, el stock, el nivel de edad y la clasificación de la fila válida. Guarda cada prueba por separado y descarta las filas rechazadas.</p>
+</li>
+<li>
+<p><strong>Reflexiona:</strong> explica cuándo puede resultar útil reutilizar una ficha compuesta en varias tablas y qué diferencia hay entre el tipo compuesto y una tabla que almacena filas.</p>
+</li>
+<li>
+<p><strong>Opcional.</strong> Elimina los objetos auxiliares en este orden: tabla, tipo compuesto, tipo enumerado y dominio de este ejercicio. Si también quieres eliminar <code>dom_importe_positivo</code> y <code>dom_entero_positivo</code>, hazlo después de eliminar todos los objetos auxiliares que dependen de ellos. Conserva las tablas definitivas de Juegos.</p>
+</li>
+</ol>
+</div>
+<p>Si decides eliminar los objetos de demostración, conserva las tablas definitivas de Juegos.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../tipos_compuestos/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Tipos compuestos">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Tipos compuestos
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../enunciados_ejercicios/" class="md-footer__link md-footer__link--next" aria-label="Next: 5. Ejercicios de todo el tema">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                5. Ejercicios de todo el tema
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 Alicia Salvador — <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank"> Licencia CC BY-NC-ND 4.0 </a>
+
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["toc.follow", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.footer", "navigation.instant", "navigation.instant.progress", "navigation.indexes", "navigation.tracking", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.tabs.link", "content.tooltips", "content.action.edit", "content.action.view", "header.autohide"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/lightbox.js"></script>
+      
+    
+  </body>
+</html>
