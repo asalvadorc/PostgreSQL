@@ -3,50 +3,64 @@
 Tenemos también la posibilidad de dar nombres (_**alias**_) a las columnas que
 aparecerán en la cabecera de las columnas correspondientes en el resultado.
 
-**<u>Sintaxi</u>**
+!!! quote sintaxis "Sintaxis"
 
-    SELECT columna1 [AS alias1] [ , columna2 [AS alias2] ]  
-      FROM MESA;
+    <div class="syntax-table-wrap">
+    <table class="syntax-table syntax-completa">
+    <tbody>
+    <tr><td><code><span class="ddl-option">SELECT</span> columna1 [<span class="ddl-option">AS</span> alias1] [ , columna2 [<span class="ddl-option">AS</span> alias2] ]</code><br/><code>  <span class="ddl-option">FROM</span> tabla;</code></td></tr>
+    </tbody></table>
+    </div>
+
 
 Si queremos que en la cabecera aparezcan más de una palabra, deberemos cerrarlas
 con comillas dobles ( **"** ).
 
 Por ejemplo:
 
-    SELECT id_movil AS "Código Móvil" , modelo  
+!!! example practica "Pruébalo: Ejecutar la consulta"
+
+    ```sql
+    SELECT id_movil AS "Código Móvil" , modelo
       FROM moviles;
+    ```
    
 Es especialmente útil la utilización de sobrenombre cuando ponemos una expresión, en
 cuenta de una única columna. Si no ponemos sobrenombre, aparece en la cabecera una
 algo parecido a **?column?**.
 
-    SELECT modelo || ' (' || fecha_lanzamiento || ')' AS "Móvil (Lanzamiento)"  
+!!! example practica "Pruébalo: Ejecutar la consulta"
+
+    ```sql
+    SELECT modelo || ' (' || fecha_lanzamiento || ')' AS "Móvil (Lanzamiento)"
       FROM moviles;
+    ```
 
 Y aparte de su valor estético, más adelante veremos sentencias SQL en las que
 obligatoriamente deberemos poner alias en las columnas que sean el resultado
 de una expresión.
 
-**<u>Ejemplos</u>**
+## Ejemplos
 
   1) Sacar de los móviles, el modelo y el precio, éste último con el nombre **Costo**.
 
-    SELECT modelo, precio AS Costo  
+!!! example practica "Pruébalo: Ejecutar la consulta"
+
+    ```sql
+    SELECT modelo, precio AS Costo
       FROM moviles;
+    ```
 
   2) Sacar todos los campos de la tabla **categorias** de forma elegante.
 
-    SELECT id_categoria AS "Código Categoría", descripcion AS "Categoría"  
+!!! example practica "Pruébalo: Ejecutar la consulta"
+
+    ```sql
+    SELECT id_categoria AS "Código Categoría", descripcion AS "Categoría"
       FROM categorias;
+    ```
 
-
-## :pencil2: Ejercicios {: .ejercicios-header}
-
-En la BD **Juegos**, conectando como usuario **alumno**:
-
-**Ex_5** Sacar `id_compra`, `fecha` e `id_vendedor` de **compras** con las cabeceras **Número Compra**, **Fecha** y **Código Vendedor**.
-
-**Ex_6** Dar alias legibles a los campos de la tabla **productos**.
+[Practica con los ejercicios de este apartado](ejercicios_3_lies_en_les_columnes.md).
 
 Licenciado bajo la [Licencia Creative Commons Reconocimiento NoComercial
 CompartirIgual 3.0](http://creativecommons.org/licenses/by-nc-sa/3.0/)

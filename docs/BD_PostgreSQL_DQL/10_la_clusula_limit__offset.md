@@ -14,85 +14,112 @@ Sin OFFSET se toman las primeras filas; con OFFSET se omiten tantas filas inicia
     pero siempre sacará las primeras, no tiene posibilidad de OFFSET.
 
 
-**<u>Sintaxi</u>**
+!!! quote sintaxis "Sintaxis"
 
-    SELECT <columnes>  
-      FROM <taules>  
-      [LIMIT _n_] [OFFSET _m_]
+    <div class="syntax-table-wrap">
+    <table class="syntax-table syntax-completa">
+    <tbody>
+    <tr><td><code><span class="ddl-option">SELECT</span> <span class="ddl-field">&lt;columnas&gt;</span></code><br/><code>  <span class="ddl-option">FROM</span> <span class="ddl-field">&lt;tablas&gt;</span></code><br/><code>  [<span class="ddl-option">LIMIT</span> n] [<span class="ddl-option">OFFSET</span> m]</code></td></tr>
+    </tbody></table>
+    </div>
 
-El número _**n**_ debe ser un entero, y se seleccionarán únicamente las _**n**_
-primeras filas (las de arriba). En caso de puesto OFFSET se saltarán _**m**_
-filas. En caso de no poner **LIMIT** , se saltarán _**m** _files y se sacarán
-todas las demás hasta el final.
+
+`LIMIT n` devuelve como máximo `n` filas. `OFFSET m` omite las primeras `m` filas. Las dos cláusulas son opcionales y se pueden utilizar de forma independiente. Con `OFFSET` sin `LIMIT`, se muestran todas las filas restantes.
+
+!!! example practica "Pruébalo: Ejecutar la consulta"
+
+    ```sql
+    SELECT modelo, precio
+    FROM moviles
+    ORDER BY precio DESC, id_movil
+    OFFSET 3;
+    ```
+
+Esta consulta omite los tres primeros móviles del orden indicado y muestra los demás.
 
 Por ejemplo, si queremos sacar los 10 móviles más caros, deberemos coger los 10 primeros, ordenando por precio en forma descendente:
 
-    SELECT modelo, precio  
-      FROM moviles  
-      ORDER BY precio DESC  
+!!! example practica "Pruébalo: Ejecutar la consulta"
+
+    ```sql
+    SELECT modelo, precio
+      FROM moviles
+      ORDER BY precio DESC
       LIMIT 10;
+    ```
 
 Si quisiéramos saltar algunos resultados, podemos usar OFFSET. Por ejemplo, sacar los móviles del 4º al 13º más caros (saltando los 3 primeros):
 
-    SELECT modelo, precio  
-      FROM moviles  
-      ORDER BY precio DESC  
+!!! example practica "Pruébalo: Ejecutar la consulta"
+
+    ```sql
+    SELECT modelo, precio
+      FROM moviles
+      ORDER BY precio DESC
       LIMIT 10 OFFSET 3;
+    ```
 
 Aunque es mejor asegurarse de que los valores no sean nulos si no queremos sorpresas:
 
-    SELECT modelo, precio  
-      FROM moviles  
-      WHERE precio IS NOT NULL  
-      ORDER BY precio DESC  
+!!! example practica "Pruébalo: Ejecutar la consulta"
+
+    ```sql
+    SELECT modelo, precio
+      FROM moviles
+      WHERE precio IS NOT NULL
+      ORDER BY precio DESC
       LIMIT 10;
+    ```
 
 Si quisiéramos sacar todos los móviles excepto los 3 más caros, podemos poner OFFSET sin LIMIT:
 
-    SELECT modelo, precio  
-      FROM moviles  
-      ORDER BY precio DESC  
-      OFFSET 3;
+!!! example practica "Pruébalo: Ejecutar la consulta"
 
-**<u>Ejemplos</u>**
+    ```sql
+    SELECT modelo, precio
+      FROM moviles
+      ORDER BY precio DESC
+      OFFSET 3;
+    ```
+
+## Ejemplos
 
   1) Sacar los 5 móviles con mayor precio.
 
-    SELECT modelo, precio  
-      FROM moviles  
-      ORDER BY precio DESC  
+!!! example practica "Pruébalo: Ejecutar la consulta"
+
+    ```sql
+    SELECT modelo, precio
+      FROM moviles
+      ORDER BY precio DESC
       LIMIT 5;
+    ```
 
   2) Sacar las 4 empresas con más móviles en el catálogo.
 
-    SELECT id_empresa, COUNT(*)  
-      FROM moviles  
-      GROUP BY id_empresa  
-      ORDER BY 2 DESC  
+!!! example practica "Pruébalo: Ejecutar la consulta"
+
+    ```sql
+    SELECT id_empresa, COUNT(*)
+      FROM moviles
+      GROUP BY id_empresa
+      ORDER BY 2 DESC
       LIMIT 4;
+    ```
 
   3) Sacar las 10 empresas con más móviles, saltándonos los 3 primeros.
 
-    SELECT id_empresa, COUNT(*)  
-      FROM moviles  
-      GROUP BY id_empresa  
-      ORDER BY 2 DESC  
+!!! example practica "Pruébalo: Ejecutar la consulta"
+
+    ```sql
+    SELECT id_empresa, COUNT(*)
+      FROM moviles
+      GROUP BY id_empresa
+      ORDER BY 2 DESC
       LIMIT 10 OFFSET 3;
+    ```
 
-
-## :pencil2: Ejercicios {: .ejercicios-header}
-
-En la BD **Juegos**, conectando como usuario **alumno**:
-
-**Ex_44** Sacar toda la información de los dos **productos** más caros.
-
-**Ex_45** Sacar las tres **ciudades** con más **jugadores**.
-
-**Ex_46** Sacar el **vendedor** que ha atendido menos **compras**, incluyendo a quienes no han atendido ninguna.
-
-**Ex_47** Sacar las tres **compras** con mayor base sin descuentos ni IVA, sumando `precio_unitario * cantidad` en sus líneas.
-
-**Ex_48** Repetir lo anterior para sacar todas las compras excepto las tres de mayor base.
+[Practica con los ejercicios de este apartado](ejercicios_10_la_clusula_limit__offset.md).
 
 Licenciado bajo la [Licencia Creative Commons Reconocimiento NoComercial
 CompartirIgual 3.0](http://creativecommons.org/licenses/by-nc-sa/3.0/)

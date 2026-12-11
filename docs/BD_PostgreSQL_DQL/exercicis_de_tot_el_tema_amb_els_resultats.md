@@ -1,8 +1,8 @@
 # Soluciones y resultados: DQL básico
 
-Estas soluciones utilizan **Juegos** con su carga inicial: 8 jugadores, 12 compras y 28 líneas. Los resultados se han calculado ejecutando las consultas en un motor PostgreSQL. Los decimales largos se muestran con un máximo de cuatro cifras decimales; los cálculos usan su precisión completa.
+Estas soluciones corresponden a una carga anterior de **Juegos** con 8 jugadores, 12 compras y 28 líneas. Los resultados se han calculado ejecutando las consultas en un motor PostgreSQL y están pendientes de actualizar para la carga complementaria de DQL. Los decimales largos se muestran con un máximo de cuatro cifras decimales; los cálculos usan su precisión completa.
 
-Si has modificado los datos, [restaura la carga inicial](../BD_PostgreSQL_DML/1_introducci.md) antes de comparar. Un resultado vacío también puede ser correcto. No se utilizan capturas de otra base de datos.
+Si has modificado los datos, consulta la [preparación de Juegos para DQL](../BD_PostgreSQL_DQL/0_introducci.md#preparar-los-datos-de-juegos-para-los-ejercicios) antes de comparar. Un resultado vacío también puede ser correcto. No se utilizan capturas de otra base de datos.
 
 El ejercicio 50 utiliza la tabla temporal creada en el 49: ejecútalos en la misma conexión. Si repites el 49, elimina antes la copia temporal. Los ejercicios con varias tablas anticipan contenidos que se desarrollan en DQL avanzado.
 

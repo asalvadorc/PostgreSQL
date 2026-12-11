@@ -155,4 +155,12 @@ Resultado: **4 países, 4 empresas y 8 móviles**.
 
 No vuelvas a ejecutar el archivo de datos si ya lo has cargado. A partir de ahora, realiza los ejemplos desde la conexión **Moviles**.
 
+## Preparar los datos de Juegos para los ejercicios
+
+Los ejercicios de DQL utilizan los datos que has creado en DML y un conjunto complementario de jugadores, productos, vendedores y compras. Al terminar el ejercicio 14 de DML, conecta con **Juegos** y ejecuta una sola vez [juegos-dql-complemento.sql](../recursos/postgresql/sql/juegos-dql-complemento.sql) con **Alt+X**.
+
+El archivo conserva los datos de DML y busca las claves por sus nombres, por lo que los códigos generados por `SERIAL` pueden variar. Añade 8 jugadores, 12 productos, 3 vendedores, 12 compras y 28 líneas, además de las ciudades y categorías necesarias. Si muestra un error, ejecuta `ROLLBACK;` en la misma conexión. Después revisa los datos de DML y corrige el problema antes de volver a ejecutar el archivo.
+
+Después de cargarlo, abre las tablas en la pestaña **Datos** de DBeaver y refresca su contenido. A continuación puedes realizar los ejercicios de DQL en la conexión **Juegos**.
+
 Guarda las sentencias de preparación en `01_moviles.sql`. Después continúa con [La consulta SELECT](1_la_consulta_select.md).

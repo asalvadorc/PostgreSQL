@@ -1,0 +1,69 @@
+# Ejercicios 64–74
+
+Conexión `juegos`, usuario `alumno`. Utiliza los datos de DML y la [carga complementaria de DQL](../BD_PostgreSQL_DQL/0_introducci.md#preparar-los-datos-de-juegos-para-los-ejercicios).
+
+### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 64</span></span> {#ejercicio-64}
+
+!!! ejercicio "Juegos"
+
+    Sacar el mayor número de compras realizadas por un mismo jugador.
+
+### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 65</span></span> {#ejercicio-65}
+
+!!! ejercicio "Juegos"
+
+    Sacar el importe de la compra más cara y de la más barata, usando los totales finales.
+
+### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 66</span></span> {#ejercicio-66}
+
+!!! ejercicio "Juegos"
+
+    Sacar el mayor número de compras atendidas por un vendedor en el segundo semestre de 2024.
+
+### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 67</span></span> {#ejercicio-67}
+
+!!! ejercicio "Juegos"
+
+    Sacar los productos con precio superior a la media global, ordenados por precio descendente.
+
+### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 68</span></span> {#ejercicio-68}
+
+!!! ejercicio "Juegos"
+
+    Sacar los productos con precio superior a la media de su propia categoría.
+
+### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 69</span></span> {#ejercicio-69}
+
+!!! ejercicio "Juegos"
+
+    Sacar las ciudades donde hay jugadores pero no vendedores, usando EXISTS y NOT EXISTS.
+
+### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 70</span></span> {#ejercicio-70}
+
+!!! ejercicio "Juegos"
+
+    Sacar las ciudades con más vendedores que jugadores. Con los datos iniciales puede no haber ninguna.
+
+### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 71</span></span> {#ejercicio-71}
+
+!!! ejercicio "Juegos"
+
+    Sacar el importe máximo de compra de cada trimestre.
+
+### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 72</span></span> {#ejercicio-72}
+
+!!! ejercicio "Juegos"
+
+    Sacar todos los vendedores, su número de compras y su importe total vendido, incluyendo ceros.
+
+### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 73</span></span> {#ejercicio-73}
+
+!!! ejercicio "Juegos"
+
+    Sacar toda la información de la compra de mayor importe. Incluir todas si hay empate.
+
+### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 74</span></span> {#ejercicio-74}
+
+!!! ejercicio "Juegos"
+
+    Voluntario: sacar el vendedor con más unidades vendidas de cada categoría, incluyendo empates.

@@ -1,105 +1,82 @@
 # 2. Consulta básica
 
-## Ejecutar sentencias y scripts
+Una consulta básica con `SELECT` indica qué datos se quieren obtener y de qué tabla proceden. Para los ejemplos, utiliza la conexión **Moviles** preparada en la [introducción](0_introducci.md).
+
+## Ejecutar sentencias en DBeaver
 
 - **Ctrl+Enter** ejecuta la sentencia actual o el texto seleccionado.
-- **Alt+X** ejecuta el script completo. Es el modo que debes usar para cargar los archivos de datos.
-- Lee el primer error antes de continuar. Si una transacción queda abortada, ejecuta `ROLLBACK;`, corrige el problema y vuelve a intentar la carga en una base limpia.
+- **Alt+X** ejecuta el script completo.
+- Para localizar una tabla, actualiza el navegador y despliega **Schemas → public → Tables**.
 
-Para abrir un archivo SQL descargado, ábrelo desde el editor y selecciona la conexión correspondiente. Para ver las tablas, actualiza el navegador y despliega **Schemas → public → Tables**.
+## SELECT y FROM
 
-Lo mínimo que debe indicarse en una instrucción SELECT es las columnas que queremos
-y su procedencia, que puede ser una o más de una mesa.
+!!! quote sintaxis "Sintaxis de una consulta básica"
 
-**<u>Sintaxis</u>**
+    <div class="syntax-table-wrap">
+    <table class="syntax-table syntax-completa">
+    <tbody>
+    <tr><td><code><span class="ddl-option">SELECT</span> <span class="ddl-field">columnas</span></code><br/><code><span class="ddl-option">FROM</span> <span class="ddl-table">tabla</span>;</code></td></tr>
+    </tbody></table>
+    </div>
 
-    SELECT <columnas>
-      FROM <clausula>
+    - `SELECT` indica las columnas o expresiones que aparecerán en el resultado.
+    - `FROM` indica la tabla de la que se obtienen las filas.
+    - El punto y coma marca el final de la sentencia. En `psql` permite indicar que la instrucción está completa.
 
-Opcionalmente la sentencia puede terminar en **punto y coma**. En **psql** es
-obligatorio acabar en punto y coma, ya que es la forma que tiene de saber que
-termina la instrucción (una instrucción puede ocupar más de una línea)
+En la lista de `SELECT`, separa los elementos con comas. Puedes indicar nombres de columnas, `*` para obtener todas las columnas o `tabla.*` para obtener todas las columnas de una tabla concreta. Si varias tablas tienen una columna con el mismo nombre, utiliza `tabla.columna` para identificarla.
 
-Y otra consideración importante es que en PostgreSQL los nombres de los objetos
-(mesas, columnas, ...) pueden constar de más de una palabra. Si el nombre sólo
-consta de una palabra se puede poner sin más problemas, pero si consta de más
-de una palabra (con espis en blanco de por medio) o tiene algún carácter especial, o
-coincide con alguna palabra reservada (por ejemplo _**año**_), tendrá que ir
-entre **comillas dobles**. Para ahorrar problemas, es una buena práctica hacer
-los nombres siempre de una palabra (si se quieren poner dos, unidas por el guión bajo).
+También puedes incluir constantes, funciones y expresiones. Los valores numéricos se escriben con punto decimal, como `0.5`, y los textos entre comillas simples, como `'Ejemplo'`.
 
-En **&lt;columnas&gt;** podremos poner (separadas por **comas**):
+Los nombres de tablas o columnas con espacios, caracteres especiales o palabras reservadas deben escribirse entre comillas dobles. La [nota sobre mayúsculas y minúsculas](1_la_consulta_select.md) explica cómo PostgreSQL interpreta estos identificadores.
 
-  * **nombres de las columnas** que queremos; si hay confusión entre nombres de campos de distintas tablas, deberemos poner **Tabla.columna**.
+## Ejemplos de consultas básicas
 
-  * `*` : indica todas las columnas.
+!!! example practica "Pruébalo: Consultar todas las columnas"
 
-  * **Tabla.*** : indica todas las columnas de la tabla.
+    Obtén todas las filas y columnas de `empresas` y después las de `moviles`.
 
-  * **Funciones** (ver apartado _Operadores y Funciones de Postgres_)
-
-  * **Constantes** : son valores que ponemos directamente. Los tipos de constantes son:
-
-    * **Numéricas** : se ponen tal cual, con punto decimal (no puede ir como decimal, porque sirve para separar las columnas)
-    * **Alfauméricas** : se ponen entre **comillas simples**
-    * Para otros tipos (como por ejemplo fecha-hora), ponemos la constante entre comillas simples, y PostgreSQL hará la conversión
-  * **Expresiones** que utilizan operadores para combinar columnas, funciones, constantes numéricas o alfanuméricas, ...
-
-En la **&lt;clausula&gt;** del **FROM** pondremos la mesa o las tablas (separadas
-por comas) de dónde vienen los datos.
-
-Así el siguiente ejemplo saca toda la información de la tabla **empresas**, es decir todas las filas y todas las columnas:
-
+    ```sql
     SELECT * FROM empresas;
 
-Mientras que la siguiente sólo saca el nombre:
+    SELECT * FROM moviles;
+    ```
 
+!!! example practica "Pruébalo: Seleccionar columnas"
+
+    Consulta el nombre de las empresas y, en otra sentencia, el modelo y el precio de los móviles.
+
+    ```sql
     SELECT nombre FROM empresas;
 
-En el siguiente ejemplo se saca el modelo de cada móvil y su precio:
-
     SELECT modelo, precio FROM moviles;
+    ```
 
-Y en éste sacamos el modelo de cada móvil, su precio y el precio con un descuento del 50% (multiplicado por 0.5):
+!!! example practica "Pruébalo: Calcular una expresión"
 
-    SELECT modelo, precio, precio * 0.5 FROM moviles;
+    Muestra el precio de cada móvil y su precio con un descuento del 50 %.
 
-Ejemplos adicionales:
+    ```sql
+    SELECT modelo, precio, precio * 0.5
+    FROM moviles;
+    ```
 
-  1) Sacar toda la información de la tabla **moviles**.
+    Para calcular un incremento del 5 %, multiplica el precio por `1.05`.
 
-    SELECT * FROM moviles;
+    ```sql
+    SELECT modelo, precio, precio * 1.05
+    FROM moviles;
+    ```
 
-  2) Sacar el modelo y el precio de todos los móviles.
+!!! example practica "Pruébalo: Utilizar una función"
 
-    SELECT modelo, precio 
-      FROM moviles;
+    `SPLIT_PART` obtiene la primera parte del modelo, separada por un espacio. Si el modelo no contiene espacios, devuelve el texto completo.
 
-  3) Sacar el modelo de los móviles, su precio, y ese precio incrementado en un 5% por impuestos.
+    ```sql
+    SELECT modelo, SPLIT_PART(modelo, ' ', 1)
+    FROM moviles;
+    ```
 
-    SELECT modelo, precio, precio * 1.05 
-      FROM moviles;
+[Practica con los ejercicios de este apartado](ejercicios_2_consulta_bsica.md).
 
-Observa cómo debemos utilizar el punto decimal y no la coma decimal, ya que la
-coma sirve para separar los campos de la consulta SQL.
-
-  4) Sacar el modelo y la primera palabra del modelo de todos los móviles. Para sacar la primera palabra utilizaremos SPLIT_PART, que también funciona si el modelo no contiene espacios.
-
-    SELECT modelo, SPLIT_PART(modelo, ' ', 1) 
-      FROM moviles;
-
-## :pencil2: Ejercicios {: .ejercicios-header}
-
-En la BD **Juegos**, conectando como usuario **alumno**:
-
-**Ex_1** Sacar toda la información de los **productos**.
-
-**Ex_2** Sacar el código, el nombre y la ciudad de todos los **vendedores**, por ese orden.
-
-**Ex_3** Sacar el código, el nombre, el precio y el precio incrementado en un 5 % de todos los **productos**.
-
-**Ex_4** Mostrar los datos de los **jugadores** en una sola columna con el formato **Juan Pérez López. Calle Mayor 10 (28001)**, concatenando nombre, dirección y código postal.
-
-Licenciado bajo la [Licencia Creative Commons Reconocimiento NoComercial
-CompartirIgual 3.0](http://creativecommons.org/licenses/by-nc-sa/3.0/)
+Licenciado bajo la [Licencia Creative Commons Reconocimiento NoComercial CompartirIgual 3.0](http://creativecommons.org/licenses/by-nc-sa/3.0/).
 

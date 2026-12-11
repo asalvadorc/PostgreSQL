@@ -2,8 +2,12 @@
 
 Por defecto, si no especificamos lo contrario, saldrán _todas_ las filas de la tabla o tablas que cumplan las condiciones. Así, por ejemplo, si de la tabla de móviles quisiéramos sacar únicamente el ID de la empresa, nos saldría por ejemplo el 1 (Apple) en tantas filas como móviles de Apple tengamos (concretamente 3 en nuestros datos iniciales).
 
-    SELECT ALL id_empresa  
+!!! example practica "Pruébalo: Ejecutar la consulta"
+
+    ```sql
+    SELECT ALL id_empresa
       FROM moviles;
+    ```
 
 Este resultado no es el más útil si queremos una lista de "Empresas que tienen móviles en el catálogo". Sería mejor si saliera el ID 1 solo una vez. Esto lo conseguiremos con el predicado **DISTINCT**.
 
@@ -13,55 +17,67 @@ diferentes de este campo. Si pedimos más de un campo, sacará los valores difer
 para el conjunto de los campos (es decir las filas diferentes, que en un campo pueden
 coincidir, pero no en el conjunto de todos los campos)
 
-**<u>Sintaxis</u>**
+!!! quote sintaxis "Sintaxis"
 
-    SELECT DISTINCT <columnas>  
-      FROM <tablas>;
+    <div class="syntax-table-wrap">
+    <table class="syntax-table syntax-completa">
+    <tbody>
+    <tr><td><code><span class="ddl-option">SELECT</span> <span class="ddl-option">DISTINCT</span> <span class="ddl-field">&lt;columnas&gt;</span></code><br/><code>  <span class="ddl-option">FROM</span> <span class="ddl-field">&lt;tablas&gt;</span>;</code></td></tr>
+    </tbody></table>
+    </div>
+
 
 Así, en el ejemplo anterior:
 
-    SELECT DISTINCT id_empresa  
+!!! example practica "Pruébalo: Ejecutar la consulta"
+
+    ```sql
+    SELECT DISTINCT id_empresa
       FROM moviles;
+    ```
 
 Existe una variante del DISTINCT que soporta PostgreSQL: poner el DISTINCT dentro de una función de agregado, como por ejemplo **COUNT**. El resultado es que contará los valores diferentes del campo.
 
 Así, por ejemplo, si queremos contar cuántas empresas diferentes tienen móviles en el catálogo, la consulta es:
 
-    SELECT COUNT(DISTINCT id_empresa)  
-      FROM moviles;
+!!! example practica "Pruébalo: Ejecutar la consulta"
 
-**<u>Ejemplos</u>**
+    ```sql
+    SELECT COUNT(DISTINCT id_empresa)
+      FROM moviles;
+    ```
+
+## Ejemplos
 
   1) Sacar las sedes (países/ciudades) donde se encuentran las empresas.
 
-    SELECT DISTINCT sede  
+!!! example practica "Pruébalo: Ejecutar la consulta"
+
+    ```sql
+    SELECT DISTINCT sede
       FROM empresas;
+    ```
 
   2) Sacar los distintos países que tienen empresas registradas.
 
-    SELECT DISTINCT id_pais  
+!!! example practica "Pruébalo: Ejecutar la consulta"
+
+    ```sql
+    SELECT DISTINCT id_pais
       FROM empresas;
+    ```
 
   3) Sacar las distintas combinaciones de país y sede de las empresas.
 
-    SELECT DISTINCT id_pais, sede  
-      FROM empresas  
+!!! example practica "Pruébalo: Ejecutar la consulta"
+
+    ```sql
+    SELECT DISTINCT id_pais, sede
+      FROM empresas
       ORDER BY 1;
+    ```
 
-
-## :pencil2: Ejercicios {: .ejercicios-header}
-
-En la BD **Juegos**, conectando como usuario **alumno**:
-
-**Ex_39** Sacar los **vendedores** que atendieron alguna compra en enero de 2024, sin repetirlos.
-
-**Ex_40** Sacar los distintos **descuentos de línea** aplicados por cada vendedor en enero de 2024.
-
-**Ex_41** Sacar los diferentes **jefes de vendedores**, evitando el valor nulo.
-
-**Ex_42** Sacar los distintos descuentos de línea aplicados a productos cuyo nombre comienza por **RZ**, mostrando `id_producto` y `descuento_linea`.
-
-**Ex_43** Contar en cuántas **ciudades** diferentes viven los jugadores.
+[Practica con los ejercicios de este apartado](ejercicios_9_el_predicat_distinct.md).
 
 Licenciado bajo la [Licencia Creative Commons Reconocimiento NoComercial
 CompartirIgual 3.0](http://creativecommons.org/licenses/by-nc-sa/3.0/)

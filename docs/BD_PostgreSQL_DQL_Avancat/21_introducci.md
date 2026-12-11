@@ -1,6 +1,6 @@
 # 1. Consultas avanzadas
 
-Después de DDL, DML y DQL básico, trabajarás con varias tablas de **Juegos**. Mantén la carga inicial: ocho tablas, doce compras y veintiocho líneas. Todos los ejemplos de este tema se ejecutan en la conexión `juegos` del servidor local.
+Después de DDL, DML y DQL básico, trabajarás con varias tablas de **Juegos**. Conserva los datos de DML y la [carga complementaria de DQL](../BD_PostgreSQL_DQL/0_introducci.md#preparar-los-datos-de-juegos-para-los-ejercicios). Los ejemplos de este tema se ejecutan en la conexión `juegos` del servidor local.
 
 Estudiaremos combinaciones internas y externas, consultas anidadas y operaciones de conjuntos. El [modelo relacional](../juegos.md) indica qué columnas debes relacionar: una PK con la FK que la referencia.
 
