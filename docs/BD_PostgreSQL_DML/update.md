@@ -1,6 +1,6 @@
 # 2.3 UPDATE
 
-En Empresa, continúa en el mismo editor SQL de los [ejemplos anteriores](delete.md). En Juegos, conserva la transacción de los ejercicios anteriores.
+En Empresa, continúa con la tabla de los [ejemplos anteriores](delete.md). En Juegos, utiliza los datos de los ejercicios anteriores.
 
 `UPDATE` cambia los valores de una o varias columnas.
 
@@ -23,37 +23,34 @@ Los corchetes indican partes opcionales. Comprueba con un `SELECT` qué filas cu
 
 !!! example practica "Pruébalo: Quitar el valor de una columna en todas las filas"
 
-    Al omitir WHERE, se quitan las fechas de todos los departamentos de práctica.
+    Al omitir `WHERE`, se quitan las fechas de apertura de todas las oficinas.
 
     ~~~sql
-    UPDATE departamentos_practica
-    SET fecha_inicio = NULL;
+    UPDATE oficinas
+    SET fecha_apertura = NULL;
     ~~~
 
 !!! example practica "Pruébalo: Modificar las filas que cumplen una condición"
 
-    Cambia el director del departamento de Soporte.
+    Aumenta un 5 % el presupuesto de la oficina Norte.
 
     ~~~sql
-    UPDATE departamentos_practica
-    SET director = 'Marta Gil'
-    WHERE nombre = 'Soporte';
+    UPDATE oficinas
+    SET presupuesto = presupuesto * 1.05
+    WHERE nombre = 'Norte';
     ~~~
 
 !!! example practica "Pruébalo: Cambiar varios campos"
 
-    Modifica el nombre y la fecha de inicio en una sola sentencia.
+    Modifica el responsable y la fecha de apertura de la oficina Central.
 
     ~~~sql
-    UPDATE departamentos_practica
-    SET nombre = 'Administración',
-        fecha_inicio = '2025-01-15'
-    WHERE nombre = 'Personal';
+    UPDATE oficinas
+    SET responsable = 'Marta Gil',
+        fecha_apertura = '2025-01-15'
+    WHERE nombre = 'Central';
     ~~~
 
-## Ejercicios de UPDATE en Juegos
-
---8<-- "exercicis_de_tot_el_tema.md:modificar"
 
 [Continúa con Transacciones](transacciones.md).
 

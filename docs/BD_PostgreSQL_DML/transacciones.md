@@ -1,6 +1,6 @@
 # 2.4 Transacciones
 
-En Juegos, continúa en la misma transacción de los [ejercicios anteriores](update.md).
+Una **transacción** agrupa una o varias operaciones sobre la base de datos en una unidad de trabajo. Al finalizar, puedes confirmar todos sus cambios o deshacerlos juntos.
 
 `BEGIN` inicia una transacción, `COMMIT` confirma los cambios y `ROLLBACK` los revierte. Ejecuta las comprobaciones en la misma conexión antes de revertir. Si una sentencia falla dentro de una transacción, ejecuta `ROLLBACK` antes de comenzar otra.
 
@@ -12,9 +12,6 @@ Para probar un error sin perder lo hecho antes, crea un punto de guardado con `S
 
 Después de volver al punto de guardado, también puedes corregir los datos e insertar una línea válida antes de terminar la transacción.
 
-## Ejercicio de transacciones en Juegos
-
---8<-- "exercicis_de_tot_el_tema.md:transacciones"
 
 [Ver todos los ejercicios juntos](exercicis_de_tot_el_tema.md).
 

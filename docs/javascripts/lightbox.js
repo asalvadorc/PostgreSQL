@@ -108,12 +108,10 @@ function initTableZoom() {
       if (!button) return;
       const wrapper = table.closest('.md-typeset__scrollwrap') ||
         table.closest('.md-typeset__table') || table.parentElement;
-      const available = wrapper.clientWidth;
+      const content = table.closest('.md-content__inner');
+      const available = Math.min(wrapper.clientWidth, content ? content.clientWidth : wrapper.clientWidth);
       const required = Math.max(table.scrollWidth, table.getBoundingClientRect().width);
-      const path = decodeURIComponent(window.location.pathname).toLowerCase();
-      const alwaysOfferZoom = /\/(exercicis|ejercicios|soluciones)[^/]*(\/|\.html|$)/.test(path);
-      button.hidden = !table.getClientRects().length || available === 0 ||
-        (!alwaysOfferZoom && required <= available + 2);
+      button.hidden = !table.getClientRects().length || available === 0 || required <= available + 2;
     });
   }
 

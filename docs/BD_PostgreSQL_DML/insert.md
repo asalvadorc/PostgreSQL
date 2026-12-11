@@ -30,11 +30,12 @@ En una tabla con una columna `SERIAL`, omite esa columna para que se genere su v
 Abre un editor SQL conectado a `empresa` y crea una tabla de práctica sin claves ajenas. La utilizaremos también en los ejemplos de `DELETE` y `UPDATE`.
 
 ```sql
-CREATE TABLE departamentos_practica (
+CREATE TABLE oficinas (
     codigo SERIAL PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL,
-    director VARCHAR(100),
-    fecha_inicio DATE
+    responsable VARCHAR(100),
+    fecha_apertura DATE,
+    presupuesto NUMERIC(10,2)
 );
 ```
 
@@ -43,17 +44,17 @@ CREATE TABLE departamentos_practica (
     Los valores se escriben en el orden de las columnas. `DEFAULT` genera el código automáticamente.
 
     ```sql
-    INSERT INTO departamentos_practica
-    VALUES (DEFAULT, 'Personal', 'Alba Ferrer', '2020-05-01');
+    INSERT INTO oficinas
+    VALUES (DEFAULT, 'Central', 'Alba Ferrer', '2020-05-01', 12000.00);
     ```
 
 !!! example practica "Pruébalo: Insertar una fila indicando las columnas"
 
-    Añade un departamento. El código se genera y la fecha de inicio omitida queda a `NULL`.
+    Añade una oficina. El código se genera y la fecha de apertura omitida queda a `NULL`.
 
     ```sql
-    INSERT INTO departamentos_practica (nombre, director)
-    VALUES ('Soporte', 'Bruno Vidal');
+    INSERT INTO oficinas (nombre, responsable, presupuesto)
+    VALUES ('Norte', 'Bruno Vidal', 8000.00);
     ```
 
 !!! example practica "Pruébalo: Insertar varias filas indicando las columnas"
@@ -61,18 +62,18 @@ CREATE TABLE departamentos_practica (
     Puedes cambiar el orden de las columnas si mantienes la correspondencia con los valores.
 
     ```sql
-    INSERT INTO departamentos_practica (director, nombre)
-    VALUES ('Clara Soler', 'Ventas'),
-           ('Diego Roca', 'Formación');
+    INSERT INTO oficinas (responsable, nombre, presupuesto)
+    VALUES ('Clara Soler', 'Sur', 9500.00),
+           ('Diego Roca', 'Este', 7000.00);
     ```
 
 !!! example practica "Pruébalo: Indicar NULL explícitamente"
 
-    Añade un departamento con la fecha de inicio desconocida. Escribe `NULL` sin comillas.
+    Añade una oficina con la fecha de apertura desconocida. Escribe `NULL` sin comillas.
 
     ```sql
-    INSERT INTO departamentos_practica (nombre, director, fecha_inicio)
-    VALUES ('Archivo', 'Elena Gil', NULL);
+    INSERT INTO oficinas (nombre, responsable, fecha_apertura, presupuesto)
+    VALUES ('Oeste', 'Elena Gil', NULL, 6500.00);
     ```
 
 ## INSERT con SELECT
@@ -92,30 +93,35 @@ CREATE TABLE departamentos_practica (
 
 !!! example practica "Pruébalo: Insertar todas las filas que devuelve SELECT"
 
-    Inserta una copia de cada departamento de práctica con un prefijo en su nombre.
+    Inserta una copia de cada oficina con un prefijo en su nombre.
 
     ```sql
-    INSERT INTO departamentos_practica (nombre, director, fecha_inicio)
-    SELECT 'Copia de ' || nombre, director, fecha_inicio
-    FROM departamentos_practica;
+    INSERT INTO oficinas (nombre, responsable, fecha_apertura, presupuesto)
+    SELECT 'Copia de ' || nombre, responsable, fecha_apertura, presupuesto
+    FROM oficinas;
     ```
 
 !!! example practica "Pruébalo: Insertar las filas seleccionadas con WHERE"
 
     ```sql
-    INSERT INTO departamentos_practica (nombre, director, fecha_inicio)
-    SELECT 'Revisión de ' || nombre, director, fecha_inicio
-    FROM departamentos_practica
-    WHERE nombre = 'Soporte';
+    INSERT INTO oficinas (nombre, responsable, fecha_apertura, presupuesto)
+    SELECT 'Revisión de ' || nombre, responsable, fecha_apertura, presupuesto
+    FROM oficinas
+    WHERE nombre = 'Norte';
     ```
 
-    Se inserta una copia del departamento de Soporte. En Juegos, la categoría debe existir antes que el producto, y la compra y sus productos deben existir antes que las líneas.
+    Se inserta una copia de la oficina Norte. En Juegos, la categoría debe existir antes que el producto, y la compra y sus productos deben existir antes que las líneas.
 
-## Ejercicios de INSERT en Juegos { #exercicis }
+!!! example practica "Pruébalo: Insertar desde otra tabla"
 
-Abre otro editor SQL conectado a **Juegos**. Empieza con las ocho tablas de DDL vacías. Consulta el [modelo relacional](../juegos.md) para localizar las claves y los campos obligatorios.
+    Inserta en `oficinas` una fila por cada proyecto registrado en la tabla `proyectos` de Empresa. El nombre de cada oficina se forma con el nombre del proyecto y su presupuesto inicial será de 5000 euros. Si `proyectos` está vacía, la consulta no insertará filas.
 
---8<-- "exercicis_de_tot_el_tema.md:insertar"
+    ```sql
+    INSERT INTO oficinas (nombre, presupuesto)
+    SELECT 'Oficina de ' || nombre, 5000.00
+    FROM proyectos;
+    ```
+
 
 [Continúa con DELETE](delete.md).
 

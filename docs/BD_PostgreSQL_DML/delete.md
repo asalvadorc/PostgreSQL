@@ -1,6 +1,6 @@
 # 2.2 DELETE
 
-En Empresa, continúa en el mismo editor SQL donde ejecutaste los [ejemplos de INSERT](insert.md). En Juegos, conserva la transacción y los datos de los ejercicios de INSERT.
+En Empresa, continúa con la tabla de los [ejemplos de INSERT](insert.md). En Juegos, utiliza los datos de los ejercicios de INSERT.
 
 `DELETE` elimina filas completas. `WHERE` determina qué filas se borran. Al omitirlo, la tabla queda vacía y su estructura se conserva.
 
@@ -20,30 +20,29 @@ Los corchetes indican partes opcionales. Utiliza primero un `SELECT` con el mism
 
 ## Ejemplos de DELETE
 
-!!! example practica "Pruébalo: Borrar todas las filas"
-
-    Comprueba el borrado dentro de una transacción y recupera las filas con ROLLBACK.
-
-    ~~~sql
-    BEGIN;
-    DELETE FROM departamentos_practica;
-    ROLLBACK;
-    ~~~
-
 !!! example practica "Pruébalo: Borrar las filas que cumplen una condición"
 
     Elimina las copias creadas en el ejemplo anterior.
 
     ~~~sql
-    DELETE FROM departamentos_practica
+    DELETE FROM oficinas
     WHERE nombre LIKE 'Copia de %';
     ~~~
 
-En Juegos, al eliminar una compra se eliminan sus líneas por `ON DELETE CASCADE`. En cambio, la FK de una línea hacia su producto tiene `NO ACTION`. PostgreSQL rechaza el borrado de un producto que siga referenciado.
+!!! example practica "Pruébalo: Borrar todas las filas"
 
-## Ejercicios de DELETE en Juegos
+    Al omitir `WHERE`, se eliminan todas las filas de la tabla de práctica.
 
---8<-- "exercicis_de_tot_el_tema.md:eliminar"
+    ~~~sql
+    DELETE FROM oficinas;
+    ~~~
+
+    Para continuar con los ejemplos de `UPDATE`, vuelve a ejecutar los ejemplos de inserción de oficinas.
+
+!!! note "ON DELETE CASCADE"
+
+    Si una clave ajena se ha definido con `ON DELETE CASCADE`, al borrar una fila referenciada PostgreSQL elimina también las filas que dependen de ella.
+
 
 [Continúa con UPDATE](update.md).
 

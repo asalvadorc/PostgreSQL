@@ -18,7 +18,7 @@ def on_config(config):
                     {"2.3 UPDATE": "BD_PostgreSQL_DML/update.md"},
                     {"📝 Ejercicios 8..11": "BD_PostgreSQL_DML/ejercicios_update.md"},
                     {"2.4 Transacciones": "BD_PostgreSQL_DML/transacciones.md"},
-                    {"📝 Ejercicio 12": "BD_PostgreSQL_DML/ejercicios_transacciones.md"},
+                    {"📝 Ejercicios 12..14": "BD_PostgreSQL_DML/ejercicios_transacciones.md"},
                 ]},
                 {"Ejercicios de todo el tema": "BD_PostgreSQL_DML/exercicis_de_tot_el_tema.md"},
             ]

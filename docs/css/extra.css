@@ -1568,3 +1568,12 @@ body.table-zoom-open { overflow: hidden; }
     .md-typeset .ddl-summary th,
     .md-typeset .ddl-summary td { padding: 0.35rem; }
 }
+
+/* Claves SERIAL generadas en los ejercicios de inserción. */
+.md-typeset .serial-tables table th:first-child,
+.md-typeset .serial-tables table td:first-child {
+    background-color: var(--serial-column-bg, #e8eefb);
+}
+[data-md-color-scheme="slate"] .md-typeset .serial-tables {
+    --serial-column-bg: #343e5c;
+}
