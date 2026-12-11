@@ -185,16 +185,16 @@ Cambia a cero los valores nulos de `descuento_linea`. Comprueba cuántas filas c
 
 ### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 12</span></span> {#ejercicio-12}
 
-Ejecuta `BEGIN;` y después `SAVEPOINT antes_de_la_compra;`. Inserta una compra para **Alex Torres** atendida por **Mateo Vidal**, una línea con un producto existente y otra con un código de producto que hayas comprobado que no existe. Tras el error, ejecuta `ROLLBACK TO SAVEPOINT antes_de_la_compra;`. Comprueba que la compra nueva y su primera línea han desaparecido y que sigue existiendo la compra del ejercicio 4.
-
-Al terminar, ejecuta `ROLLBACK;` para cerrar la transacción. Los datos de los ejercicios anteriores permanecen en Juegos.
+Inicia una transacción e inserta la categoría **Juegos educativos**. Confirma la operación con `COMMIT;` y comprueba en DBeaver que la categoría se conserva después de terminar la transacción.
 
 ### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 13</span></span> {#ejercicio-13}
 
-Inicia una transacción e inserta la categoría **Juegos educativos**. Confirma la operación con `COMMIT;` y comprueba en DBeaver que la categoría se conserva después de terminar la transacción.
+Inicia otra transacción y cambia a 0 el precio del producto **Visor VR**. Comprueba el cambio en DBeaver desde la misma conexión. Ejecuta `ROLLBACK;`, refresca los datos y comprueba que recupera su precio anterior.
 
 ### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 14</span></span> {#ejercicio-14}
 
-Inicia otra transacción y cambia a 0 el precio del producto **Visor VR**. Comprueba el cambio en DBeaver desde la misma conexión. Ejecuta `ROLLBACK;`, refresca los datos y comprueba que recupera su precio anterior.
+Ejecuta `BEGIN;` y después `SAVEPOINT antes_de_la_compra;`. Inserta una compra para **Alex Torres** atendida por **Mateo Vidal**, una línea con un producto existente y otra con un código de producto que hayas comprobado que no existe. Tras el error, ejecuta `ROLLBACK TO SAVEPOINT antes_de_la_compra;`. Comprueba que la compra nueva y su primera línea han desaparecido y que sigue existiendo la compra del ejercicio 4.
+
+Al terminar, ejecuta `ROLLBACK;` para cerrar la transacción. Los datos de los ejercicios anteriores permanecen en Juegos.
 
 <!-- --8<-- [end:transacciones] -->
