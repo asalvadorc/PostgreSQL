@@ -1266,15 +1266,20 @@ html {
 
 /* Vista completa de la tabla sin cortar columnas. */
 .table-zoom-button {
-    display: inline-block;
-    margin: 0.5rem 0;
-    padding: 0.45rem 0.7rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    margin: 0.25rem 0;
+    padding: 0;
     border: 1px solid var(--md-primary-fg-color);
     border-radius: 6px;
     color: var(--md-primary-fg-color);
     background: var(--md-default-bg-color);
     cursor: zoom-in;
     font: inherit;
+    font-size: 1.1rem;
 }
 body.table-zoom-open { overflow: hidden; }
 .table-zoom-overlay {
@@ -1437,6 +1442,16 @@ body.table-zoom-open { overflow: hidden; }
     white-space: pre;
     overflow-wrap: normal;
     word-break: normal;
+}
+.md-typeset .sintaxis .syntax-restricciones {
+    min-width: 0;
+}
+.md-typeset .sintaxis .syntax-restricciones td {
+    padding: 0.6em 0.5em;
+}
+.md-typeset .sintaxis .syntax-restricciones td:first-child code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 /* Comentarios de los ejemplos: tono diferenciado y cursiva. */
 .md-typeset .highlight .c,

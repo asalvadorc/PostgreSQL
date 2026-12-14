@@ -33,7 +33,7 @@
 
     Elige una alternativa del grupo correspondiente para cada sentencia. Los nombres de columnas y restricciones deben corresponder a los de la tabla.
 
-Antes de añadir una restricción, los datos existentes deben cumplirla. Para cambiar la definición de un `CHECK` o una clave ajena, se elimina la restricción y se crea de nuevo.
+Antes de añadir una restricción, los datos existentes deben cumplirla. Para cambiar la definición de un `CHECK` o una clave ajena, se elimina la restricción y se crea de nuevo. Consulta [La restricción CHECK](check.md) para revisar las condiciones que admite.
 
 !!! example practica "Pruébalo: Modificar una tabla"
 

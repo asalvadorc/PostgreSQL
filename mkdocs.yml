@@ -97,7 +97,9 @@ nav:
           - Tipos de datos: BD_PostgreSQL_DDL/tipos_datos.md
           - CREATE TABLE: BD_PostgreSQL_DDL/tablas.md
           - 📝 Ejercicios 1..2: BD_PostgreSQL_DDL/ejercicios_create_table.md
-          - Restricciones: BD_PostgreSQL_DDL/restricciones.md
+          - Restricciones:
+              - Tipos y declaración: BD_PostgreSQL_DDL/restricciones.md
+              - La restricción CHECK: BD_PostgreSQL_DDL/check.md
           - 📝 Ejercicios 3..8: BD_PostgreSQL_DDL/ejercicios_restricciones.md
           - DROP TABLE: BD_PostgreSQL_DDL/drop_table.md
           - ALTER TABLE: BD_PostgreSQL_DDL/alter_table.md
@@ -111,7 +113,6 @@ nav:
       # - Seguridad y control de acceso:
       #     - Usuarios y privilegios: BD_PostgreSQL_DDL/3_usuarios_roles_privilegios.md
       - 5. Ejercicios de todo el tema: BD_PostgreSQL_DDL/enunciados_ejercicios.md
-      - Anexo de expresiones regulares y patrones: anexo_patrones.md
   - DML - Manipulación de Datos:
        - 1. Introducción: BD_PostgreSQL_DML/1_introducci.md
        - 2. Consultas de actualización (DML):

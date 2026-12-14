@@ -31,7 +31,7 @@ En la BD **Juegos**, conectando como usuario **alumno**:
 
 !!! ejercicio "Juegos"
 
-    Mostrar los **productos** con `stock` informado y `stock_minimo` nulo.
+    Mostrar los **productos** con `stock` no nulo y `stock_minimo` nulo.
 
 ### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 12</span></span> {#ejercicio-12}
 

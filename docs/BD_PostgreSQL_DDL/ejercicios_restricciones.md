@@ -4,6 +4,8 @@
 
 Continúa sobre la misma base de datos y conserva las tablas de los ejercicios 1 y 2. Añade las sentencias a `juegos.sql`. No es necesario volver a crear `categorias` ni `productos`.
 
+Consulta [La restricción CHECK](check.md) para revisar cómo se escriben las condiciones de validación.
+
 ## <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 3: Crear provincias</span></span> {#ejercicio-3-crear-provincias}
 
 !!! ejercicio "Juegos"

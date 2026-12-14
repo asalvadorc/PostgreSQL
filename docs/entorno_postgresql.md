@@ -8,7 +8,7 @@ Utilizaremos **Docker Compose** para configurar y poner en marcha el servidor. M
 
 
 
-- En Windows y macOS, instala [Docker Desktop](https://docs.docker.com/desktop/) y ábrelo. En Windows utiliza el motor de contenedores Linux y completa la configuración de WSL 2 que solicita el instalador.
+- En Windows y macOS, instala [Docker Desktop](https://docs.docker.com/desktop/) y ábrelo. En Windows utiliza el motor de contenedores Linux y completa la configuración de WSL 2 que solicita el instalador. Consulta el [Subsistema de Windows para Linux de Microsoft](https://learn.microsoft.com/es-es/windows/wsl/about).
 - En Ubuntu, si Docker ya está instalado en el aula, no lo reinstales. En un equipo personal sigue la [instalación oficial de Docker Engine](https://docs.docker.com/engine/install/ubuntu/), que incluye `docker-compose-plugin`.
 
 

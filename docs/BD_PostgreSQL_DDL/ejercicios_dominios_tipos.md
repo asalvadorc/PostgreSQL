@@ -4,7 +4,7 @@
 
 Realiza estos ejercicios de ampliación después de estudiar CREATE TABLE, restricciones, dominios y tipos enumerados. Realiza los **ejercicios 14–20** en **Juegos** con tablas auxiliares.
 
-Consulta el [anexo de expresiones regulares y patrones](../anexo_patrones.md) para escribir los `CHECK` que validan formatos de texto.
+Consulta [La restricción CHECK](check.md), incluido su apartado de patrones y expresiones regulares, para escribir las condiciones de validación.
 
 ## <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 14: Combinar dominio, tipo y restricciones</span></span> {#ejercicio-14-combinar-dominio-tipo-y-restricciones}
 
@@ -207,7 +207,7 @@ Guarda las sentencias de los ejercicios **14–20** en `juegos.sql` y conserva l
 
     3. **Crea el tipo compuesto `tipo_datos_categoria`** con los tres campos indicados. Después crea `categorias_demo` con `id_categoria SERIAL PRIMARY KEY` y una columna `datos` de ese tipo compuesto.
 
-    4. **Define las validaciones en la tabla**, mediante `CHECK` sobre los componentes de `datos`: la descripción debe estar informada y tener al menos 3 caracteres; si el estado es `Promocion`, debe tener al menos 10. Asigna un nombre a la restricción de promoción. No declares restricciones dentro de `CREATE TYPE`.
+    4. **Define las validaciones en la tabla**, mediante `CHECK` sobre los componentes de `datos`: la descripción debe tener un valor y contener al menos 3 caracteres; si el estado es `Promocion`, debe tener al menos 10. Asigna un nombre a la restricción de promoción. No declares restricciones dentro de `CREATE TYPE`.
 
     5. 🦫 **DBeaver — Añade una categoría válida desde la pestaña Datos** y prueba por separado un código incorrecto, un estado inexistente, una descripción de dos caracteres, una descripción nula y una categoría en promoción con una descripción de menos de diez caracteres.
 

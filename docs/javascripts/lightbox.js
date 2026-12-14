@@ -106,11 +106,18 @@ function initTableZoom() {
     document.querySelectorAll('.md-content table').forEach(function (table) {
       const button = tableButtons.get(table);
       if (!button) return;
-      const wrapper = table.closest('.md-typeset__scrollwrap') ||
-        table.closest('.md-typeset__table') || table.parentElement;
-      const content = table.closest('.md-content__inner');
-      const available = Math.min(wrapper.clientWidth, content ? content.clientWidth : wrapper.clientWidth);
       const required = Math.max(table.scrollWidth, table.getBoundingClientRect().width);
+      let available = document.documentElement.clientWidth;
+      let ancestor = table.parentElement;
+
+      while (ancestor && ancestor !== document.body) {
+        const overflow = window.getComputedStyle(ancestor).overflowX;
+        if (overflow !== 'visible' && ancestor.clientWidth > 0) {
+          available = Math.min(available, ancestor.clientWidth);
+        }
+        ancestor = ancestor.parentElement;
+      }
+
       button.hidden = !table.getClientRects().length || available === 0 || required <= available + 2;
     });
   }
@@ -133,7 +140,9 @@ function initTableZoom() {
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'table-zoom-button';
-        button.textContent = '⛶ Ver tabla completa';
+        button.textContent = '⛶';
+        button.setAttribute('aria-label', 'Ver tabla completa');
+        button.title = 'Ver tabla completa';
         button.hidden = true;
         wrapper.before(button);
         tableTargets.set(button, table);

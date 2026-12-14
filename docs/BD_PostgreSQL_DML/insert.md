@@ -18,7 +18,7 @@
     </div>
 
     - Cada grupo de valores entre paréntesis corresponde a una fila.
-    - Si omites la lista de columnas, los valores se asignan según el orden de la tabla. Si la escribes, puedes elegir el orden y las columnas que quieres informar. Una columna omitida toma su valor por defecto o queda a `NULL` si lo admite.
+    - Si omites la lista de columnas, los valores se asignan según el orden de la tabla. Si la escribes, puedes elegir el orden y las columnas en las que quieres introducir valores. Una columna omitida toma su valor por defecto o queda a `NULL` si lo admite.
     - `DEFAULT` solicita el valor por defecto. `NULL` representa un valor ausente y se escribe sin comillas.
 
 Los corchetes indican partes opcionales.

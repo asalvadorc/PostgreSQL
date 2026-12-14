@@ -17,7 +17,7 @@ La construiremos por etapas:
 
 1. **CREATE TABLE:** crearemos `departamentos` y `empleados` sin restricciones, para centrarnos en las columnas y los tipos de datos.
 2. **Restricciones de columna:** recrearemos esas dos tablas, todavía vacías, con sus claves y reglas de validación; añadiremos `proyectos`, relacionado con departamentos.
-3. **Restricciones de varias columnas:** crearemos `familiares` y `trabaja`, para practicar claves compuestas y la relación N:M entre empleados y proyectos.
+3. **Restricciones de tabla:** crearemos `familiares` y `trabaja`, para practicar claves compuestas y la relación N:M entre empleados y proyectos.
 4. **ALTER TABLE:** completaremos los datos del empleado, la relación con su supervisor y la dirección de cada departamento.
 5. **DROP TABLE:** practicaremos con una tabla auxiliar que podremos borrar sin perder las tablas de Empresa.
 

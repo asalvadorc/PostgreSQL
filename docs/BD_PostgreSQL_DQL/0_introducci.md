@@ -85,7 +85,7 @@ Cada empresa tendrá un código, un nombre, una sede y el país al que pertenece
 
 La combinación de `NOT NULL` y `REFERENCES` exige que toda empresa pertenezca a un país existente. Representa la **participación total de empresas** que aparece con doble línea en el modelo E/R. Varias empresas pueden compartir el mismo país: la relación es **1:N**.
 
-`sede` no lleva `NOT NULL`, por lo que podrá quedar sin informar.
+`sede` no lleva `NOT NULL`, por lo que podrá quedar sin introducir.
 
 ## Crear la tabla moviles
 

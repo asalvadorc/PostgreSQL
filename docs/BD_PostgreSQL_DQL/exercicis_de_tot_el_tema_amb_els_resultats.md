@@ -255,7 +255,7 @@ Mostrar los **jugadores** que no tienen introducida la **dirección**.
 
 ## Ejercicio 11
 
-Mostrar los **productos** con `stock` informado y `stock_minimo` nulo.
+Mostrar los **productos** con `stock` no nulo y `stock_minimo` nulo.
 
 ??? success "Consulta y resultado"
 

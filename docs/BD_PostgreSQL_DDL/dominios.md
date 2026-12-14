@@ -39,9 +39,9 @@ Un dominio reutiliza un tipo de dato y sus restricciones en distintas columnas. 
     - <code><span class="ddl-option">CASCADE</span></code>: elimina también objetos dependientes.
 
 
-En los CHECK de un dominio, `VALUE` representa el valor que se está validando. Los cambios deben ser compatibles con los datos de las columnas que ya lo utilizan.
+En los CHECK de un dominio, `VALUE` representa el valor que se está validando. Los cambios deben ser compatibles con los datos de las columnas que ya lo utilizan. Consulta [La restricción CHECK](check.md) para revisar su sintaxis y sus condiciones.
 
-Para validar formatos de texto con `VALUE`, consulta el [anexo de expresiones regulares y patrones](../anexo_patrones.md).
+Para validar formatos de texto con `VALUE`, consulta el [apartado de patrones y expresiones regulares](check.md#patrones-y-expresiones-regulares).
 
 !!! example practica "Pruébalo: Probar un dominio"
 

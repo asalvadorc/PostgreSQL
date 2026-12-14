@@ -23,8 +23,6 @@ Primero crearemos **`empresa` y su conexión**, como ejemplo guiado. Después cr
 
 Vamos a crear una base de datos llamada **`empresa` para los ejemplos guiados de los apuntes**. En ella construiremos progresivamente las tablas y relaciones de la BD Empresa, que ya vimos en el **modelo relacional**, a medida que expliquemos las sentencias de DDL. Después la utilizaremos también para otros ejemplos. Crearemos además una conexión en DBeaver para trabajar directamente con ella.
 
-**Empresa** se utiliza para los ejemplos guiados; **Juegos**, para los ejercicios; y **Moviles**, para las consultas de DQL. Los objetos auxiliares de demostración se eliminarán al terminar cada ejemplo; conservaremos las tablas de Empresa.
-
 La imagen muestra cómo quedará el entorno al crear `empresa`: estará junto a `postgres` en el mismo servidor PostgreSQL, dentro del contenedor que ya tenemos en marcha.
 
 ![Cliente DBeaver conectado al servidor PostgreSQL en Docker con las bases de datos postgres y empresa](../cliente-servidor-postgresql-docker-empresa.png)

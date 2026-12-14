@@ -2,6 +2,8 @@
 
 Aquí tienes reunidos los ejercicios de DDL, en el mismo orden y con la misma numeración que en los apartados del tema. No es una práctica adicional: son los mismos ejercicios.
 
+Consulta [La restricción CHECK](check.md) para revisar las condiciones de validación utilizadas en los ejercicios.
+
 Realiza los ejercicios **0–20 en `juegos`**. Los ejercicios 14–20 utilizan tablas auxiliares que puedes eliminar al terminar. Conserva las tablas de Juegos para la carga de datos de DML.
 
 
@@ -553,7 +555,7 @@ Realiza los ejercicios **0–20 en `juegos`**. Los ejercicios 14–20 utilizan t
 
     3. **Crea el tipo compuesto `tipo_datos_categoria`** con los tres campos indicados. Después crea `categorias_demo` con `id_categoria SERIAL PRIMARY KEY` y una columna `datos` de ese tipo compuesto.
 
-    4. **Define las validaciones en la tabla**, mediante `CHECK` sobre los componentes de `datos`: la descripción debe estar informada y tener al menos 3 caracteres; si el estado es `Promocion`, debe tener al menos 10. Asigna un nombre a la restricción de promoción. No declares restricciones dentro de `CREATE TYPE`.
+    4. **Define las validaciones en la tabla**, mediante `CHECK` sobre los componentes de `datos`: la descripción debe tener un valor y contener al menos 3 caracteres; si el estado es `Promocion`, debe tener al menos 10. Asigna un nombre a la restricción de promoción. No declares restricciones dentro de `CREATE TYPE`.
 
     5. 🦫 **DBeaver — Añade una categoría válida desde la pestaña Datos** y prueba por separado un código incorrecto, un estado inexistente, una descripción de dos caracteres, una descripción nula y una categoría en promoción con una descripción de menos de diez caracteres.
 
