@@ -115,7 +115,7 @@ nav:
       - 5. Ejercicios de todo el tema: BD_PostgreSQL_DDL/enunciados_ejercicios.md
   - DML - Manipulación de Datos:
        - 1. Introducción: BD_PostgreSQL_DML/1_introducci.md
-       - 2. Consultas de actualización (DML):
+       - 2. Sentencias de actualización (DML):
            - 2.1 INSERT: BD_PostgreSQL_DML/insert.md
            - 📝 Ejercicios 0..5: BD_PostgreSQL_DML/ejercicios_insert.md
            - 2.2 DELETE: BD_PostgreSQL_DML/delete.md
