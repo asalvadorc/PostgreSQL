@@ -93,7 +93,7 @@ nav:
           - Bases de Datos: BD_PostgreSQL_DDL/crear_bases_datos.md
           - 📝 Ejercicios 0: BD_PostgreSQL_DDL/ejercicios_bases_datos.md
           - Esquemas: BD_PostgreSQL_DDL/esquemas.md
-      - 3. Gestión de tablas:
+      - 3. Sentencias de creación:
           - Tipos de datos: BD_PostgreSQL_DDL/tipos_datos.md
           - CREATE TABLE: BD_PostgreSQL_DDL/tablas.md
           - 📝 Ejercicios 1..2: BD_PostgreSQL_DDL/ejercicios_create_table.md

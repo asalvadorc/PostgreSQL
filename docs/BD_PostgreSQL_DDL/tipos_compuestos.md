@@ -66,7 +66,7 @@ Vamos a definir un tipo para direcciones y utilizarlo en una **tabla auxiliar**.
 
     1. Abre `contactos_demo` y selecciona la pestaña **Datos**.
     2. Añade una fila nueva y deja `codigo` sin rellenar para que se genere automáticamente.
-    3. Escribe `Ana` en `nombre` y completa `direccion` con los valores `Calle Mayor`, `12`, `Valencia` y `46001`, respetando el orden de los campos del tipo. Si el editor muestra el valor compuesto como texto, utiliza `("Calle Mayor",12,Valencia,46001)`.
+    3. Escribe `Ana` en `nombre` y completa `direccion` con los valores `Calle Mayor`, `12`, `Valencia` y `46001`, respetando el orden de los campos del tipo. Si el editor muestra el valor compuesto como texto, utiliza `(Calle Mayor,12,Valencia,46001)`.
     4. Guarda los cambios del editor de datos.
 
     🦫 Comprueba en la pestaña **Datos** que la fila guardada contiene estos valores en los campos de la dirección:
@@ -78,6 +78,44 @@ Vamos a definir un tipo para direcciones y utilizarlo en una **tabla auxiliar**.
 
 
 
+
+## Acceso a los campos de un tipo compuesto
+
+Para acceder a un campo de una columna de tipo compuesto se escribe el nombre de la columna entre paréntesis, seguido de un punto y del nombre del campo:
+
+```sql
+(columna_compuesta).campo
+```
+
+Por ejemplo, `(direccion).ciudad` hace referencia al campo `ciudad` de la columna `direccion`. Los paréntesis permiten a PostgreSQL identificar `direccion` como una columna de tipo compuesto.
+
+Estos campos pueden utilizarse en las condiciones de una restricción `CHECK`. Recuerda que un `CHECK` acepta una condición cuyo resultado es `NULL`; si un campo debe ser obligatorio, hay que comprobarlo expresamente con `IS NOT NULL`.
+
+!!! example practica "Pruébalo: Validar campos de una dirección"
+
+    Añade estas restricciones a la tabla `contactos_demo`:
+
+    ```sql
+    ALTER TABLE contactos_demo
+        ADD CONSTRAINT ck_contactos_ciudad_obligatoria
+            CHECK ((direccion).ciudad IS NOT NULL),
+        ADD CONSTRAINT ck_contactos_numero
+            CHECK ((direccion).numero > 0);
+    ```
+
+    La primera exige que la ciudad tenga un valor; la segunda comprueba que el número, si se introduce, sea mayor que cero. Ambas condiciones acceden a campos de la misma columna compuesta.
+
+    También se pueden combinar condiciones sobre distintos campos. Por ejemplo, la siguiente restricción exige que la calle tenga al menos cinco caracteres cuando la ciudad sea Valencia:
+
+    ```sql
+    ALTER TABLE contactos_demo
+        ADD CONSTRAINT ck_contactos_calle_valencia
+            CHECK ((direccion).ciudad <> 'Valencia'
+                OR ((direccion).calle IS NOT NULL
+                    AND char_length((direccion).calle) >= 5));
+    ```
+
+    Comprueba en DBeaver que se aceptan los valores válidos y se rechazan los que incumplen estas restricciones.
 
 `ALTER TYPE` modifica el tipo y, por tanto, la estructura de las columnas que lo utilizan. No añade una columna independiente a `contactos_demo`.
 

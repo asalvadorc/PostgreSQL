@@ -29,7 +29,7 @@ Los recuadros **Pruébalo** contienen las sentencias concretas que sí debes eje
 - [Crear bases de datos](crear_bases_datos.md)
 - [Esquemas](esquemas.md)
 
-## 3. Gestión de tablas
+## 3. Sentencias de creación
 
 - [Tipos de datos](tipos_datos.md)
 - [CREATE TABLE](tablas.md)
