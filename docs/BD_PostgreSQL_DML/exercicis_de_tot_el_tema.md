@@ -8,132 +8,213 @@ Trabaja en **Juegos** con las ocho tablas de DDL vacías. Consulta el [modelo re
 
 <!-- --8<-- [start:insertar] -->
 
-!!! tip "Comprueba los resultados en DBeaver"
+!!! note "Cómo averiguar el identificador de una fila"
 
-    Después de cada ejercicio, abre la pestaña **Datos** de las tablas afectadas y refresca su contenido para comprobar los cambios.
+    En los siguientes ejercicios necesitarás el identificador de una fila de otra tabla para completar una **clave ajena (🔑 FK)**. Por ejemplo, para insertar Alcalá de Henares en `ciudades`, necesitarás el código de la provincia de Madrid. Una vez insertadas las provincias, puedes averiguarlo de dos formas.
 
-!!! note "Campos SERIAL"
+    1. **Desde DBeaver**. Abre la tabla `provincias`, selecciona la pestaña **Datos** y busca Madrid. Copia el valor de `id_provincia` y escríbelo a mano en el `INSERT` de la ciudad.
 
-    Las columnas sombreadas representan claves primarias `SERIAL`. Sus casillas están vacías porque PostgreSQL genera los valores automáticamente. Omite esas columnas al escribir cada `INSERT` y consulta después los códigos generados en la pestaña **Datos** de DBeaver.
+        Por ejemplo, si el código de Madrid es `7`, la sentencia queda así.
 
-Consulta los códigos generados en la pestaña **Datos** de DBeaver antes de utilizarlos en otras tablas.
+        ```sql
+        INSERT INTO ciudades (nombre, id_provincia)
+        VALUES ('Alcalá de Henares', 7);
+        ```
 
-### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 0</span></span> {#ejercicio-0}
+        Sustituye `7` por el código que aparezca en tu base de datos.
 
-!!! ejercicio "Juegos"
+    2. **Con un `SELECT` dentro del `INSERT`**. Escribe la consulta entre paréntesis en el lugar que corresponde a `id_provincia`.
 
-    Inserta primero las provincias, después las ciudades y, por último, los vendedores que necesitarás en las compras.
+        ```sql
+        INSERT INTO ciudades (nombre, id_provincia)
+        VALUES (
+            'Alcalá de Henares',
+            (SELECT id_provincia FROM provincias WHERE nombre = 'Madrid')
+        );
+        ```
 
-    <div class="serial-tables" markdown="1">
+        Si el `SELECT` devuelve `7`, PostgreSQL guarda ese número en `id_provincia` sin que tengas que escribirlo a mano.
 
-    | id_provincia | Provincia |
-    | --- | --- |
-    | | Madrid |
-    | | Barcelona |
-    | | Castellón |
+    Recuerda que PostgreSQL genera automáticamente los identificadores `SERIAL`. Omite esas columnas al insertar una fila nueva.
 
-    | id_ciudad | Ciudad | Provincia |
-    | --- | --- | --- |
-    | | Madrid | Madrid |
-    | | Barcelona | Barcelona |
-    | | Castellón de la Plana | Castellón |
-
-    | id_vendedor | Vendedor | Ciudad | Jefe |
-    | --- | --- | --- | --- |
-    | | Alicia Serra | Madrid | `NULL` |
-    | | Mateo Vidal | Barcelona | Alicia Serra |
-    | | Nora Soler | Castellón de la Plana | Alicia Serra |
-
-    </div>
-
-### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 1</span></span> {#ejercicio-1}
+### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 0: Insertar datos en tablas relacionadas</span></span> {#ejercicio-0}
 
 !!! ejercicio "Juegos"
 
-    Inserta en `categorias` cuatro filas en una sola sentencia. Utiliza las descripciones **Realidad virtual**, **Streaming**, **Periféricos** y **Merchandising**.
+    **Modelo relacional**
 
-    <div class="serial-tables" markdown="1">
+    - **PROVINCIAS** (<u>id_provincia</u>, nombre)
+    - **CIUDADES** (<u>id_ciudad</u>, nombre, <mark>id_provincia</mark>)
+    - **VENDEDORES** (<u>id_vendedor</u>, nombre, direccion, codigo_postal, <mark>id_ciudad</mark>, <mark>id_jefe</mark>)
 
-    | id_categoria | descripcion |
-    | --- | --- |
-    | | Realidad virtual |
-    | | Streaming |
-    | | Periféricos |
-    | | Merchandising |
+    **Realiza estos pasos**
 
-    </div>
+    1. **Provincias**. Inserta en `provincias` una fila por cada `nombre`.
 
-### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 2</span></span> {#ejercicio-2}
+        - Madrid
+        - Barcelona
+        - Castellón
 
-!!! ejercicio "Juegos"
+    2. **Ciudades**. Inserta en `ciudades` los siguientes nombres.
 
-    Inserta estos productos en `productos`. Utiliza los identificadores de las categorías del ejercicio 1.
+        🔑 Para `id_provincia`, busca el código en `provincias` según la referencia de cada línea.
 
-    <div class="serial-tables" markdown="1">
+        - **Alcalá de Henares** → código de la provincia de Madrid.
+        - **Terrassa** → código de la provincia de Barcelona.
+        - **Vila-real** → código de la provincia de Castellón.
 
-    | id_producto | nombre | precio | stock | stock_minimo | Categoría |
-    | --- | --- | ---: | ---: | ---: | --- |
-    | | Visor VR | 249.90 | 5 | 1 | Realidad virtual |
-    | | Mando VR | 39.90 | 8 | `NULL` | Realidad virtual |
-    | | Micrófono Stream USB | 79.90 | 8 | 2 | Streaming |
-    | | Luz para streaming | 24.90 | 12 | 3 | Streaming |
-    | | Alfombrilla XL | 12.90 | 10 | `NULL` | Periféricos |
-    | | Figura pixelada | 18.50 | 6 | 2 | Merchandising |
+    3. **Vendedores**. Inserta primero a Paula Serra en `vendedores` y consulta su identificador antes de insertar a los demás.
 
-    </div>
+        🔑 Para `id_ciudad`, busca el código en `ciudades`. Para `id_jefe`, busca el `id_vendedor` de la persona que supervisa al vendedor.
 
-### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 3</span></span> {#ejercicio-3}
+        - **Paula Serra** → `id_ciudad` de Alcalá de Henares · `id_jefe` = `NULL`.
+        - **Mateo Vidal** → `id_ciudad` de Terrassa · `id_jefe` = código de Paula Serra.
+        - **Nora Soler** → `id_ciudad` de Vila-real · `id_jefe` = código de Paula Serra.
 
-!!! ejercicio "Juegos"
+    🦫 **Comprueba los resultados en DBeaver**. Actualiza **Datos** en `provincias`, `ciudades` y `vendedores`. Revisa los códigos de provincia, ciudad y jefe.
 
-    Inserta estos jugadores. Busca primero el identificador de cada ciudad en `ciudades`. Guarda los códigos de los jugadores para las compras.
-
-    <div class="serial-tables" markdown="1">
-
-    | id_jugador | nombre | direccion | codigo_postal | Ciudad |
-    | --- | --- | --- | --- | --- |
-    | | Alex Torres | Calle Sol 10 | `28001` | Madrid |
-    | | Berta Gil | `NULL` | `08001` | Barcelona |
-    | | Clara Roca | Calle Mayor 7 | `NULL` | Castellón de la Plana |
-
-    </div>
-
-### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 4</span></span> {#ejercicio-4}
+### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 1: Insertar varias filas en una sentencia</span></span> {#ejercicio-1}
 
 !!! ejercicio "Juegos"
 
-    Inserta esta compra y su línea. Utiliza el código que genere la compra.
+    **Modelo relacional**
 
-    <div class="serial-tables" markdown="1">
+    - **CATEGORIAS** (<u>id_categoria</u>, descripcion)
 
-    | id_compra | Fecha | Jugador | Vendedor | IVA (%) | Descuento (%) |
-    | --- | --- | --- | --- | ---: | ---: |
-    | | Fecha actual | Alex Torres | Mateo Vidal | 21 | 10 |
+    **Enunciado**
 
-    </div>
+    Inserta cuatro filas en `categorias` con una sola sentencia. Introduce en `descripcion` estos textos.
 
-    | num_linea | Producto | cantidad | precio_unitario | descuento_linea |
-    | ---: | --- | ---: | ---: | --- |
-    | 1 | Mando VR | 2 | 39.90 | `NULL` |
+    - Realidad virtual
+    - Streaming
+    - Periféricos
+    - Merchandising
 
-### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 5</span></span> {#ejercicio-5}
+    🦫 **Comprueba los resultados en DBeaver**. Actualiza **Datos** en `categorias` y consulta los cuatro identificadores generados para el ejercicio siguiente.
+
+### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 2: Insertar filas con una clave ajena</span></span> {#ejercicio-2}
 
 !!! ejercicio "Juegos"
 
-    Inserta una segunda compra, esta vez con dos líneas. Utiliza el nuevo código en ambas líneas.
+    **Modelo relacional**
 
-    <div class="serial-tables" markdown="1">
+    - **CATEGORIAS** (<u>id_categoria</u>, descripcion)
+    - **PRODUCTOS** (<u>id_producto</u>, nombre, precio, stock, stock_minimo, <mark>id_categoria</mark>)
 
-    | id_compra | Fecha | Jugador | Vendedor | IVA (%) | Descuento (%) |
-    | --- | --- | --- | --- | ---: | ---: |
-    | | Fecha actual | Clara Roca | Nora Soler | 21 | 0 |
+    **Enunciado**
 
-    </div>
+    Inserta seis filas en `productos`. El texto en negrita es el `nombre` del producto.
 
-    | num_linea | Producto | cantidad | precio_unitario | descuento_linea |
-    | ---: | --- | ---: | ---: | --- |
-    | 1 | Micrófono Stream USB | 1 | 79.90 | `NULL` |
-    | 2 | Luz para streaming | 2 | 24.90 | 20 |
+    🔑 Busca cada categoría en `categorias` por su descripción. Utiliza su **código** en `id_categoria` para todos los productos del grupo.
+
+    - **🔑 `id_categoria` de Realidad virtual**
+
+        - **Visor VR** · `precio` = 249.90 · `stock` = 5 · `stock_minimo` = 1
+        - **Mando VR** · `precio` = 39.90 · `stock` = 8 · `stock_minimo` = `NULL`
+
+    - **🔑 `id_categoria` de Streaming**
+
+        - **Micrófono Stream USB** · `precio` = 79.90 · `stock` = 8 · `stock_minimo` = 2
+        - **Luz para streaming** · `precio` = 24.90 · `stock` = 12 · `stock_minimo` = 3
+
+    - **🔑 `id_categoria` de Periféricos**
+
+        - **Alfombrilla XL** · `precio` = 12.90 · `stock` = 10 · `stock_minimo` = `NULL`
+
+    - **🔑 `id_categoria` de Merchandising**
+
+        - **Figura pixelada** · `precio` = 18.50 · `stock` = 6 · `stock_minimo` = 2
+
+    🦫 **Comprueba los resultados en DBeaver**. Actualiza **Datos** en `productos` y comprueba que cada uno de los seis productos tiene el código de su categoría.
+
+### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 3: Insertar filas con valores nulos</span></span> {#ejercicio-3}
+
+!!! ejercicio "Juegos"
+
+    **Modelo relacional**
+
+    - **CIUDADES** (<u>id_ciudad</u>, nombre, <mark>id_provincia</mark>)
+    - **JUGADORES** (<u>id_jugador</u>, nombre, direccion, codigo_postal, <mark>id_ciudad</mark>)
+
+    **Enunciado**
+
+    Inserta estas tres filas en `jugadores`. Conserva los códigos postales como texto para mantener los ceros iniciales.
+
+    - **Alex Torres** · `direccion` = Calle Sol 10 · `codigo_postal` = `28801`
+
+        🔑 `id_ciudad` → código de Alcalá de Henares en `ciudades`.
+
+    - **Berta Gil** · `direccion` = `NULL` · `codigo_postal` = `08221`
+
+        🔑 `id_ciudad` → código de Terrassa en `ciudades`.
+
+    - **Clara Roca** · `direccion` = Calle Mayor 7 · `codigo_postal` = `NULL`
+
+        🔑 `id_ciudad` → código de Vila-real en `ciudades`.
+
+    🦫 **Comprueba los resultados en DBeaver**. Actualiza **Datos** en `jugadores` y consulta los identificadores que necesitarás en las compras.
+
+### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 4: Insertar una fila y otra relacionada</span></span> {#ejercicio-4}
+
+!!! ejercicio "Juegos"
+
+    **Modelo relacional**
+
+    - **COMPRAS** (<u>id_compra</u>, fecha, <mark>id_jugador</mark>, <mark>id_vendedor</mark>, iva, descuento)
+    - **LINEAS_COMPRA** (<u><mark>id_compra</mark>, num_linea</u>, <mark>id_producto</mark>, cantidad, precio_unitario, descuento_linea)
+
+    **Realiza estos pasos**
+
+    1. **Inserta la primera compra** en `compras`.
+
+        - `fecha` = fecha actual · `iva` = 21 · `descuento` = 10
+        - 🔑 `id_jugador` → código de Alex Torres en `jugadores`.
+        - 🔑 `id_vendedor` → código de Mateo Vidal en `vendedores`.
+
+    2. **Consulta el `id_compra`** que acaba de generar PostgreSQL.
+
+    3. **Inserta una línea** en `lineas_compra`.
+
+        🔑 Utiliza el `id_compra` del paso anterior en esta línea. Busca el `id_producto` en `productos`.
+
+        - **`num_linea` = 1** · `cantidad` = 2 · `precio_unitario` = 39.90 · `descuento_linea` = `NULL`
+
+            🔑 `id_producto` → código de Mando VR.
+
+    🦫 **Comprueba los resultados en DBeaver**. Actualiza **Datos** en `compras` y `lineas_compra`. Comprueba que la línea del Mando VR tiene el código de la compra de Alex Torres.
+
+### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 5: Insertar varias filas con la misma clave ajena</span></span> {#ejercicio-5}
+
+!!! ejercicio "Juegos"
+
+    **Modelo relacional**
+
+    - **COMPRAS** (<u>id_compra</u>, fecha, <mark>id_jugador</mark>, <mark>id_vendedor</mark>, iva, descuento)
+    - **LINEAS_COMPRA** (<u><mark>id_compra</mark>, num_linea</u>, <mark>id_producto</mark>, cantidad, precio_unitario, descuento_linea)
+
+    **Realiza estos pasos**
+
+    1. **Inserta la segunda compra** en `compras`.
+
+        - `fecha` = fecha actual · `iva` = 21 · `descuento` = 0
+        - 🔑 `id_jugador` → código de Clara Roca en `jugadores`.
+        - 🔑 `id_vendedor` → código de Nora Soler en `vendedores`.
+
+    2. **Consulta el `id_compra`** que acaba de generar PostgreSQL.
+
+    3. **Inserta dos líneas** en `lineas_compra`.
+
+        🔑 Utiliza el `id_compra` del paso anterior en ambas líneas. Busca el `id_producto` en `productos`.
+
+        - **`num_linea` = 1** · `cantidad` = 1 · `precio_unitario` = 79.90 · `descuento_linea` = `NULL`
+
+            🔑 `id_producto` → código de Micrófono Stream USB.
+
+        - **`num_linea` = 2** · `cantidad` = 2 · `precio_unitario` = 24.90 · `descuento_linea` = 20
+
+            🔑 `id_producto` → código de Luz para streaming.
+
+    🦫 **Comprueba los resultados en DBeaver**. Actualiza **Datos** en `compras` y `lineas_compra`. Comprueba que las dos líneas tienen el código de la compra de Clara Roca.
 
 <!-- --8<-- [end:insertar] -->
 
@@ -141,25 +222,55 @@ Consulta los códigos generados en la pestaña **Datos** de DBeaver antes de uti
 
 <!-- --8<-- [start:eliminar] -->
 
-!!! tip "Comprueba los resultados en DBeaver"
-
-    Después de cada ejercicio, abre la pestaña **Datos** de las tablas afectadas y refresca su contenido para comprobar los cambios.
-
-!!! note "Relaciones de Juegos"
-
-    La clave ajena de las líneas hacia compras utiliza `ON DELETE CASCADE`: al borrar una compra se eliminan sus líneas. La relación de las líneas hacia productos utiliza `NO ACTION`, por lo que PostgreSQL rechaza el borrado de un producto que siga referenciado.
-
-### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 6</span></span> {#ejercicio-6}
+### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 6: Eliminar filas en cascada</span></span> {#ejercicio-6}
 
 !!! ejercicio "Juegos"
 
-    Borra la compra del ejercicio 5. Comprueba que sus dos líneas se han eliminado en cascada, que la compra del ejercicio 4 conserva su línea y que siguen existiendo la jugadora y los productos.
+    **Modelo relacional**
 
-### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 7</span></span> {#ejercicio-7}
+    - **COMPRAS** (<u>id_compra</u>, fecha, <mark>id_jugador</mark>, <mark>id_vendedor</mark>, iva, descuento)
+    - **LINEAS_COMPRA** (<u><mark>id_compra</mark>, num_linea</u>, <mark>id_producto</mark>, cantidad, precio_unitario, descuento_linea)
+
+    **Enunciado**
+
+    Borra la compra del ejercicio 5.
+
+    🦫 **Comprueba los resultados en DBeaver**. Actualiza la pestaña **Datos** de `compras` y `lineas_compra`. Revisa qué ha ocurrido con las líneas de las compras de los ejercicios 4 y 5. Comprueba también si se conservan la jugadora y los productos.
+
+    **Reflexiona**. ¿Por qué han desaparecido las dos líneas de la compra del ejercicio 5 si solo has ejecutado un `DELETE` sobre `compras`?
+
+    ??? success "Ver solución"
+
+        La clave ajena `id_compra` de `lineas_compra` se definió con `ON DELETE CASCADE`. Al borrar una compra, PostgreSQL elimina automáticamente las líneas que apuntan a ella. La línea del ejercicio 4 se conserva porque pertenece a otra compra. El borrado tampoco afecta a la jugadora ni a los productos.
+
+### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 7: Eliminar filas con referencias en otras tablas</span></span> {#ejercicio-7}
 
 !!! ejercicio "Juegos"
 
-    Localiza los productos con `stock_minimo IS NULL` y comprueba si alguna línea de compra los referencia. Intenta borrarlos con ese mismo filtro y explica el resultado. Después borra únicamente el producto sin stock mínimo que nunca se ha vendido y comprueba que el otro sigue en la tabla.
+    **Modelo relacional**
+
+    - **PRODUCTOS** (<u>id_producto</u>, nombre, precio, stock, stock_minimo, <mark>id_categoria</mark>)
+    - **LINEAS_COMPRA** (<u><mark>id_compra</mark>, num_linea</u>, <mark>id_producto</mark>, cantidad, precio_unitario, descuento_linea)
+
+    **Realiza estos pasos**
+
+    1. Intenta eliminar con **una sola sentencia** `DELETE` todos los productos cuyo `stock_minimo` sea `NULL`. Utiliza la condición `stock_minimo IS NULL`.
+
+    2. Lee el mensaje de error de PostgreSQL. Actualiza la pestaña **Datos** de `productos` en DBeaver y comprueba si se ha eliminado alguno de los dos productos.
+
+    3. En DBeaver, busca los identificadores de ambos productos en la pestaña **Datos** de `lineas_compra`. ¿Cuál aparece en la compra del ejercicio 4?
+
+    4. **Reflexiona**. ¿Por qué falla el borrado? ¿Por qué se conservan los dos productos si solo uno aparece en una línea de compra?
+
+        ??? success "Ver solución"
+
+            **Mando VR** y **Alfombrilla XL** tienen el stock mínimo a `NULL`. La línea de la compra del ejercicio 4 sigue haciendo referencia a **Mando VR** mediante `id_producto`. La clave ajena utiliza `NO ACTION`, por lo que PostgreSQL impide borrar ese producto mientras exista la referencia.
+
+            El `DELETE` se ejecuta como una sola operación. Si falla al eliminar uno de los productos, se anula la sentencia completa. Por eso también se conserva **Alfombrilla XL**.
+
+    5. Elimina únicamente el producto sin stock mínimo que nunca se ha vendido.
+
+    🦫 **Comprueba los resultados en DBeaver**. Actualiza **Datos** en `productos` y comprueba que el otro producto con stock mínimo nulo sigue en la tabla.
 
 <!-- --8<-- [end:eliminar] -->
 
@@ -167,64 +278,69 @@ Consulta los códigos generados en la pestaña **Datos** de DBeaver antes de uti
 
 <!-- --8<-- [start:modificar] -->
 
-!!! tip "Comprueba los resultados en DBeaver"
-
-    Después de cada ejercicio, abre la pestaña **Datos** de las tablas afectadas y refresca su contenido para comprobar los cambios.
-
 Utiliza los datos que has introducido y comprueba el resultado de cada modificación antes de continuar.
 
-### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 8</span></span> {#ejercicio-8}
+### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 8: Asignar NULL a una columna en todas las filas</span></span> {#ejercicio-8}
 
 !!! ejercicio "Juegos"
 
-    Quita los códigos postales de todos los jugadores. Comprueba que se conservan las filas y que `codigo_postal` queda a `NULL`.
+    **Modelo relacional**
 
-### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 9</span></span> {#ejercicio-9}
+    - **JUGADORES** (<u>id_jugador</u>, nombre, direccion, codigo_postal, <mark>id_ciudad</mark>)
 
-!!! ejercicio "Juegos"
+    **Enunciado**
 
-    Sube un 5 % los precios de los productos de **Streaming** y redondea a dos decimales. Obtén el código de la categoría, comprueba con un `SELECT` qué productos cambiarán y muestra los valores antes y después.
+    Quita los códigos postales de todos los jugadores.
 
-### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 10</span></span> {#ejercicio-10}
+    🦫 **Comprueba los resultados en DBeaver**. Actualiza **Datos** en `jugadores` y comprueba que se conservan todas las filas con `codigo_postal` a `NULL`.
 
-!!! ejercicio "Juegos"
-
-    Cambia la jefatura de **Nora Soler** para que dependa de **Mateo Vidal**. Comprueba la jerarquía. Explica si una FK reflexiva por sí sola puede impedir ciclos.
-
-### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 11</span></span> {#ejercicio-11}
+### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 9: Actualizar valores mediante un cálculo</span></span> {#ejercicio-9}
 
 !!! ejercicio "Juegos"
 
-    Cambia a cero los valores nulos de `descuento_linea`. Comprueba cuántas filas cambian.
+    **Modelo relacional**
+
+    - **CATEGORIAS** (<u>id_categoria</u>, descripcion)
+    - **PRODUCTOS** (<u>id_producto</u>, nombre, precio, stock, stock_minimo, <mark>id_categoria</mark>)
+
+    **Realiza estos pasos**
+
+    1. En DBeaver, abre **Datos** en `categorias` y busca el `id_categoria` de **Streaming**.
+
+    2. Abre **Datos** en `productos`. Localiza las filas con ese código y anota sus precios actuales.
+
+    3. Sube un 5 % los precios de los productos de la categoría **Streaming** y redondea los nuevos precios a dos decimales.
+
+    💡 **Pista**. La función `ROUND(valor, decimales)` redondea un número a la cantidad de decimales indicada. Por ejemplo, `ROUND(12.347, 2)` devuelve `12.35`.
+
+    🦫 **Comprueba los resultados en DBeaver**. Actualiza **Datos** en `productos` y compara los precios de los productos de la categoría **Streaming** con los valores anteriores.
+
+### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 10: Modificar una clave ajena reflexiva</span></span> {#ejercicio-10}
+
+!!! ejercicio "Juegos"
+
+    **Modelo relacional**
+
+    - **VENDEDORES** (<u>id_vendedor</u>, nombre, direccion, codigo_postal, <mark>id_ciudad</mark>, <mark>id_jefe</mark>)
+
+    **Enunciado**
+
+    Cambia la jefatura de **Nora Soler** para que dependa de **Mateo Vidal**.
+
+    🦫 **Comprueba los resultados en DBeaver**. Actualiza **Datos** en `vendedores` y comprueba que el `id_jefe` de Nora coincide con el `id_vendedor` de Mateo.
+
+### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 11: Sustituir valores nulos por cero</span></span> {#ejercicio-11}
+
+!!! ejercicio "Juegos"
+
+    **Modelo relacional**
+
+    - **LINEAS_COMPRA** (<u><mark>id_compra</mark>, num_linea</u>, <mark>id_producto</mark>, cantidad, precio_unitario, descuento_linea)
+
+    **Enunciado**
+
+    Cambia a cero los valores nulos de `descuento_linea`.
+
+    🦫 **Comprueba los resultados en DBeaver**. Comprueba cuántas filas se han modificado y actualiza **Datos** en `lineas_compra` para revisar los descuentos.
 
 <!-- --8<-- [end:modificar] -->
-
-## Transacciones { #transacciones }
-
-<!-- --8<-- [start:transacciones] -->
-
-!!! tip "Comprueba los resultados en DBeaver"
-
-    Después de cada ejercicio, abre la pestaña **Datos** de las tablas afectadas y refresca su contenido para comprobar los cambios.
-
-### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 12</span></span> {#ejercicio-12}
-
-!!! ejercicio "Juegos"
-
-    Inicia una transacción e inserta la categoría **Juegos educativos**. Confirma la operación con `COMMIT;` y comprueba en DBeaver que la categoría se conserva después de terminar la transacción.
-
-### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 13</span></span> {#ejercicio-13}
-
-!!! ejercicio "Juegos"
-
-    Inicia otra transacción y cambia a 0 el precio del producto **Visor VR**. Comprueba el cambio en DBeaver desde la misma conexión. Ejecuta `ROLLBACK;`, refresca los datos y comprueba que recupera su precio anterior.
-
-### <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 14</span></span> {#ejercicio-14}
-
-!!! ejercicio "Juegos"
-
-    Ejecuta `BEGIN;` y después `SAVEPOINT antes_de_la_compra;`. Inserta una compra para **Alex Torres** atendida por **Mateo Vidal**, una línea con un producto existente y otra con un código de producto que hayas comprobado que no existe. Tras el error, ejecuta `ROLLBACK TO SAVEPOINT antes_de_la_compra;`. Comprueba que la compra nueva y su primera línea han desaparecido y que sigue existiendo la compra del ejercicio 4.
-
-    Al terminar, ejecuta `ROLLBACK;` para cerrar la transacción. Los datos de los ejercicios anteriores permanecen en Juegos.
-
-<!-- --8<-- [end:transacciones] -->

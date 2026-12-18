@@ -93,7 +93,7 @@ nav:
           - Bases de Datos: BD_PostgreSQL_DDL/crear_bases_datos.md
           - 📝 Ejercicios 0: BD_PostgreSQL_DDL/ejercicios_bases_datos.md
           - Esquemas: BD_PostgreSQL_DDL/esquemas.md
-      - 3. Sentencias de creación:
+      - 3. Sentencias de creación (DDL):
           - Tipos de datos: BD_PostgreSQL_DDL/tipos_datos.md
           - CREATE TABLE: BD_PostgreSQL_DDL/tablas.md
           - 📝 Ejercicios 1..2: BD_PostgreSQL_DDL/ejercicios_create_table.md
@@ -122,8 +122,9 @@ nav:
            - 📝 Ejercicios 6..7: BD_PostgreSQL_DML/ejercicios_delete.md
            - 2.3 UPDATE: BD_PostgreSQL_DML/update.md
            - 📝 Ejercicios 8..11: BD_PostgreSQL_DML/ejercicios_update.md
-           - 2.4 Transacciones: BD_PostgreSQL_DML/transacciones.md
-           - 📝 Ejercicios 12..14: BD_PostgreSQL_DML/ejercicios_transacciones.md
+       # - 3. Transacciones:
+       #     - Control de transacciones: BD_PostgreSQL_DML/transacciones.md
+       #     - 📝 Ejercicios 12..14: BD_PostgreSQL_DML/ejercicios_transacciones.md
        - 3. Ejercicios de todo el tema: BD_PostgreSQL_DML/exercicis_de_tot_el_tema.md
 
   # - DQL - Consultas (parte I):

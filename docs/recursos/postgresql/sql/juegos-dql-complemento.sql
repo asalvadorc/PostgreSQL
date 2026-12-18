@@ -3,9 +3,9 @@ BEGIN;
 
 DO $$ BEGIN IF (SELECT count(*) FROM jugadores WHERE nombre IN ('Alex Torres','Berta Gil','Clara Roca')) <> 3 OR (SELECT count(*) FROM productos WHERE nombre IN ('Visor VR','Mando VR','Micrófono Stream USB','Luz para streaming','Figura pixelada')) <> 5 THEN RAISE EXCEPTION 'Completa primero los ejercicios de DML en Juegos'; END IF; IF EXISTS (SELECT 1 FROM jugadores WHERE nombre = 'Juan Pérez López') THEN RAISE EXCEPTION 'Los datos complementarios ya están cargados o existe un conflicto'; END IF; END $$;
 
-INSERT INTO ciudades (nombre,id_provincia) VALUES ('Alcalá de Henares', (SELECT id_provincia FROM provincias WHERE nombre = 'Madrid'));
-INSERT INTO ciudades (nombre,id_provincia) VALUES ('Terrassa', (SELECT id_provincia FROM provincias WHERE nombre = 'Barcelona'));
-INSERT INTO ciudades (nombre,id_provincia) VALUES ('Vila-real', (SELECT id_provincia FROM provincias WHERE nombre = 'Castellón'));
+INSERT INTO ciudades (nombre,id_provincia) VALUES ('Madrid', (SELECT id_provincia FROM provincias WHERE nombre = 'Madrid'));
+INSERT INTO ciudades (nombre,id_provincia) VALUES ('Barcelona', (SELECT id_provincia FROM provincias WHERE nombre = 'Barcelona'));
+INSERT INTO ciudades (nombre,id_provincia) VALUES ('Castellón de la Plana', (SELECT id_provincia FROM provincias WHERE nombre = 'Castellón'));
 INSERT INTO categorias (descripcion) VALUES ('Videojuegos');
 INSERT INTO categorias (descripcion) VALUES ('Consolas');
 INSERT INTO productos (nombre,precio,stock,stock_minimo,id_categoria) VALUES ('Elden Ring', 59.99, 20, 5, (SELECT id_categoria FROM categorias WHERE descripcion = 'Videojuegos'));

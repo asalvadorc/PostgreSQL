@@ -52,5 +52,5 @@ Los corchetes indican partes opcionales. Comprueba con un `SELECT` qué filas cu
     ~~~
 
 
-[Continúa con Transacciones](transacciones.md).
+[Continúa con los ejercicios de UPDATE](ejercicios_update.md).
 

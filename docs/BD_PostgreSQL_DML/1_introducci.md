@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 # 1. DML: cargar y modificar los datos
 
 **Sentencias DML**

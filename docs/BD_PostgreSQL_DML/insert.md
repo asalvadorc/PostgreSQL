@@ -27,19 +27,19 @@ En una tabla con una columna `SERIAL`, omite esa columna para que se genere su v
 
 ## Ejemplos de INSERT con VALUES
 
-Abre un editor SQL conectado a `empresa` y crea una tabla de práctica sin claves ajenas. La utilizaremos también en los ejemplos de `DELETE` y `UPDATE`.
-
-```sql
-CREATE TABLE oficinas (
-    codigo SERIAL PRIMARY KEY,
-    nombre VARCHAR(100) NOT NULL,
-    responsable VARCHAR(100),
-    fecha_apertura DATE,
-    presupuesto NUMERIC(10,2)
-);
-```
-
 !!! example practica "Pruébalo: Insertar una fila sin indicar las columnas"
+
+    Abre un editor SQL conectado a `empresa` y crea una tabla de práctica sin claves ajenas. La utilizaremos también en los ejemplos de `DELETE` y `UPDATE`.
+
+    ```sql
+    CREATE TABLE oficinas (
+        codigo SERIAL PRIMARY KEY,
+        nombre VARCHAR(100) NOT NULL,
+        responsable VARCHAR(100),
+        fecha_apertura DATE,
+        presupuesto NUMERIC(10,2)
+    );
+    ```
 
     Los valores se escriben en el orden de las columnas. `DEFAULT` genera el código automáticamente.
 
