@@ -75,6 +75,17 @@ markdown_extensions:
   - toc:
       toc_depth: 3
 
+exclude_docs: |
+  BD_PostgreSQL_DQL_Avancat/resultados.md
+  BD_PostgreSQL_DQL/resultados.md
+  BD_PostgreSQL_DQL/indices.md
+  BD_PostgreSQL_DQL/vistas.md
+  BD_PostgreSQL_DQL/secuencias.md
+  BD_PostgreSQL_DQL/ejercicios_indices.md
+  BD_PostgreSQL_DQL/ejercicios_vistas.md
+  BD_PostgreSQL_DQL/ejercicios_secuencias.md
+  BD_PostgreSQL_DQL/resultados_objetos.md
+
 nav:
   - 🏠 Inicio:
     - index.md
@@ -161,13 +172,13 @@ nav:
   #         - Secuencias: BD_PostgreSQL_DQL/secuencias.md
   #         - 📝 Ejercicios 26..27: BD_PostgreSQL_DQL/ejercicios_secuencias.md
   #     #- Ejemplos de BDs: BD_PostgreSQL_DQL/ejemplos_bd.md
-  #     - 14. Ejercicios de todo el tema: BD_PostgreSQL_DQL/ejercicios_todo_el_tema.md
+  #     - Enunciado y soluciones de todos los ejercicios: BD_PostgreSQL_DQL/ejercicios_todo_el_tema.md
   # - DQL - Consultas avanzadas (parte II):
   #     - 1. Introducción: BD_PostgreSQL_DQL_Avancat/21_introducci.md
   #     - 2. Combinaciones de tablas: BD_PostgreSQL_DQL_Avancat/22_combinacions_de_taules.md
   #     - 3. Subconsultas: BD_PostgreSQL_DQL_Avancat/23_subconsultes.md
   #     - 4. Consultas de operaciones de conjuntos: BD_PostgreSQL_DQL_Avancat/24_consultes_doperacions_de_conjunts.md
-  #     - 5. Ejercicios de todo el tema: BD_PostgreSQL_DQL_Avancat/ejercicios_todo_el_tema.md
+  #     - Enunciado y soluciones de todos los ejercicios: BD_PostgreSQL_DQL_Avancat/ejercicios_todo_el_tema.md
 
 #  - Soluciones:
     #  - DQL básico: BD_PostgreSQL_DQL/exercicis_de_tot_el_tema_amb_els_resultats.md

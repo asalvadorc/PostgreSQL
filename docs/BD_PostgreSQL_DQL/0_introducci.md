@@ -2,8 +2,6 @@
 
 En **DQL** aprenderemos a consultar datos mediante `SELECT`. Utilizaremos **Moviles** en los ejemplos y **Juegos** en los ejercicios. Antes de comenzar, vamos a preparar Moviles: crearemos su base de datos, sus tablas y cargaremos los datos que vamos a consultar.
 
-Después de estudiar las consultas, encontrarás el bloque **Vistas, índices y secuencias**, con los [índices](indices.md), las [vistas](vistas.md) y las [secuencias](secuencias.md), junto con sus ejercicios.
-
 Sigue esta preparación paso a paso utilizando las sentencias DDL que ya conoces. Si ya tienes Moviles creada y con datos, comprueba su estructura y contenido antes de continuar; no repitas las creaciones ni la carga.
 
 Necesitas el [servidor PostgreSQL con Docker](../entorno_postgresql.md) en marcha y la conexión inicial a `postgres` en DBeaver. Ten a mano el [modelo E/R y relacional de Moviles](../moviles.md).
@@ -159,7 +157,7 @@ No vuelvas a ejecutar el archivo de datos si ya lo has cargado. A partir de ahor
 
 ## Preparar los datos de Juegos para los ejercicios
 
-Los ejercicios de DQL utilizan los datos que has creado en DML y un conjunto complementario de jugadores, productos, vendedores y compras. Al terminar el ejercicio 14 de DML, conecta con **Juegos** y ejecuta una sola vez [juegos-dql-complemento.sql](../recursos/postgresql/sql/juegos-dql-complemento.sql) con **Alt+X**.
+Los ejercicios de DQL utilizan los datos que has creado en DML y un conjunto complementario de jugadores, productos, vendedores y compras. Al terminar el ejercicio 11 de DML, conecta con **Juegos** y ejecuta una sola vez [juegos-dql-complemento.sql](../recursos/postgresql/sql/juegos-dql-complemento.sql) con **Alt+X**.
 
 El archivo conserva los datos de DML y busca las claves por sus nombres, por lo que los códigos generados por `SERIAL` pueden variar. Añade 8 jugadores, 12 productos, 3 vendedores, 12 compras y 28 líneas, además de las ciudades y categorías necesarias. Si muestra un error, ejecuta `ROLLBACK;` en la misma conexión. Después revisa los datos de DML y corrige el problema antes de volver a ejecutar el archivo.
 
