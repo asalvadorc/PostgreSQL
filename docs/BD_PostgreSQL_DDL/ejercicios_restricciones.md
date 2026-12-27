@@ -150,6 +150,11 @@ Consulta [La restricción CHECK](check.md) para revisar cómo se escriben las co
     | `precio_unitario` | `DECIMAL(10,2)` |
     | `descuento_linea` | `DECIMAL(5,2)` |
 
+    **Resultado esperado en DBeaver al finalizar el ejercicio 8**
+
+    ![Diagrama de Juegos con las ocho tablas y las cinco relaciones definidas hasta el ejercicio 8](juegos-diagrama-ejercicio-8.png)
+
+
 **Antes de continuar:** Debes tener ocho tablas, seis PK y cinco FK. Las PK de `categorias` y `productos`, la FK de `productos`, la relación reflexiva y las dos FK de `lineas_compra` siguen pendientes. Las completarás con ALTER TABLE.
 
 Actualiza la conexión **Juegos** y despliega **Bases de datos → juegos → Esquemas → public → Tablas**. Después del ejercicio 8 deben aparecer las ocho tablas, como en esta imagen orientativa. Todas están desplegadas para comprobar sus columnas y tipos de datos:

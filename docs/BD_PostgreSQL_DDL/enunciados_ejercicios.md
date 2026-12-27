@@ -266,6 +266,11 @@ Realiza los ejercicios **0–20 en `juegos`**. Los ejercicios 14–20 utilizan t
     | `precio_unitario` | `DECIMAL(10,2)` |
     | `descuento_linea` | `DECIMAL(5,2)` |
 
+    **Resultado esperado en DBeaver al finalizar el ejercicio 8**
+
+    ![Diagrama de Juegos con las ocho tablas y las cinco relaciones definidas hasta el ejercicio 8](juegos-diagrama-ejercicio-8.png)
+
+
 [Ver en el tema](ejercicios_restricciones.md#ejercicio-8-crear-lineas_compra)
 
 
@@ -341,6 +346,10 @@ Realiza los ejercicios **0–20 en `juegos`**. Los ejercicios 14–20 utilizan t
     - FK: id_producto → PRODUCTOS(id_producto) <span class="tag-no-nulo">[no nulo]</span>
 
     Define la FK hacia `compras` con **ON DELETE CASCADE**, para que al borrar una compra se borren sus líneas. La FK hacia `productos` debe usar **ON DELETE NO ACTION**. Al terminar, comprueba que Juegos tiene ocho PK y nueve FK.
+
+    **Resultado esperado en DBeaver al finalizar el ejercicio 13**
+
+    ![Diagrama de Juegos con las ocho tablas y las nueve claves ajenas](juegos-diagrama-ejercicio-13.png)
 
 [Ver en el tema](ejercicios_alter_table.md#ejercicio-13-anadir-las-fk-de-lineas_compra)
 

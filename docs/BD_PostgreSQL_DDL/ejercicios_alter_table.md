@@ -65,6 +65,10 @@ Continúa con las ocho tablas ya creadas. Ahora modificarás su estructura con `
 
     Define la FK hacia `compras` con **ON DELETE CASCADE**, para que al borrar una compra se borren sus líneas. La FK hacia `productos` debe usar **ON DELETE NO ACTION**. Al terminar, comprueba que Juegos tiene ocho PK y nueve FK.
 
+    **Resultado esperado en DBeaver al finalizar el ejercicio 13**
+
+    ![Diagrama de Juegos con las ocho tablas y las nueve claves ajenas](juegos-diagrama-ejercicio-13.png)
+
 **Antes de continuar:** Comprueba que hay ocho PK y nueve FK. La columna temporal `alias` debe haber desaparecido. Conserva todas las tablas vacías para la carga de DML. Los ejercicios de índices y vistas se realizarán después, en DQL.
 
 Al finalizar el ejercicio 13, actualiza la conexión **Juegos** y despliega las tablas y sus columnas. Esta imagen orientativa muestra la estructura completa, con las claves primarias y ajenas ya incorporadas. La PK de `lineas_compra` está formada por `id_compra` y `num_linea`:
