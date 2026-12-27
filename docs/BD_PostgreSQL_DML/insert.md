@@ -122,6 +122,11 @@ En una tabla con una columna `SERIAL`, omite esa columna para que se genere su v
     FROM proyectos;
     ```
 
+**Resultado en DBeaver**
+
+Si la tabla `proyectos` estaba vacía, al terminar las pruebas verás estas 11 filas en la pestaña **Datos** de `oficinas`.
+
+![Las 11 filas de oficinas en Empresa tras ejecutar los ejemplos de INSERT](oficinas-insert.png)
 
 [Continúa con DELETE](delete.md).
 
