@@ -57,11 +57,11 @@ Realiza los ejercicios **0–20 en `juegos`**. Los ejercicios 14–20 utilizan t
 
     Desde la conexión **Juegos**, escribe y ejecuta una sentencia `CREATE TABLE` para crear `categorias`, donde se guardarán las categorías que clasifican los productos de la tienda.
 
-    **Modelo relacional**
+    !!! modelo "Modelo relacional"
 
-    **CATEGORIAS** (<u>id_categoria</u>, descripcion)
+        **CATEGORIAS** (<u>id_categoria</u>, descripcion)
 
-    - PK: (id_categoria)
+        - PK: (id_categoria)
 
     Define las columnas con los tipos indicados en la tabla siguiente. `SERIAL` generará automáticamente los códigos de `id_categoria`.
 
@@ -84,12 +84,12 @@ Realiza los ejercicios **0–20 en `juegos`**. Los ejercicios 14–20 utilizan t
 
     Desde la conexión **Juegos**, crea `productos` para guardar los artículos que vende la tienda. Utiliza los campos y tipos de la tabla siguiente.
 
-    **Modelo relacional**
+    !!! modelo "Modelo relacional"
 
-    **PRODUCTOS** (<u>id_producto</u>, nombre, precio, stock, stock_minimo, <mark>id_categoria</mark>)
+        **PRODUCTOS** (<u>id_producto</u>, nombre, precio, stock, stock_minimo, <mark>id_categoria</mark>)
 
-    - PK: (id_producto)
-    - FK: id_categoria → CATEGORIAS(id_categoria)
+        - PK: (id_producto)
+        - FK: id_categoria → CATEGORIAS(id_categoria)
 
     El modelo muestra las claves que tendrá la tabla al completar los ejercicios. **Por ahora no declares la PK ni la FK, ni añadas otras restricciones de validación**. `SERIAL` generará los códigos de `id_producto`; las claves se añadirán en el ejercicio 12.
 
@@ -113,11 +113,11 @@ Realiza los ejercicios **0–20 en `juegos`**. Los ejercicios 14–20 utilizan t
 
     Desde la conexión **Juegos**, crea `provincias` para registrar las provincias de las ciudades. Utiliza los campos y tipos de la tabla siguiente y define `id_provincia` como clave primaria.
 
-    **Modelo relacional**
+    !!! modelo "Modelo relacional"
 
-    **PROVINCIAS** (<u>id_provincia</u>, nombre)
+        **PROVINCIAS** (<u>id_provincia</u>, nombre)
 
-    - PK: (id_provincia)
+        - PK: (id_provincia)
 
     **Campos de `provincias`**
 
@@ -135,12 +135,12 @@ Realiza los ejercicios **0–20 en `juegos`**. Los ejercicios 14–20 utilizan t
 
     Desde la conexión **Juegos**, crea `ciudades` para registrar las ciudades y la provincia a la que pertenece cada una. Define su clave primaria y la clave ajena hacia `provincias`, que ya debe existir.
 
-    **Modelo relacional**
+    !!! modelo "Modelo relacional"
 
-    **CIUDADES** (<u>id_ciudad</u>, nombre, <mark>id_provincia</mark>)
+        **CIUDADES** (<u>id_ciudad</u>, nombre, <mark>id_provincia</mark>)
 
-    - PK: (id_ciudad)
-    - FK: id_provincia → PROVINCIAS(id_provincia)
+        - PK: (id_ciudad)
+        - FK: id_provincia → PROVINCIAS(id_provincia)
 
     **Campos de `ciudades`**
 
@@ -159,13 +159,13 @@ Realiza los ejercicios **0–20 en `juegos`**. Los ejercicios 14–20 utilizan t
 
     Desde la conexión **Juegos**, crea `vendedores` para guardar los datos de los vendedores y la ciudad a la que están asociados. Define la clave primaria y la clave ajena hacia `ciudades`.
 
-    **Modelo relacional**
+    !!! modelo "Modelo relacional"
 
-    **VENDEDORES** (<u>id_vendedor</u>, nombre, direccion, codigo_postal, <mark>id_ciudad</mark>, <mark>id_jefe</mark>)
+        **VENDEDORES** (<u>id_vendedor</u>, nombre, direccion, codigo_postal, <mark>id_ciudad</mark>, <mark>id_jefe</mark>)
 
-    - PK: (id_vendedor)
-    - FK: id_ciudad → CIUDADES(id_ciudad)
-    - FK: id_jefe → VENDEDORES(id_vendedor)
+        - PK: (id_vendedor)
+        - FK: id_ciudad → CIUDADES(id_ciudad)
+        - FK: id_jefe → VENDEDORES(id_vendedor)
 
     El modelo incluye la relación reflexiva con el jefe. Añade la columna `id_jefe`, pero **deja pendiente su FK hasta el ejercicio 12**. Por ahora solo debes crear la FK de `id_ciudad`.
 
@@ -189,12 +189,12 @@ Realiza los ejercicios **0–20 en `juegos`**. Los ejercicios 14–20 utilizan t
 
     Desde la conexión **Juegos**, crea `jugadores` para guardar los datos de los clientes de la tienda. Define la clave primaria y la clave ajena hacia `ciudades`, siguiendo el modelo y los tipos indicados.
 
-    **Modelo relacional**
+    !!! modelo "Modelo relacional"
 
-    **JUGADORES** (<u>id_jugador</u>, nombre, direccion, codigo_postal, <mark>id_ciudad</mark>)
+        **JUGADORES** (<u>id_jugador</u>, nombre, direccion, codigo_postal, <mark>id_ciudad</mark>)
 
-    - PK: (id_jugador)
-    - FK: id_ciudad → CIUDADES(id_ciudad)
+        - PK: (id_jugador)
+        - FK: id_ciudad → CIUDADES(id_ciudad)
 
     **Campos de `jugadores`**
 
@@ -215,13 +215,13 @@ Realiza los ejercicios **0–20 en `juegos`**. Los ejercicios 14–20 utilizan t
 
     Desde la conexión **Juegos**, crea `compras` para registrar la fecha, el jugador que compra y el vendedor que lo atiende, junto con el IVA y el descuento. Define la clave primaria y las dos claves ajenas del modelo.
 
-    **Modelo relacional**
+    !!! modelo "Modelo relacional"
 
-    **COMPRAS** (<u>id_compra</u>, fecha, <mark>id_jugador</mark>, <mark>id_vendedor</mark>, iva, descuento)
+        **COMPRAS** (<u>id_compra</u>, fecha, <mark>id_jugador</mark>, <mark>id_vendedor</mark>, iva, descuento)
 
-    - PK: (id_compra)
-    - FK: id_jugador → JUGADORES(id_jugador) <span class="tag-no-nulo">[no nulo]</span>
-    - FK: id_vendedor → VENDEDORES(id_vendedor) <span class="tag-no-nulo">[no nulo]</span>
+        - PK: (id_compra)
+        - FK: id_jugador → JUGADORES(id_jugador) <span class="tag-no-nulo">[no nulo]</span>
+        - FK: id_vendedor → VENDEDORES(id_vendedor) <span class="tag-no-nulo">[no nulo]</span>
 
     Define `id_jugador` e `id_vendedor` como **NOT NULL**: toda compra debe estar asociada a un jugador y a un vendedor existentes.
 
@@ -245,13 +245,13 @@ Realiza los ejercicios **0–20 en `juegos`**. Los ejercicios 14–20 utilizan t
 
     Desde la conexión **Juegos**, crea `lineas_compra` para detallar los productos de cada compra, sus cantidades, precios y descuentos. Una compra puede tener varias líneas, identificadas por su número dentro de esa compra.
 
-    **Modelo relacional**
+    !!! modelo "Modelo relacional"
 
-    **LINEAS_COMPRA** (<u><mark>id_compra</mark>, num_linea</u>, <mark>id_producto</mark>, cantidad, precio_unitario, descuento_linea)
+        **LINEAS_COMPRA** (<u><mark>id_compra</mark>, num_linea</u>, <mark>id_producto</mark>, cantidad, precio_unitario, descuento_linea)
 
-    - PK: (id_compra, num_linea)
-    - FK: id_compra → COMPRAS(id_compra)
-    - FK: id_producto → PRODUCTOS(id_producto) <span class="tag-no-nulo">[no nulo]</span>
+        - PK: (id_compra, num_linea)
+        - FK: id_compra → COMPRAS(id_compra)
+        - FK: id_producto → PRODUCTOS(id_producto) <span class="tag-no-nulo">[no nulo]</span>
 
     Declara la PK compuesta `(id_compra, num_linea)` como **restricción de tabla** y exige un valor en `id_producto`. El modelo muestra también las dos FK, pero **no las añadas todavía**: las incorporaremos en el ejercicio 13. No añadas otro código autonumérico.
 
@@ -298,11 +298,11 @@ Realiza los ejercicios **0–20 en `juegos`**. Los ejercicios 14–20 utilizan t
 
     Desde la conexión **Juegos**, utiliza `ALTER TABLE` para añadir a `categorias` la clave primaria que dejamos pendiente en el ejercicio 1. No vuelvas a crear la tabla.
 
-    **Modelo relacional que debe quedar**
+    !!! modelo "Modelo relacional que debe quedar"
 
-    **CATEGORIAS** (<u>id_categoria</u>, descripcion)
+        **CATEGORIAS** (<u>id_categoria</u>, descripcion)
 
-    - PK: (id_categoria)
+        - PK: (id_categoria)
 
 [Ver en el tema](ejercicios_alter_table.md#ejercicio-11-anadir-la-pk-de-categorias)
 
@@ -313,18 +313,18 @@ Realiza los ejercicios **0–20 en `juegos`**. Los ejercicios 14–20 utilizan t
 
     Desde la conexión **Juegos**, completa con `ALTER TABLE` las claves pendientes de `productos` y la relación reflexiva de `vendedores`. Conserva sus columnas y las restricciones que ya tienen.
 
-    **Modelos relacionales que deben quedar**
+    !!! modelo "Modelos relacionales que deben quedar"
 
-    **PRODUCTOS** (<u>id_producto</u>, nombre, precio, stock, stock_minimo, <mark>id_categoria</mark>)
+        **PRODUCTOS** (<u>id_producto</u>, nombre, precio, stock, stock_minimo, <mark>id_categoria</mark>)
 
-    - PK: (id_producto)
-    - FK: id_categoria → CATEGORIAS(id_categoria)
+        - PK: (id_producto)
+        - FK: id_categoria → CATEGORIAS(id_categoria)
 
-    **VENDEDORES** (<u>id_vendedor</u>, nombre, direccion, codigo_postal, <mark>id_ciudad</mark>, <mark>id_jefe</mark>)
+        **VENDEDORES** (<u>id_vendedor</u>, nombre, direccion, codigo_postal, <mark>id_ciudad</mark>, <mark>id_jefe</mark>)
 
-    - PK: (id_vendedor)
-    - FK: id_ciudad → CIUDADES(id_ciudad)
-    - FK: id_jefe → VENDEDORES(id_vendedor)
+        - PK: (id_vendedor)
+        - FK: id_ciudad → CIUDADES(id_ciudad)
+        - FK: id_jefe → VENDEDORES(id_vendedor)
 
     Añade la PK de `productos` y su FK hacia `categorias`. En `vendedores`, añade únicamente la FK de `id_jefe` hacia `id_vendedor`; la PK y la FK de `id_ciudad` ya existen. `id_jefe` debe admitir nulos para los vendedores sin jefe.
 
@@ -337,13 +337,13 @@ Realiza los ejercicios **0–20 en `juegos`**. Los ejercicios 14–20 utilizan t
 
     Desde la conexión **Juegos**, utiliza `ALTER TABLE` para completar las dos claves ajenas de `lineas_compra`, pendientes desde el ejercicio 8. Conserva la PK compuesta y la obligatoriedad de `id_producto`.
 
-    **Modelo relacional que debe quedar**
+    !!! modelo "Modelo relacional que debe quedar"
 
-    **LINEAS_COMPRA** (<u><mark>id_compra</mark>, num_linea</u>, <mark>id_producto</mark>, cantidad, precio_unitario, descuento_linea)
+        **LINEAS_COMPRA** (<u><mark>id_compra</mark>, num_linea</u>, <mark>id_producto</mark>, cantidad, precio_unitario, descuento_linea)
 
-    - PK: (id_compra, num_linea)
-    - FK: id_compra → COMPRAS(id_compra)
-    - FK: id_producto → PRODUCTOS(id_producto) <span class="tag-no-nulo">[no nulo]</span>
+        - PK: (id_compra, num_linea)
+        - FK: id_compra → COMPRAS(id_compra)
+        - FK: id_producto → PRODUCTOS(id_producto) <span class="tag-no-nulo">[no nulo]</span>
 
     Define la FK hacia `compras` con **ON DELETE CASCADE**, para que al borrar una compra se borren sus líneas. La FK hacia `productos` debe usar **ON DELETE NO ACTION**. Al terminar, comprueba que Juegos tiene ocho PK y nueve FK.
 
@@ -360,15 +360,17 @@ Realiza los ejercicios **0–20 en `juegos`**. Los ejercicios 14–20 utilizan t
 
     En **Juegos**, crearás la tabla auxiliar `productos_demo` para registrar los productos de la tienda y controlar sus existencias. Definirás el formato del código de barras, los estados posibles y las reglas de stock. También crearás dos dominios para reutilizar en los ejercicios siguientes.
 
-    **Modelo relacional**
+    !!! modelo "Modelo relacional"
 
-    **PRODUCTOS_DEMO** (<u>id_producto</u> SERIAL, nombre VARCHAR(200), precio dom_importe_positivo, stock INTEGER, stock_minimo INTEGER, codigo_barras dom_codigo_barras, estado tipo_estado_producto)
+        **PRODUCTOS_DEMO** (<u>id_producto</u> SERIAL, nombre VARCHAR(200), precio dom_importe_positivo, stock INTEGER, stock_minimo INTEGER, codigo_barras dom_codigo_barras, estado tipo_estado_producto)
 
-    - PK: (id_producto)
+        - PK: (id_producto)
 
     Realiza estos pasos:
 
     1. **Crea el dominio `dom_codigo_barras`**, basado en `VARCHAR(13)`, para admitir únicamente textos formados por exactamente 13 dígitos.
+
+        💡 **Pista**. `VARCHAR(13)` limita la longitud máxima, pero también admite letras y textos más cortos. En el `CHECK` del dominio, utiliza `VALUE ~ 'patrón'`. Consulta [Patrones y expresiones regulares](check.md#patrones-y-expresiones-regulares) para ver cómo representar un dígito y exigir exactamente 13 repeticiones.
 
     2. **Crea el tipo enumerado `tipo_estado_producto`**, con los valores `Disponible`, `Agotado` y `En espera`.
 
@@ -420,11 +422,11 @@ Realiza los ejercicios **0–20 en `juegos`**. Los ejercicios 14–20 utilizan t
 
     En **Juegos**, crearás la tabla auxiliar `jugadores_demo` para registrar el nombre, el código postal, el nivel y la fecha de alta de cada jugador. Utilizarás un dominio para el código postal y un enumerado para el nivel. Comprobarás que la fecha de alta no sea futura.
 
-    **Modelo relacional**
+    !!! modelo "Modelo relacional"
 
-    **JUGADORES_DEMO** (<u>id_jugador</u> SERIAL, nombre VARCHAR(150) NOT NULL, codigo_postal dom_codigo_postal, nivel tipo_nivel_jugador, fecha_alta DATE)
+        **JUGADORES_DEMO** (<u>id_jugador</u> SERIAL, nombre VARCHAR(150) NOT NULL, codigo_postal dom_codigo_postal, nivel tipo_nivel_jugador, fecha_alta DATE)
 
-    - PK: (id_jugador)
+        - PK: (id_jugador)
 
     Realiza estos pasos:
 
@@ -475,11 +477,11 @@ Realiza los ejercicios **0–20 en `juegos`**. Los ejercicios 14–20 utilizan t
 
     En **Juegos**, crearás la tabla auxiliar `compras_demo` para registrar la fecha, el importe y los datos de pago de cada compra. Reutilizarás el dominio de importes positivos y definirás los métodos de pago admitidos y el formato de la referencia.
 
-    **Modelo relacional**
+    !!! modelo "Modelo relacional"
 
-    **COMPRAS_DEMO** (<u>id_compra</u> SERIAL, fecha DATE, importe_total dom_importe_positivo, metodo_pago tipo_metodo_pago, referencia_pago dom_referencia_pago)
+        **COMPRAS_DEMO** (<u>id_compra</u> SERIAL, fecha DATE, importe_total dom_importe_positivo, metodo_pago tipo_metodo_pago, referencia_pago dom_referencia_pago)
 
-    - PK: (id_compra)
+        - PK: (id_compra)
 
     Realiza estos pasos:
 
@@ -531,11 +533,11 @@ Realiza los ejercicios **0–20 en `juegos`**. Los ejercicios 14–20 utilizan t
 
     En **Juegos**, crearás la tabla auxiliar `lineas_compra_demo` para registrar los productos de cada compra. Identificarás cada línea mediante el código de compra y el número de línea. Reutilizarás los dominios de valores positivos y limitarás el descuento según el estado de la línea.
 
-    **Modelo relacional**
+    !!! modelo "Modelo relacional"
 
-    **LINEAS_COMPRA_DEMO** (<u>id_compra</u> dom_entero_positivo, <u>num_linea</u> dom_entero_positivo, id_producto dom_entero_positivo, cantidad dom_entero_positivo, precio_unitario dom_importe_positivo, descuento_linea NUMERIC(5,2), estado_linea tipo_estado_linea, observacion dom_observacion_linea)
+        **LINEAS_COMPRA_DEMO** (<u>id_compra</u> dom_entero_positivo, <u>num_linea</u> dom_entero_positivo, id_producto dom_entero_positivo, cantidad dom_entero_positivo, precio_unitario dom_importe_positivo, descuento_linea NUMERIC(5,2), estado_linea tipo_estado_linea, observacion dom_observacion_linea)
 
-    - PK: (id_compra, num_linea)
+        - PK: (id_compra, num_linea)
 
     Realiza estos pasos:
 
@@ -595,11 +597,11 @@ Realiza los ejercicios **0–20 en `juegos`**. Los ejercicios 14–20 utilizan t
 
     En **Juegos**, crearás la tabla auxiliar `vendedores_demo` para registrar el nombre, el teléfono, la categoría y el salario de cada vendedor. Definirás el formato del teléfono y las categorías admitidas. También comprobarás que el salario de los gerentes alcance el mínimo exigido.
 
-    **Modelo relacional**
+    !!! modelo "Modelo relacional"
 
-    **VENDEDORES_DEMO** (<u>id_vendedor</u> SERIAL, nombre VARCHAR(150) NOT NULL, telefono dom_telefono_vendedor, categoria tipo_categoria_vendedor, salario dom_importe_positivo)
+        **VENDEDORES_DEMO** (<u>id_vendedor</u> SERIAL, nombre VARCHAR(150) NOT NULL, telefono dom_telefono_vendedor, categoria tipo_categoria_vendedor, salario dom_importe_positivo)
 
-    - PK: (id_vendedor)
+        - PK: (id_vendedor)
 
     Realiza estos pasos:
 
@@ -650,11 +652,11 @@ Realiza los ejercicios **0–20 en `juegos`**. Los ejercicios 14–20 utilizan t
 
     En **Juegos**, crearás la tabla auxiliar `categorias_demo` para guardar el identificador y los datos de cada categoría de productos. La columna `datos` será de tipo compuesto y agrupará la descripción, el código y el estado de la categoría. Utilizarás un dominio para el código y un tipo enumerado para el estado. Después, definirás las restricciones de la descripción y las comprobarás en DBeaver.
 
-    **Modelo relacional**
+    !!! modelo "Modelo relacional"
 
-    **CATEGORIAS_DEMO** (<u>id_categoria</u> SERIAL, datos tipo_datos_categoria)
+        **CATEGORIAS_DEMO** (<u>id_categoria</u> SERIAL, datos tipo_datos_categoria)
 
-    - PK: (id_categoria)
+        - PK: (id_categoria)
 
     **Tipo compuesto**
 
@@ -723,11 +725,11 @@ Realiza los ejercicios **0–20 en `juegos`**. Los ejercicios 14–20 utilizan t
 
     En **Juegos**, crearás la tabla auxiliar `productos_demo2` para guardar el identificador, el nombre y la ficha de cada producto. La columna `ficha` será de tipo compuesto y agrupará el precio, el stock, la edad recomendada y la clasificación. Para definir sus campos, utilizarás dominios y un tipo enumerado. Después, comprobarás las restricciones de la ficha en DBeaver.
 
-    **Modelo relacional**
+    !!! modelo "Modelo relacional"
 
-    **PRODUCTOS_DEMO2** (<u>id_producto</u> SERIAL, nombre VARCHAR(200) NOT NULL, ficha tipo_ficha_producto)
+        **PRODUCTOS_DEMO2** (<u>id_producto</u> SERIAL, nombre VARCHAR(200) NOT NULL, ficha tipo_ficha_producto)
 
-    - PK: (id_producto)
+        - PK: (id_producto)
 
     **Tipo compuesto**
 
@@ -788,3 +790,8 @@ Realiza los ejercicios **0–20 en `juegos`**. Los ejercicios 14–20 utilizan t
 
 [Ver en el tema](ejercicios_dominios_tipos.md#ejercicio-20-dominios-y-tipos-para-productos)
 
+## Resultado final de los ejercicios de DDL en DBeaver
+
+El diagrama muestra las ocho tablas definitivas de **Juegos** y las siete tablas auxiliares de los ejercicios 14 al 20. Si has realizado algún paso opcional de eliminación, es normal que esas tablas auxiliares ya no aparezcan.
+
+![Diagrama de Juegos con las ocho tablas relacionadas y las siete tablas auxiliares de dominios y tipos](juegos-diagrama-final-ddl.png)

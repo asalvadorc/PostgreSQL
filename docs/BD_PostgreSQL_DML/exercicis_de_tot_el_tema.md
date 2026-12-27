@@ -41,11 +41,11 @@ Trabaja en **Juegos** con las ocho tablas de DDL vacías. Consulta el [modelo re
 
 !!! ejercicio "Juegos"
 
-    **Modelo relacional**
+    !!! modelo "Modelo relacional"
 
-    - **PROVINCIAS** (<u>id_provincia</u>, nombre)
-    - **CIUDADES** (<u>id_ciudad</u>, nombre, <mark>id_provincia</mark>)
-    - **VENDEDORES** (<u>id_vendedor</u>, nombre, direccion, codigo_postal, <mark>id_ciudad</mark>, <mark>id_jefe</mark>)
+        - **PROVINCIAS** (<u>id_provincia</u>, nombre)
+        - **CIUDADES** (<u>id_ciudad</u>, nombre, <mark>id_provincia</mark>)
+        - **VENDEDORES** (<u>id_vendedor</u>, nombre, direccion, codigo_postal, <mark>id_ciudad</mark>, <mark>id_jefe</mark>)
 
     **Realiza estos pasos**
 
@@ -77,9 +77,9 @@ Trabaja en **Juegos** con las ocho tablas de DDL vacías. Consulta el [modelo re
 
 !!! ejercicio "Juegos"
 
-    **Modelo relacional**
+    !!! modelo "Modelo relacional"
 
-    - **CATEGORIAS** (<u>id_categoria</u>, descripcion)
+        - **CATEGORIAS** (<u>id_categoria</u>, descripcion)
 
     **Enunciado**
 
@@ -96,10 +96,10 @@ Trabaja en **Juegos** con las ocho tablas de DDL vacías. Consulta el [modelo re
 
 !!! ejercicio "Juegos"
 
-    **Modelo relacional**
+    !!! modelo "Modelo relacional"
 
-    - **CATEGORIAS** (<u>id_categoria</u>, descripcion)
-    - **PRODUCTOS** (<u>id_producto</u>, nombre, precio, stock, stock_minimo, <mark>id_categoria</mark>)
+        - **CATEGORIAS** (<u>id_categoria</u>, descripcion)
+        - **PRODUCTOS** (<u>id_producto</u>, nombre, precio, stock, stock_minimo, <mark>id_categoria</mark>)
 
     **Enunciado**
 
@@ -131,10 +131,10 @@ Trabaja en **Juegos** con las ocho tablas de DDL vacías. Consulta el [modelo re
 
 !!! ejercicio "Juegos"
 
-    **Modelo relacional**
+    !!! modelo "Modelo relacional"
 
-    - **CIUDADES** (<u>id_ciudad</u>, nombre, <mark>id_provincia</mark>)
-    - **JUGADORES** (<u>id_jugador</u>, nombre, direccion, codigo_postal, <mark>id_ciudad</mark>)
+        - **CIUDADES** (<u>id_ciudad</u>, nombre, <mark>id_provincia</mark>)
+        - **JUGADORES** (<u>id_jugador</u>, nombre, direccion, codigo_postal, <mark>id_ciudad</mark>)
 
     **Enunciado**
 
@@ -158,10 +158,10 @@ Trabaja en **Juegos** con las ocho tablas de DDL vacías. Consulta el [modelo re
 
 !!! ejercicio "Juegos"
 
-    **Modelo relacional**
+    !!! modelo "Modelo relacional"
 
-    - **COMPRAS** (<u>id_compra</u>, fecha, <mark>id_jugador</mark>, <mark>id_vendedor</mark>, iva, descuento)
-    - **LINEAS_COMPRA** (<u><mark>id_compra</mark>, num_linea</u>, <mark>id_producto</mark>, cantidad, precio_unitario, descuento_linea)
+        - **COMPRAS** (<u>id_compra</u>, fecha, <mark>id_jugador</mark>, <mark>id_vendedor</mark>, iva, descuento)
+        - **LINEAS_COMPRA** (<u><mark>id_compra</mark>, num_linea</u>, <mark>id_producto</mark>, cantidad, precio_unitario, descuento_linea)
 
     **Realiza estos pasos**
 
@@ -187,10 +187,10 @@ Trabaja en **Juegos** con las ocho tablas de DDL vacías. Consulta el [modelo re
 
 !!! ejercicio "Juegos"
 
-    **Modelo relacional**
+    !!! modelo "Modelo relacional"
 
-    - **COMPRAS** (<u>id_compra</u>, fecha, <mark>id_jugador</mark>, <mark>id_vendedor</mark>, iva, descuento)
-    - **LINEAS_COMPRA** (<u><mark>id_compra</mark>, num_linea</u>, <mark>id_producto</mark>, cantidad, precio_unitario, descuento_linea)
+        - **COMPRAS** (<u>id_compra</u>, fecha, <mark>id_jugador</mark>, <mark>id_vendedor</mark>, iva, descuento)
+        - **LINEAS_COMPRA** (<u><mark>id_compra</mark>, num_linea</u>, <mark>id_producto</mark>, cantidad, precio_unitario, descuento_linea)
 
     **Realiza estos pasos**
 
@@ -226,10 +226,10 @@ Trabaja en **Juegos** con las ocho tablas de DDL vacías. Consulta el [modelo re
 
 !!! ejercicio "Juegos"
 
-    **Modelo relacional**
+    !!! modelo "Modelo relacional"
 
-    - **COMPRAS** (<u>id_compra</u>, fecha, <mark>id_jugador</mark>, <mark>id_vendedor</mark>, iva, descuento)
-    - **LINEAS_COMPRA** (<u><mark>id_compra</mark>, num_linea</u>, <mark>id_producto</mark>, cantidad, precio_unitario, descuento_linea)
+        - **COMPRAS** (<u>id_compra</u>, fecha, <mark>id_jugador</mark>, <mark>id_vendedor</mark>, iva, descuento)
+        - **LINEAS_COMPRA** (<u><mark>id_compra</mark>, num_linea</u>, <mark>id_producto</mark>, cantidad, precio_unitario, descuento_linea)
 
     **Enunciado**
 
@@ -247,10 +247,10 @@ Trabaja en **Juegos** con las ocho tablas de DDL vacías. Consulta el [modelo re
 
 !!! ejercicio "Juegos"
 
-    **Modelo relacional**
+    !!! modelo "Modelo relacional"
 
-    - **PRODUCTOS** (<u>id_producto</u>, nombre, precio, stock, stock_minimo, <mark>id_categoria</mark>)
-    - **LINEAS_COMPRA** (<u><mark>id_compra</mark>, num_linea</u>, <mark>id_producto</mark>, cantidad, precio_unitario, descuento_linea)
+        - **PRODUCTOS** (<u>id_producto</u>, nombre, precio, stock, stock_minimo, <mark>id_categoria</mark>)
+        - **LINEAS_COMPRA** (<u><mark>id_compra</mark>, num_linea</u>, <mark>id_producto</mark>, cantidad, precio_unitario, descuento_linea)
 
     **Realiza estos pasos**
 
@@ -284,9 +284,9 @@ Utiliza los datos que has introducido y comprueba el resultado de cada modificac
 
 !!! ejercicio "Juegos"
 
-    **Modelo relacional**
+    !!! modelo "Modelo relacional"
 
-    - **JUGADORES** (<u>id_jugador</u>, nombre, direccion, codigo_postal, <mark>id_ciudad</mark>)
+        - **JUGADORES** (<u>id_jugador</u>, nombre, direccion, codigo_postal, <mark>id_ciudad</mark>)
 
     **Enunciado**
 
@@ -298,10 +298,10 @@ Utiliza los datos que has introducido y comprueba el resultado de cada modificac
 
 !!! ejercicio "Juegos"
 
-    **Modelo relacional**
+    !!! modelo "Modelo relacional"
 
-    - **CATEGORIAS** (<u>id_categoria</u>, descripcion)
-    - **PRODUCTOS** (<u>id_producto</u>, nombre, precio, stock, stock_minimo, <mark>id_categoria</mark>)
+        - **CATEGORIAS** (<u>id_categoria</u>, descripcion)
+        - **PRODUCTOS** (<u>id_producto</u>, nombre, precio, stock, stock_minimo, <mark>id_categoria</mark>)
 
     **Realiza estos pasos**
 
@@ -319,9 +319,9 @@ Utiliza los datos que has introducido y comprueba el resultado de cada modificac
 
 !!! ejercicio "Juegos"
 
-    **Modelo relacional**
+    !!! modelo "Modelo relacional"
 
-    - **VENDEDORES** (<u>id_vendedor</u>, nombre, direccion, codigo_postal, <mark>id_ciudad</mark>, <mark>id_jefe</mark>)
+        - **VENDEDORES** (<u>id_vendedor</u>, nombre, direccion, codigo_postal, <mark>id_ciudad</mark>, <mark>id_jefe</mark>)
 
     **Enunciado**
 
@@ -333,9 +333,9 @@ Utiliza los datos que has introducido y comprueba el resultado de cada modificac
 
 !!! ejercicio "Juegos"
 
-    **Modelo relacional**
+    !!! modelo "Modelo relacional"
 
-    - **LINEAS_COMPRA** (<u><mark>id_compra</mark>, num_linea</u>, <mark>id_producto</mark>, cantidad, precio_unitario, descuento_linea)
+        - **LINEAS_COMPRA** (<u><mark>id_compra</mark>, num_linea</u>, <mark>id_producto</mark>, cantidad, precio_unitario, descuento_linea)
 
     **Enunciado**
 

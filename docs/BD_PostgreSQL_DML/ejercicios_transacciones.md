@@ -4,9 +4,9 @@
 
 !!! ejercicio "Juegos"
 
-    **Modelo relacional**
+    !!! modelo "Modelo relacional"
 
-    - **CATEGORIAS** (<u>id_categoria</u>, descripcion)
+        - **CATEGORIAS** (<u>id_categoria</u>, descripcion)
 
     **Realiza estos pasos**
 
@@ -22,9 +22,9 @@
 
 !!! ejercicio "Juegos"
 
-    **Modelo relacional**
+    !!! modelo "Modelo relacional"
 
-    - **PRODUCTOS** (<u>id_producto</u>, nombre, precio, stock, stock_minimo, <mark>id_categoria</mark>)
+        - **PRODUCTOS** (<u>id_producto</u>, nombre, precio, stock, stock_minimo, <mark>id_categoria</mark>)
 
     **Realiza estos pasos**
 
@@ -42,10 +42,10 @@
 
 !!! ejercicio "Juegos"
 
-    **Modelo relacional**
+    !!! modelo "Modelo relacional"
 
-    - **COMPRAS** (<u>id_compra</u>, fecha, <mark>id_jugador</mark>, <mark>id_vendedor</mark>, iva, descuento)
-    - **LINEAS_COMPRA** (<u><mark>id_compra</mark>, num_linea</u>, <mark>id_producto</mark>, cantidad, precio_unitario, descuento_linea)
+        - **COMPRAS** (<u>id_compra</u>, fecha, <mark>id_jugador</mark>, <mark>id_vendedor</mark>, iva, descuento)
+        - **LINEAS_COMPRA** (<u><mark>id_compra</mark>, num_linea</u>, <mark>id_producto</mark>, cantidad, precio_unitario, descuento_linea)
 
     **Realiza estos pasos**
 

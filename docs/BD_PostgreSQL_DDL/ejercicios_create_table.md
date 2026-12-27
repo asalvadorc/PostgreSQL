@@ -10,11 +10,11 @@ Antes de empezar, completa [la creación de Juegos y su conexión](ejercicios_ba
 
     Desde la conexión **Juegos**, escribe y ejecuta una sentencia `CREATE TABLE` para crear `categorias`, donde se guardarán las categorías que clasifican los productos de la tienda.
 
-    **Modelo relacional**
+    !!! modelo "Modelo relacional"
 
-    **CATEGORIAS** (<u>id_categoria</u>, descripcion)
+        **CATEGORIAS** (<u>id_categoria</u>, descripcion)
 
-    - PK: (id_categoria)
+        - PK: (id_categoria)
 
     Define las columnas con los tipos indicados en la tabla siguiente. `SERIAL` generará automáticamente los códigos de `id_categoria`.
 
@@ -34,12 +34,12 @@ Antes de empezar, completa [la creación de Juegos y su conexión](ejercicios_ba
 
     Desde la conexión **Juegos**, crea `productos` para guardar los artículos que vende la tienda. Utiliza los campos y tipos de la tabla siguiente.
 
-    **Modelo relacional**
+    !!! modelo "Modelo relacional"
 
-    **PRODUCTOS** (<u>id_producto</u>, nombre, precio, stock, stock_minimo, <mark>id_categoria</mark>)
+        **PRODUCTOS** (<u>id_producto</u>, nombre, precio, stock, stock_minimo, <mark>id_categoria</mark>)
 
-    - PK: (id_producto)
-    - FK: id_categoria → CATEGORIAS(id_categoria)
+        - PK: (id_producto)
+        - FK: id_categoria → CATEGORIAS(id_categoria)
 
     El modelo muestra las claves que tendrá la tabla al completar los ejercicios. **Por ahora no declares la PK ni la FK, ni añadas otras restricciones de validación**. `SERIAL` generará los códigos de `id_producto`; las claves se añadirán en el ejercicio 12.
 

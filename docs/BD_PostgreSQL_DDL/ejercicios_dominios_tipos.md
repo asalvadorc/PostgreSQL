@@ -12,15 +12,17 @@ Consulta [La restricción CHECK](check.md), incluido su apartado de patrones y e
 
     En **Juegos**, crearás la tabla auxiliar `productos_demo` para registrar los productos de la tienda y controlar sus existencias. Definirás el formato del código de barras, los estados posibles y las reglas de stock. También crearás dos dominios para reutilizar en los ejercicios siguientes.
 
-    **Modelo relacional**
+    !!! modelo "Modelo relacional"
 
-    **PRODUCTOS_DEMO** (<u>id_producto</u> SERIAL, nombre VARCHAR(200), precio dom_importe_positivo, stock INTEGER, stock_minimo INTEGER, codigo_barras dom_codigo_barras, estado tipo_estado_producto)
+        **PRODUCTOS_DEMO** (<u>id_producto</u> SERIAL, nombre VARCHAR(200), precio dom_importe_positivo, stock INTEGER, stock_minimo INTEGER, codigo_barras dom_codigo_barras, estado tipo_estado_producto)
 
-    - PK: (id_producto)
+        - PK: (id_producto)
 
     Realiza estos pasos:
 
     1. **Crea el dominio `dom_codigo_barras`**, basado en `VARCHAR(13)`, para admitir únicamente textos formados por exactamente 13 dígitos.
+
+        💡 **Pista**. `VARCHAR(13)` limita la longitud máxima, pero también admite letras y textos más cortos. En el `CHECK` del dominio, utiliza `VALUE ~ 'patrón'`. Consulta [Patrones y expresiones regulares](check.md#patrones-y-expresiones-regulares) para ver cómo representar un dígito y exigir exactamente 13 repeticiones.
 
     2. **Crea el tipo enumerado `tipo_estado_producto`**, con los valores `Disponible`, `Agotado` y `En espera`.
 
@@ -71,11 +73,11 @@ Guarda las sentencias de los ejercicios **14–20** en `juegos.sql` y conserva l
 
     En **Juegos**, crearás la tabla auxiliar `jugadores_demo` para registrar el nombre, el código postal, el nivel y la fecha de alta de cada jugador. Utilizarás un dominio para el código postal y un enumerado para el nivel. Comprobarás que la fecha de alta no sea futura.
 
-    **Modelo relacional**
+    !!! modelo "Modelo relacional"
 
-    **JUGADORES_DEMO** (<u>id_jugador</u> SERIAL, nombre VARCHAR(150) NOT NULL, codigo_postal dom_codigo_postal, nivel tipo_nivel_jugador, fecha_alta DATE)
+        **JUGADORES_DEMO** (<u>id_jugador</u> SERIAL, nombre VARCHAR(150) NOT NULL, codigo_postal dom_codigo_postal, nivel tipo_nivel_jugador, fecha_alta DATE)
 
-    - PK: (id_jugador)
+        - PK: (id_jugador)
 
     Realiza estos pasos:
 
@@ -124,11 +126,11 @@ Guarda las sentencias de los ejercicios **14–20** en `juegos.sql` y conserva l
 
     En **Juegos**, crearás la tabla auxiliar `compras_demo` para registrar la fecha, el importe y los datos de pago de cada compra. Reutilizarás el dominio de importes positivos y definirás los métodos de pago admitidos y el formato de la referencia.
 
-    **Modelo relacional**
+    !!! modelo "Modelo relacional"
 
-    **COMPRAS_DEMO** (<u>id_compra</u> SERIAL, fecha DATE, importe_total dom_importe_positivo, metodo_pago tipo_metodo_pago, referencia_pago dom_referencia_pago)
+        **COMPRAS_DEMO** (<u>id_compra</u> SERIAL, fecha DATE, importe_total dom_importe_positivo, metodo_pago tipo_metodo_pago, referencia_pago dom_referencia_pago)
 
-    - PK: (id_compra)
+        - PK: (id_compra)
 
     Realiza estos pasos:
 
@@ -178,11 +180,11 @@ Guarda las sentencias de los ejercicios **14–20** en `juegos.sql` y conserva l
 
     En **Juegos**, crearás la tabla auxiliar `lineas_compra_demo` para registrar los productos de cada compra. Identificarás cada línea mediante el código de compra y el número de línea. Reutilizarás los dominios de valores positivos y limitarás el descuento según el estado de la línea.
 
-    **Modelo relacional**
+    !!! modelo "Modelo relacional"
 
-    **LINEAS_COMPRA_DEMO** (<u>id_compra</u> dom_entero_positivo, <u>num_linea</u> dom_entero_positivo, id_producto dom_entero_positivo, cantidad dom_entero_positivo, precio_unitario dom_importe_positivo, descuento_linea NUMERIC(5,2), estado_linea tipo_estado_linea, observacion dom_observacion_linea)
+        **LINEAS_COMPRA_DEMO** (<u>id_compra</u> dom_entero_positivo, <u>num_linea</u> dom_entero_positivo, id_producto dom_entero_positivo, cantidad dom_entero_positivo, precio_unitario dom_importe_positivo, descuento_linea NUMERIC(5,2), estado_linea tipo_estado_linea, observacion dom_observacion_linea)
 
-    - PK: (id_compra, num_linea)
+        - PK: (id_compra, num_linea)
 
     Realiza estos pasos:
 
@@ -240,11 +242,11 @@ Guarda las sentencias de los ejercicios **14–20** en `juegos.sql` y conserva l
 
     En **Juegos**, crearás la tabla auxiliar `vendedores_demo` para registrar el nombre, el teléfono, la categoría y el salario de cada vendedor. Definirás el formato del teléfono y las categorías admitidas. También comprobarás que el salario de los gerentes alcance el mínimo exigido.
 
-    **Modelo relacional**
+    !!! modelo "Modelo relacional"
 
-    **VENDEDORES_DEMO** (<u>id_vendedor</u> SERIAL, nombre VARCHAR(150) NOT NULL, telefono dom_telefono_vendedor, categoria tipo_categoria_vendedor, salario dom_importe_positivo)
+        **VENDEDORES_DEMO** (<u>id_vendedor</u> SERIAL, nombre VARCHAR(150) NOT NULL, telefono dom_telefono_vendedor, categoria tipo_categoria_vendedor, salario dom_importe_positivo)
 
-    - PK: (id_vendedor)
+        - PK: (id_vendedor)
 
     Realiza estos pasos:
 
@@ -293,11 +295,11 @@ Guarda las sentencias de los ejercicios **14–20** en `juegos.sql` y conserva l
 
     En **Juegos**, crearás la tabla auxiliar `categorias_demo` para guardar el identificador y los datos de cada categoría de productos. La columna `datos` será de tipo compuesto y agrupará la descripción, el código y el estado de la categoría. Utilizarás un dominio para el código y un tipo enumerado para el estado. Después, definirás las restricciones de la descripción y las comprobarás en DBeaver.
 
-    **Modelo relacional**
+    !!! modelo "Modelo relacional"
 
-    **CATEGORIAS_DEMO** (<u>id_categoria</u> SERIAL, datos tipo_datos_categoria)
+        **CATEGORIAS_DEMO** (<u>id_categoria</u> SERIAL, datos tipo_datos_categoria)
 
-    - PK: (id_categoria)
+        - PK: (id_categoria)
 
     **Tipo compuesto**
 
@@ -363,11 +365,11 @@ Guarda las sentencias de los ejercicios **14–20** en `juegos.sql` y conserva l
 
     En **Juegos**, crearás la tabla auxiliar `productos_demo2` para guardar el identificador, el nombre y la ficha de cada producto. La columna `ficha` será de tipo compuesto y agrupará el precio, el stock, la edad recomendada y la clasificación. Para definir sus campos, utilizarás dominios y un tipo enumerado. Después, comprobarás las restricciones de la ficha en DBeaver.
 
-    **Modelo relacional**
+    !!! modelo "Modelo relacional"
 
-    **PRODUCTOS_DEMO2** (<u>id_producto</u> SERIAL, nombre VARCHAR(200) NOT NULL, ficha tipo_ficha_producto)
+        **PRODUCTOS_DEMO2** (<u>id_producto</u> SERIAL, nombre VARCHAR(200) NOT NULL, ficha tipo_ficha_producto)
 
-    - PK: (id_producto)
+        - PK: (id_producto)
 
     **Tipo compuesto**
 
@@ -426,4 +428,8 @@ Guarda las sentencias de los ejercicios **14–20** en `juegos.sql` y conserva l
 
     8. **Opcional.** Elimina los objetos auxiliares en este orden: tabla, tipo compuesto, tipo enumerado y dominio de este ejercicio. Si también quieres eliminar `dom_importe_positivo` y `dom_entero_positivo`, hazlo después de eliminar todos los objetos auxiliares que dependen de ellos. Conserva las tablas definitivas de Juegos.
 
-Si decides eliminar los objetos de demostración, conserva las tablas definitivas de Juegos.
+## Resultado final de los ejercicios de DDL en DBeaver
+
+El diagrama muestra las ocho tablas definitivas de **Juegos** y las siete tablas auxiliares de los ejercicios 14 al 20. Si has realizado algún paso opcional de eliminación, es normal que esas tablas auxiliares ya no aparezcan.
+
+![Diagrama de Juegos con las ocho tablas relacionadas y las siete tablas auxiliares de dominios y tipos](juegos-diagrama-final-ddl.png)

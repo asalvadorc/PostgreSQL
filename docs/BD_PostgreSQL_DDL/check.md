@@ -85,7 +85,9 @@ Una expresión regular puede indicar qué caracteres se admiten, cuántas veces 
 | `{n}` | Exactamente `n` repeticiones del elemento anterior. |
 | `*`, `+` y `?` | Cero o más, una o más, y cero o una repetición, respectivamente. |
 
-Los anclajes `^` y `$` permiten validar el formato completo. Por ejemplo, `'abc123' ~ '[0-9]{3}'` devuelve `true` porque encuentra `123`, mientras que `'abc123' ~ '^[0-9]{3}$'` devuelve `false`.
+Los anclajes `^` y `$` permiten validar el formato completo. Por ejemplo, `'abc123' ~ '[0-9]{3}'` devuelve `true` porque encuentra tres dígitos consecutivos (`123`) dentro del texto.
+
+En cambio, `'abc123' ~ '^[0-9]{3}$'` devuelve `false` porque el texto empieza por `abc`. El anclaje `^` exige que los tres dígitos aparezcan al principio del texto y `$` exige que el texto termine justo después del tercer dígito. Por tanto, solo se aceptan textos formados por exactamente tres dígitos.
 
 ## Validar formatos con CHECK
 

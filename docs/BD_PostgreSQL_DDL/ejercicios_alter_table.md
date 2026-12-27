@@ -22,11 +22,11 @@ Continúa con las ocho tablas ya creadas. Ahora modificarás su estructura con `
 
     Desde la conexión **Juegos**, utiliza `ALTER TABLE` para añadir a `categorias` la clave primaria que dejamos pendiente en el ejercicio 1. No vuelvas a crear la tabla.
 
-    **Modelo relacional que debe quedar**
+    !!! modelo "Modelo relacional que debe quedar"
 
-    **CATEGORIAS** (<u>id_categoria</u>, descripcion)
+        **CATEGORIAS** (<u>id_categoria</u>, descripcion)
 
-    - PK: (id_categoria)
+        - PK: (id_categoria)
 
 ## <span class="exercise-title"><span class="exercise-icon">📝</span><span>Ejercicio 12: Completar productos y la relación reflexiva</span></span> {#ejercicio-12-completar-productos-y-la-relacion-reflexiva}
 
@@ -34,18 +34,18 @@ Continúa con las ocho tablas ya creadas. Ahora modificarás su estructura con `
 
     Desde la conexión **Juegos**, completa con `ALTER TABLE` las claves pendientes de `productos` y la relación reflexiva de `vendedores`. Conserva sus columnas y las restricciones que ya tienen.
 
-    **Modelos relacionales que deben quedar**
+    !!! modelo "Modelos relacionales que deben quedar"
 
-    **PRODUCTOS** (<u>id_producto</u>, nombre, precio, stock, stock_minimo, <mark>id_categoria</mark>)
+        **PRODUCTOS** (<u>id_producto</u>, nombre, precio, stock, stock_minimo, <mark>id_categoria</mark>)
 
-    - PK: (id_producto)
-    - FK: id_categoria → CATEGORIAS(id_categoria)
+        - PK: (id_producto)
+        - FK: id_categoria → CATEGORIAS(id_categoria)
 
-    **VENDEDORES** (<u>id_vendedor</u>, nombre, direccion, codigo_postal, <mark>id_ciudad</mark>, <mark>id_jefe</mark>)
+        **VENDEDORES** (<u>id_vendedor</u>, nombre, direccion, codigo_postal, <mark>id_ciudad</mark>, <mark>id_jefe</mark>)
 
-    - PK: (id_vendedor)
-    - FK: id_ciudad → CIUDADES(id_ciudad)
-    - FK: id_jefe → VENDEDORES(id_vendedor)
+        - PK: (id_vendedor)
+        - FK: id_ciudad → CIUDADES(id_ciudad)
+        - FK: id_jefe → VENDEDORES(id_vendedor)
 
     Añade la PK de `productos` y su FK hacia `categorias`. En `vendedores`, añade únicamente la FK de `id_jefe` hacia `id_vendedor`; la PK y la FK de `id_ciudad` ya existen. `id_jefe` debe admitir nulos para los vendedores sin jefe.
 
@@ -55,13 +55,13 @@ Continúa con las ocho tablas ya creadas. Ahora modificarás su estructura con `
 
     Desde la conexión **Juegos**, utiliza `ALTER TABLE` para completar las dos claves ajenas de `lineas_compra`, pendientes desde el ejercicio 8. Conserva la PK compuesta y la obligatoriedad de `id_producto`.
 
-    **Modelo relacional que debe quedar**
+    !!! modelo "Modelo relacional que debe quedar"
 
-    **LINEAS_COMPRA** (<u><mark>id_compra</mark>, num_linea</u>, <mark>id_producto</mark>, cantidad, precio_unitario, descuento_linea)
+        **LINEAS_COMPRA** (<u><mark>id_compra</mark>, num_linea</u>, <mark>id_producto</mark>, cantidad, precio_unitario, descuento_linea)
 
-    - PK: (id_compra, num_linea)
-    - FK: id_compra → COMPRAS(id_compra)
-    - FK: id_producto → PRODUCTOS(id_producto) <span class="tag-no-nulo">[no nulo]</span>
+        - PK: (id_compra, num_linea)
+        - FK: id_compra → COMPRAS(id_compra)
+        - FK: id_producto → PRODUCTOS(id_producto) <span class="tag-no-nulo">[no nulo]</span>
 
     Define la FK hacia `compras` con **ON DELETE CASCADE**, para que al borrar una compra se borren sus líneas. La FK hacia `productos` debe usar **ON DELETE NO ACTION**. Al terminar, comprueba que Juegos tiene ocho PK y nueve FK.
 

@@ -1518,6 +1518,26 @@ body.table-zoom-open { overflow: hidden; }
 @media (max-width: 600px) {
     .md-typeset .connection-step { padding: 0.8rem; }
 }
+.md-typeset .ejercicio .admonition.modelo {
+    background: #eaf4fc;
+    border: 0;
+    border-left: 4px solid #3781b4;
+    box-shadow: none;
+    font-size: inherit;
+}
+.md-typeset .ejercicio .modelo > .admonition-title {
+    background: transparent;
+    padding-left: .6rem;
+    padding-bottom: 0;
+}
+.md-typeset .ejercicio .modelo > .admonition-title::before {
+    display: none;
+}
+[data-md-color-scheme="slate"] .md-typeset .ejercicio .admonition.modelo {
+    background: #20364b;
+    border-color: #80c4f4;
+}
+
 /* Ejercicios: lápiz y ámbar, distintos de ejemplos y autoevaluaciones. */
 .md-typeset .admonition.ejercicio {
     border: 2px solid #b7791f;
