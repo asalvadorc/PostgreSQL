@@ -88,6 +88,8 @@ Actualiza la conexión **Empresa** y despliega las tablas. Esta imagen orientati
 
 ## Completar las relaciones de Empresa
 
+![Diagrama de DBeaver con las relaciones entre empleados, departamentos, proyectos, trabaja y familiares](empresa-relaciones.png)
+
 Ya tenemos las cinco tablas. Ahora incorporaremos los datos personales que faltan, exigiremos que cada empleado pertenezca a un departamento y añadiremos el supervisor y el director de departamento, como en el modelo relacional. Ejecuta este bloque después del ejemplo anterior, mientras las tablas siguen vacías.
 
 !!! example practica "Pruébalo: Completar Empresa con ALTER TABLE"
